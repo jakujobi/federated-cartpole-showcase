@@ -56,8 +56,8 @@ because a locked transitive dependency (`undici`) requires it; Astro requires np
 The version-1 lockfile from npm 6 triggers a one-time “old lockfile” warning while npm fetches
 supplemental metadata from the registry, but `npm ci`, `astro check`, the production build and the
 data tests all passed. The install used a warm npm cache; a cold-cache installation was not tested.
-The repository's root commit is `d643044`; a release archive's checksum still identifies the packaged
-0.2.0 snapshot separately.
+The repository's root commit is `d643044`; the current `main` is `01a0e2e`. A release archive's
+checksum still identifies the packaged 0.2.0 snapshot separately.
 
 ```sh
 npm ci                 # install dependencies from the lockfile
@@ -164,11 +164,12 @@ npm run preserve
 
 See `TEST_REPORT.md` for the recorded 0.2.0 results and `RELEASE_REVIEW.md` for the release verdict.
 The 0.1.0 and 0.1.1 archives are historical and are not the current candidate. These checks cover the
-local 0.2.0 review build, including the Federation improvements; the live Netlify site serves the
-earlier 0.2.0 build and does not include those improvements until it is redeployed. Screenshot
-evidence and the critique→repair history are in `DESIGN_REVIEW.md` and `evidence/`. The static build
-assumes it is served from a domain's root; the live Netlify site matches that assumption, and
-subpath hosting would need an Astro `base` configuration and a new build.
+0.2.0 review build, including the Federation improvements. The live Netlify site was redeployed from
+`01a0e2e` on 2026-12-08 and serves that build; a live Chromium check at 1440 and 390 px confirmed the
+new markers and controls. Screenshot evidence and the critique→repair history are in
+`DESIGN_REVIEW.md` and `evidence/`. The static build assumes it is served from a domain's root; the
+live Netlify site matches that assumption, and subpath hosting would need an Astro `base`
+configuration and a new build.
 
 ## Accessibility and performance
 

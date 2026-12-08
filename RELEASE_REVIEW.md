@@ -137,11 +137,12 @@ working-tree change.
 
 Work after that deployment is the 0.2.0 local candidate: an original 82-second silent explainer,
 poster and full transcript, placed before the two existing recorded clips, plus refreshed
-documentation. It is **not deployed**. Final local verification is recorded in `TEST_REPORT.md`;
-media and payload results there must refer to the corrected closing-scene render, not an earlier
-intermediate file. An independent sampled-frame visual re-review passed after the closing-scene
-footer collision was corrected. Nothing here grants a licence or approves further publication,
-redeployment, pushing or visibility changes; before any public GitHub push, `FACTS.md`,
+documentation. It was **not deployed** at the time of this review; the owner subsequently pushed
+`01a0e2e` and redeployed the site on 2026-12-08. Final local verification is recorded in
+`TEST_REPORT.md`; media and payload results there must refer to the corrected closing-scene render,
+not an earlier intermediate file. An independent sampled-frame visual re-review passed after the
+closing-scene footer collision was corrected. Nothing here grants a licence or approves further
+publication, redeployment, pushing or visibility changes; before any public GitHub push, `FACTS.md`,
 `evidence/preservation-baseline.json`, `coordination/` and other internal audit/evidence material
 still need a privacy and rights review.
 
@@ -173,6 +174,6 @@ into a scannable ledger. The full record and evidence are in `DESIGN_REVIEW.md` 
 `evidence/screenshots/federation-review-0.2.0/`.
 
 The review build passed `astro check` (0/0/0), 24/24 data tests, Firefox 32/32, Chromium 32/32, the
-97-file release scan with 0 findings, and the 487.7 KiB payload check. The live Netlify site and the
-public repository were not updated with these changes at the time of writing; pushing and redeploying
-remain owner actions.
+97-file release scan with 0 findings, and the 487.7 KiB payload check. The review commit `01a0e2e`
+was pushed and the live Netlify site was redeployed on 2026-12-08; live verification is recorded in
+`TEST_REPORT.md`.

@@ -186,5 +186,11 @@ The repaired build:
 
 The changes preserve the accessible seven-phase list, the no-JavaScript fallback, the live region and
 all scientific values. Evidence is in `evidence/screenshots/federation-review-0.2.0/`. Verification
-results are in `TEST_REPORT.md` under “Federation review (2026-12-08)”. The live deployment and public
-repository have not been updated with this review build.
+results are in `TEST_REPORT.md` under “Federation review (2026-12-08)”. The review commit `01a0e2e`
+was pushed and the live site was redeployed on 2026-12-08; live verification is recorded in
+`TEST_REPORT.md`.
+
+One issue surfaced during live verification and remains an improvement candidate: the phase text
+changes length between phases, so the panel height and the control row shift vertically. A user who
+clicks Pause exactly as the phase advances can miss the button; a fixed or minimum height for the
+phase text would keep the controls stationary.

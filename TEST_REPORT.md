@@ -50,11 +50,12 @@ pointer tests do not establish real-device drag or browser gesture behavior.
 ## Deployment status
 
 The repository is public at [github.com/jakujobi/federated-cartpole-showcase](https://github.com/jakujobi/federated-cartpole-showcase),
-and `origin/main` was at commit `d48694c` when the Federation review began. The live site at
-https://fedcartpole.netlify.app/ was verified on 2026-12-08 to serve the 0.2.0 markers. The Federation
-review changes in this working tree are not included in that live build; they were verified on a
-fresh local build. `netlify.toml` configures Netlify with `npm run build` and publish directory
-`dist/`. Pushing the review commit and redeploying remain owner actions.
+and `origin/main` is at commit `01a0e2e`, pushed on 2026-12-08. The live site at
+https://fedcartpole.netlify.app/ was verified on 2026-12-08 to serve the Federation review build: the
+compact 360 × 390 mobile diagram, the 300 px desktop phase panel, the communication ledger and the
+revised controls. The deploy appeared about 45 seconds after the push; a Chromium check at 1440 and
+390 px confirmed the new markers and the phase transitions. `netlify.toml` configures Netlify with
+`npm run build` and publish directory `dist/`.
 
 ## Explainer media verification
 
@@ -138,7 +139,15 @@ The review build passed `astro check` (0/0/0), 24/24 data tests, the production 
 Chromium 32/32, the 97-file release scan with 0 findings, and the 487.7 KiB payload check. The
 accessible seven-phase list, no-JavaScript fallback, live region and scientific claims are unchanged.
 Screenshots are in `evidence/screenshots/federation-review-0.2.0/`. The live Netlify deployment and
-the public repository have not been updated with these changes.
+the public repository were updated with this build on 2026-12-08; see “Deployment status” above.
+
+Live verification after the deploy: Chromium at 1440 and 390 px confirmed the new markers, the
+desktop panel width, the mobile diagram and panel order, the ledger values, the disabled states, the
+phase-7-to-phase-1 Play reset and autoplay advance, and the absence of horizontal overflow. One
+automated locator click on Pause missed because the phase text changes the panel height between
+phases and the control row shifts; a coordinate click at the settled button position stopped autoplay
+correctly. That shift is a real, minor moving-target issue and is recorded as an improvement
+candidate in `DESIGN_REVIEW.md`.
 
 ## What these checks do not establish
 
