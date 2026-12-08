@@ -4,9 +4,9 @@
 > 2.1 for code and CC BY 4.0 for prose, figures, data and videos. The source is public at
 > [github.com/jakujobi/federated-cartpole-showcase](https://github.com/jakujobi/federated-cartpole-showcase)
 > and the site is hosted at [fedcartpole.netlify.app](https://fedcartpole.netlify.app/). The review
-> history below records the checks and verdicts as they stood before publication; the historical
-> “not approval to publish” statements applied to those review stages, not to the owner's later
-> decision.
+> history below records the checks and verdicts as they stood before publication and before the
+> post-release Federation review; the historical “not approval to publish” statements applied to
+> those review stages, not to the owner's later decision.
 
 Independent release review of the Federated CartPole showcase. The reviewer was a separate agent
 with no implementation role and a read-only mandate; it did not modify, publish or push anything.
@@ -149,8 +149,8 @@ still need a privacy and rights review.
 
 The corrected 0.2.0 candidate has no remaining local release blocker: Astro diagnostics, 24 data
 tests, 10 scanner tests, the production build, Firefox 32/32, Chromium 32/32, the 97-file release
-scan, the 487.4 KiB non-video payload measurement and the protected-checkout preservation check all
-pass. The 82-second MP4 has 1,968 frames, H.264 High/yuv420p, no audio, clean full decode and
+scan, the 487.4 KiB non-video payload measurement (487.7 KiB after the post-release Federation review)
+and the protected-checkout preservation check all pass. The 82-second MP4 has 1,968 frames, H.264 High/yuv420p, no audio, clean full decode and
 faststart atom order. Independent visual re-review passed after the final footer repair. A fresh
 clone of the committed tree also completed `npm ci`, `astro check`, the production build and the data
 tests under Node 22.23.5 / npm 10.9.9, using a warm npm cache.
@@ -160,3 +160,19 @@ approved a public release and chose the Hippocratic License 2.1 (code) and CC BY
 public repository is [github.com/jakujobi/federated-cartpole-showcase](https://github.com/jakujobi/federated-cartpole-showcase);
 the historical owner-review source archive remains private and is not part of the public release.
 The Netlify deployment status of this build is recorded in `TEST_REPORT.md`.
+
+## Post-release Federation review (2026-12-08)
+
+The owner asked for a review of the live `#federation` section. The live page and source were captured
+at desktop and mobile widths, and an independent vision reviewer confirmed three defects: the tall
+mobile diagram separated the visual from its controls, disabled buttons looked enabled, and the
+desktop phase panel was cramped. The review build replaces the mobile diagram with a compact version,
+places the phase panel directly after it, widens the desktop panel, clarifies the control states and
+ordering, makes Play restart immediately from the final phase, and turns the communication accounting
+into a scannable ledger. The full record and evidence are in `DESIGN_REVIEW.md` and
+`evidence/screenshots/federation-review-0.2.0/`.
+
+The review build passed `astro check` (0/0/0), 24/24 data tests, Firefox 32/32, Chromium 32/32, the
+97-file release scan with 0 findings, and the 487.7 KiB payload check. The live Netlify site and the
+public repository were not updated with these changes at the time of writing; pushing and redeploying
+remain owner actions.

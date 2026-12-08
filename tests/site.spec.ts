@@ -39,6 +39,8 @@ test.describe("round stepper", () => {
     const title = stepper.locator("[data-title]");
     await expect(step).toHaveText("1");
     await expect(title).toContainText("Broadcast");
+    await expect(stepper.getByRole("button", { name: "Back" })).toBeDisabled();
+    await expect(stepper.getByRole("button", { name: "Restart" })).toBeDisabled();
 
     await stepper.getByRole("button", { name: "Next" }).click();
     await expect(step).toHaveText("2");
@@ -53,6 +55,12 @@ test.describe("round stepper", () => {
     await page.keyboard.press("End");
     await expect(step).toHaveText("7");
     await expect(stepper.getByRole("button", { name: "Next" })).toBeDisabled();
+    await expect(stepper.getByRole("button", { name: "Restart" })).toBeEnabled();
+    await stepper.getByRole("button", { name: "Play" }).click();
+    await expect(step).toHaveText("1");
+    await expect(title).toContainText("Broadcast");
+    await stepper.getByRole("button", { name: "Pause" }).click();
+
     await page.keyboard.press("Home");
     await expect(step).toHaveText("1");
     await expect(stepper.getByRole("button", { name: "Back" })).toBeDisabled();

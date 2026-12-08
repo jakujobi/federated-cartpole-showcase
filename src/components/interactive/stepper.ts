@@ -25,6 +25,10 @@ export function initStepper(root: HTMLElement): void {
   let index = 0;
   let timer: number | null = null;
 
+  const updatePlayLabel = () => {
+    play.textContent = timer !== null ? "Pause" : "Play";
+  };
+
   const render = () => {
     const phase = phases[index];
     title.textContent = phase.title;
@@ -36,6 +40,8 @@ export function initStepper(root: HTMLElement): void {
     }
     back.disabled = index === 0;
     next.disabled = index === last;
+    restart.disabled = index === 0;
+    updatePlayLabel();
     live.textContent = `Step ${index + 1} of ${phases.length}: ${phase.title}. ${phase.text}`;
   };
 
@@ -44,8 +50,8 @@ export function initStepper(root: HTMLElement): void {
       window.clearInterval(timer);
       timer = null;
     }
-    play.textContent = "Play";
     play.setAttribute("aria-pressed", "false");
+    updatePlayLabel();
   };
 
   const go = (target: number) => {
@@ -59,10 +65,10 @@ export function initStepper(root: HTMLElement): void {
   restart.addEventListener("click", () => { stop(); go(0); });
   play.addEventListener("click", () => {
     if (timer !== null) { stop(); return; }
-    if (index === last) index = 0;
-    play.textContent = "Pause";
-    play.setAttribute("aria-pressed", "true");
+    if (index === last) { index = 0; render(); }
     timer = window.setInterval(() => go(index + 1), STEP_MS);
+    play.setAttribute("aria-pressed", "true");
+    updatePlayLabel();
   });
   panel.addEventListener("keydown", (event) => {
     if (event.key === "ArrowLeft") { event.preventDefault(); stop(); go(index - 1); }

@@ -148,8 +148,13 @@ artifact while retaining the real native controls and poster.
 
 - The chart intentionally shows four series at once in questions A and B. The legend, direct labels
   and table make it decodable, but it is dense; the SD bands are off by default for that reason.
-- The mobile federation diagram is tall (server plus five stacked clients); it requires normal
-  vertical scrolling. It is not horizontally clipped.
+- The mobile federation diagram is compact (360 × 390) and is followed directly by the phase panel;
+  the diagram key moves below the panel at that width. The diagram, phase text and controls fit
+  beneath the sticky header in the 390 × 844 test viewport when the stepper is aligned; the figure
+  caption and full seven-phase list still require normal scrolling.
+- The Netlify badge is injected by the hosting platform and can overlap the lower-right corner of the
+  viewport, including short passages of text or a control depending on scroll position. It is not
+  part of the site source; removing it is a hosting-plan or site-setting decision.
 - The hero caption is long by design; it carries the half-pole clarification and the privacy
   statement. On mobile it sits below the abstract.
 - Screenshot-based visual review used Firefox only. Automated functional and accessibility checks
@@ -157,3 +162,29 @@ artifact while retaining the real native controls and poster.
 - The explainer was reviewed through sampled stills, a contact sheet, a complete FFmpeg decode and
   browser playback tests. The reviewing model did not watch the MP4 in real time; this is not a
   claim of real-time perceptual review.
+
+## 9. Federation section review (2026-12-08)
+
+The live `#federation` section was captured at 1440 × 900, 1024 × 900, 768 × 1024 and 390 × 844, and
+an independent vision reviewer examined the phase states. The review confirmed three must-fix
+problems: on mobile the 620 px stacked round diagram pushed the phase panel and controls far below
+the fold; Back, Next and Restart all looked enabled even when disabled; and the desktop panel was only
+253 px wide beside a 760 px diagram, producing cramped wrapping and a weak secondary column.
+
+The repaired build:
+
+- replaces the mobile round diagram with a compact 360 × 390 version, keeps the server and all five
+  clients visible, and places the phase panel immediately after the diagram. At ≤640 px the diagram
+  key moves below the panel so the visual, explanation and controls form one continuous unit;
+- widens the desktop phase panel to 300 px and moves the single-column breakpoint from 960 to 1100 px,
+  so the diagram is not squeezed at tablet widths;
+- makes Play/Pause the full-width primary control, places Back, Next and Restart in one row beneath
+  it, gives disabled buttons a distinct faded state and `not-allowed` cursor, disables Restart at
+  phase 1, and makes Play at phase 7 restart immediately from phase 1;
+- replaces the dense communication paragraph with a three-row ledger and adds direction arrowheads to
+  the mobile deployment bus.
+
+The changes preserve the accessible seven-phase list, the no-JavaScript fallback, the live region and
+all scientific values. Evidence is in `evidence/screenshots/federation-review-0.2.0/`. Verification
+results are in `TEST_REPORT.md` under “Federation review (2026-12-08)”. The live deployment and public
+repository have not been updated with this review build.

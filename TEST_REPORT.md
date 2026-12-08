@@ -34,8 +34,8 @@ edited.
 | `npm run build` | PASS, exit 0; static production build generated |
 | Firefox Playwright + axe | PASS, exit 0; 32/32 |
 | Chromium Playwright + axe | PASS, exit 0; 32/32 |
-| `python3 -I scripts/release_check.py` | PASS, exit 0; 97 files, 0 findings; static route 228,422 bytes (223.1 KB) |
-| `node scripts/payload_check.mjs <fresh-loopback-preview-url>` | PASS, exit 0; 499,100 bytes (487.4 KiB) excluding video, under the 500 KiB budget; no failed responses |
+| `python3 -I scripts/release_check.py` | PASS, exit 0; 97 files, 0 findings; static route 231,043 bytes (225.6 KB) |
+| `node scripts/payload_check.mjs <fresh-loopback-preview-url>` | PASS, exit 0; 499,436 bytes (487.7 KiB) excluding video, under the 500 KiB budget; no failed responses |
 | `npm run preserve` | PASS, exit 0; `preserved: true`, `changes: {}` |
 
 The browser suite covers the stepper, explorer controls, keyboard, pointer and emulated touch
@@ -49,9 +49,12 @@ pointer tests do not establish real-device drag or browser gesture behavior.
 
 ## Deployment status
 
-The repository is public. `netlify.toml` configures Netlify with `npm run build` and publish
-directory `dist/`. The 0.2.0 build is prepared for deployment; the live deployment is recorded here
-once performed and verified.
+The repository is public at [github.com/jakujobi/federated-cartpole-showcase](https://github.com/jakujobi/federated-cartpole-showcase),
+and `origin/main` was at commit `d48694c` when the Federation review began. The live site at
+https://fedcartpole.netlify.app/ was verified on 2026-12-08 to serve the 0.2.0 markers. The Federation
+review changes in this working tree are not included in that live build; they were verified on a
+fresh local build. `netlify.toml` configures Netlify with `npm run build` and publish directory
+`dist/`. Pushing the review commit and redeploying remain owner actions.
 
 ## Explainer media verification
 
@@ -74,8 +77,8 @@ The poster is the frame at 53 seconds. An intermediate 102,141-byte poster was l
 non-video initial route to 548,945 bytes (536.1 KiB), failing the established 500 KiB budget. The
 poster was re-encoded at JPEG quality 60 and inspected at full size; the final route measurement is
 498,970 bytes (487.3 KiB), so the budget passes without excluding the poster or moving the goalposts.
-After the licence footer links were added, the final route measured 499,100 bytes (487.4 KiB), still
-under the budget.
+After the licence footer links and the Federation review changes were added, the final route measured
+499,436 bytes (487.7 KiB), still under the budget.
 
 In the final payload run the browser separately transferred 2,723.3 KiB for the explainer,
 319.7 KiB for the rehearsal and 72.2 KiB for the policy clip. `preload="metadata"` does not guarantee
@@ -109,6 +112,34 @@ Final evidence:
 - `scripts/explainer-transcript.md` and the server-rendered transcript in
   `src/components/Demonstrations.astro` — complete timed text alternative.
 
+## Federation review (2026-12-08)
+
+A post-release review compared the live `#federation` section at 1440, 1024, 768 and 390 px with the
+source and captured phase states. An independent vision reviewer confirmed the main defects: on
+mobile the 620 px stacked diagram pushed the phase panel and controls below the fold; disabled Back,
+Next and Restart looked enabled; and the desktop phase panel was only 253 px wide beside a 760 px
+diagram.
+
+The updated build:
+
+- uses a compact 360 × 390 mobile round diagram (down from 360 × 620) and moves the diagram key below
+  the phase panel, so the diagram, phase text and controls fit beneath the sticky header in the
+  390 × 844 test viewport when the stepper is aligned;
+- gives the desktop phase panel 300 px and stacks the stepper below 1100 px rather than cramming it
+  beside the diagram at tablet widths;
+- makes Play the full-width primary control, groups Back, Next and Restart beneath it, gives disabled
+  controls a clear faded state, disables Restart on phase 1, and makes Play at phase 7 restart
+  immediately from phase 1;
+- replaces the dense communication-accounting paragraph with a three-row ledger (69,640 B per copy;
+  1,044,600 B per round; 20,892,000 B / 19.92 MiB over 20 rounds) and adds directional arrowheads to
+  the mobile deployment bus.
+
+The review build passed `astro check` (0/0/0), 24/24 data tests, the production build, Firefox 32/32,
+Chromium 32/32, the 97-file release scan with 0 findings, and the 487.7 KiB payload check. The
+accessible seven-phase list, no-JavaScript fallback, live region and scientific claims are unchanged.
+Screenshots are in `evidence/screenshots/federation-review-0.2.0/`. The live Netlify deployment and
+the public repository have not been updated with these changes.
+
 ## What these checks do not establish
 
 - The release scanner is a targeted pattern check on text-suffixed built files, not a comprehensive
@@ -120,9 +151,11 @@ Final evidence:
   training checkout, which is not redistributed. A cold-cache or offline clean installation was not
   tested; the verified clean clone used a warm npm cache.
 - The static output assumes domain-root hosting; a subpath requires an Astro `base` configuration and
-  a new build. These checks cover the local build, not the live Netlify deployment.
+  a new build. These checks cover the local review build, not the current live Netlify deployment.
 - The local owner-review source package includes audit/evidence material, including private archive
   filenames in `evidence/preservation-baseline.json`; neither it nor binary evidence is cleared for
   public distribution. A separate privacy and rights review is needed before any release.
-- A checksum identifies the packaged archive, not a showcase Git commit. The showcase repository has
-  no commits. Publication, distribution, licensing, pushing and deployment remain owner decisions.
+- A checksum identifies the packaged archive, not a showcase Git commit. The public repository and
+  the live site are separate from the private owner-review archive, whose internal audit material is
+  not redistributed. Pushing the review commit and redeploying the updated build remain owner
+  decisions.
