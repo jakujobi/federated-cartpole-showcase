@@ -34,8 +34,8 @@ edited.
 | `npm run build` | PASS, exit 0; static production build generated |
 | Firefox Playwright + axe | PASS, exit 0; 32/32 |
 | Chromium Playwright + axe | PASS, exit 0; 32/32 |
-| `python3 -I scripts/release_check.py` | PASS, exit 0; 97 files, 0 findings; static route 228,041 bytes (222.7 KB) |
-| `node scripts/payload_check.mjs <fresh-loopback-preview-url>` | PASS, exit 0; 498,970 bytes (487.3 KiB) excluding video, under the 500 KiB budget; no failed responses |
+| `python3 -I scripts/release_check.py` | PASS, exit 0; 97 files, 0 findings; static route 228,422 bytes (223.1 KB) |
+| `node scripts/payload_check.mjs <fresh-loopback-preview-url>` | PASS, exit 0; 499,100 bytes (487.4 KiB) excluding video, under the 500 KiB budget; no failed responses |
 | `npm run preserve` | PASS, exit 0; `preserved: true`, `changes: {}` |
 
 The browser suite covers the stepper, explorer controls, keyboard, pointer and emulated touch
@@ -74,6 +74,8 @@ The poster is the frame at 53 seconds. An intermediate 102,141-byte poster was l
 non-video initial route to 548,945 bytes (536.1 KiB), failing the established 500 KiB budget. The
 poster was re-encoded at JPEG quality 60 and inspected at full size; the final route measurement is
 498,970 bytes (487.3 KiB), so the budget passes without excluding the poster or moving the goalposts.
+After the licence footer links were added, the final route measured 499,100 bytes (487.4 KiB), still
+under the budget.
 
 In the final payload run the browser separately transferred 2,723.3 KiB for the explainer,
 319.7 KiB for the rehearsal and 72.2 KiB for the policy clip. `preload="metadata"` does not guarantee

@@ -149,7 +149,7 @@ still need a privacy and rights review.
 
 The corrected 0.2.0 candidate has no remaining local release blocker: Astro diagnostics, 24 data
 tests, 10 scanner tests, the production build, Firefox 32/32, Chromium 32/32, the 97-file release
-scan, the 487.3 KiB non-video payload measurement and the protected-checkout preservation check all
+scan, the 487.4 KiB non-video payload measurement and the protected-checkout preservation check all
 pass. The 82-second MP4 has 1,968 frames, H.264 High/yuv420p, no audio, clean full decode and
 faststart atom order. Independent visual re-review passed after the final footer repair. A fresh
 clone of the committed tree also completed `npm ci`, `astro check`, the production build and the data

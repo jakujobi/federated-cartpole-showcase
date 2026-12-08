@@ -179,7 +179,7 @@ need an Astro `base` configuration and a new build.
   clips have no audio, and nothing autoplays. The explainer's complete timestamped transcript is
   server-rendered and available without JavaScript.
 - `prefers-reduced-motion` removes transitions; the stepper remains fully usable by buttons.
-- The final initial route transfers 487.3 KiB including the explainer poster but excluding video,
+- The final initial route transfers 487.4 KiB including the explainer poster but excluding video,
   under the 500 KiB budget. Videos use `preload="metadata"` and do not autoplay; the browser may
   fetch video data before playback.
 - Tested at 360, 390, 768, 1024 and 1440 px widths with no horizontal overflow.
