@@ -1,0 +1,17 @@
+# dependencies and build output
+node_modules/
+dist/
+.astro/
+npm-debug.log*
+# verification and gate metadata
+test-results/
+.mimosa/
+# packaged release artifacts
+release/
+# local environments
+.venv/
+__pycache__/
+*.pyc
+# python tooling caches
+.pytest_cache/
+.DS_Store

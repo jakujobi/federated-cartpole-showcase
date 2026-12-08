@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" data-zcode-design>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept B — Field notebook (comp)</title>
+<style>
+:root{
+  --paper:#f1efe6; --sheet:#fbfaf4; --ink:#16201e; --ink-2:#55615d; --rule:#cfd3c9; --rule-strong:#a9afa3;
+  --bench:#16211f; --bench-ink:#e9f0ec; --bench-ink-2:#9fb0a9;
+  --accent:#c98a1b; --accent-ink:#8a5c0a; --fed:#1f7a6a; --central:#c2410c;
+  --sans:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --gutter:20px; --max:1240px;
+}
+*{box-sizing:border-box}
+html{background:var(--paper) repeating-linear-gradient(0deg,transparent 0 23px,rgba(22,32,30,.045) 23px 24px);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55}
+body{margin:0}
+a{color:var(--accent-ink)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+.nav{position:sticky;top:0;z-index:5;background:rgba(241,239,230,.94);border-bottom:1px solid var(--rule-strong)}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;height:54px}
+.brand{font-family:var(--mono);font-size:13px;letter-spacing:.04em;text-decoration:none;color:var(--ink)}
+.brand b{background:var(--ink);color:var(--paper);padding:2px 6px;margin-right:8px}
+.nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;font-size:13px}
+.nav a{text-decoration:none;color:var(--ink-2)}
+/* hero: dark bench panel */
+.hero{margin-top:20px}
+.bench{background:var(--bench);color:var(--bench-ink);border-radius:4px;display:grid;grid-template-columns:7fr 5fr;min-height:460px}
+.bench .copy{padding:44px 40px 36px;display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.meta{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--bench-ink-2);display:flex;gap:14px;flex-wrap:wrap}
+.meta b{color:var(--accent);font-weight:500}
+h1{font-weight:700;font-size:clamp(2.4rem,5.4vw,4rem);line-height:1.0;letter-spacing:-.03em;margin:0 0 14px}
+.lede{font-size:1.0625rem;line-height:1.55;color:#cfdad4;max-width:56ch;margin:0}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.btn{font-size:14px;font-weight:500;padding:11px 16px;border-radius:3px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;border:1px solid transparent}
+.btn.a{background:var(--accent);color:#1a1203}
+.btn.b{border-color:#3d4b46;color:var(--bench-ink)}
+.bench .drawing{border-left:1px dashed #34423d;padding:26px 26px 18px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.bench .drawing svg{width:100%;height:auto}
+.tape{display:inline-block;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--bench-ink-2);border:1px dashed #4a5a54;padding:4px 8px;transform:rotate(-1.2deg);align-self:flex-start}
+/* layout: narrative + sticky bench */
+.cols{display:grid;grid-template-columns:6fr 6fr;gap:36px;margin-top:44px;align-items:start}
+.narrative h2{font-size:1.5rem;font-weight:700;letter-spacing:-.02em;margin:0 0 10px}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--accent-ink);margin:0 0 10px}
+.narrative p{max-width:60ch}
+.workspace{position:sticky;top:72px;background:var(--sheet);border:1px solid var(--rule-strong);border-radius:4px;box-shadow:0 1px 0 rgba(22,32,30,.06)}
+.ws-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--rule);font-family:var(--mono);font-size:12px;color:var(--ink-2)}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;padding:10px 14px 0}
+.tabs button{font:inherit;font-size:13px;background:var(--sheet);border:1px solid var(--rule-strong);border-radius:3px 3px 0 0;border-bottom:0;padding:8px 10px;color:var(--ink-2);min-height:36px}
+.tabs button[aria-pressed="true"]{color:var(--ink);font-weight:600;background:#fff}
+.plot{border-top:1px solid var(--rule-strong);padding:8px 10px 0;background:#fff}
+.plot svg{width:100%;height:auto;display:block}
+.ws-foot{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 14px 14px;font-size:13.5px;line-height:1.5;color:var(--ink-2);border-top:1px solid var(--rule)}
+.ws-foot b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
+.readout{font-family:var(--mono);font-size:12px;line-height:1.7;color:var(--ink);padding:10px 14px;border-top:1px solid var(--rule);background:var(--sheet)}
+.readout span{color:var(--ink-2)}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:28px;background:var(--sheet)}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule)}
+th{font-family:var(--mono);font-weight:500;font-size:11.5px;letter-spacing:.04em;color:var(--ink-2);text-transform:uppercase}
+td.n,th.n{text-align:right;font-family:var(--mono)}
+footer{margin:48px 0 40px;font-size:13px;color:var(--ink-2)}
+@media (max-width:980px){
+  .bench{grid-template-columns:1fr}.bench .drawing{border-left:0;border-top:1px dashed #34423d}
+  .cols{grid-template-columns:1fr}.workspace{position:static}
+}
+@media (max-width:560px){.bench .copy{padding:28px 20px}.nav ul{display:none}.ws-foot{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="#"><b>FC</b>federated-cartpole / lab notes</a>
+  <ul><li><a href="#">01 task</a></li><li><a href="#">02 federation</a></li><li><a href="#">03 experiments</a></li><li><a href="#">04 demo</a></li><li><a href="#">05 methods</a></li></ul>
+</div></header>
+<main class="wrap">
+  <div class="hero"><div class="bench">
+    <div class="copy">
+      <div class="meta"><span><b>RUN</b> homo_N5</span><span><b>SEED</b> 42</span><span><b>CLIENTS</b> 5</span><span><b>ROUNDS</b> 20</span><span><b>N</b> 5 episodes</span></div>
+      <div>
+        <h1>Five learners,<br>one policy,<br>no shared data.</h1>
+        <p class="lede">A federated REINFORCE system built on Flower: five clients train a CartPole policy in their own environments and exchange nothing but 17,410 parameters per round. Built for AIE 721 · Distributed Machine Learning Systems · Track B.</p>
+      </div>
+      <div class="ctas"><a class="btn a" href="#">▶ Watch the run</a><a class="btn b" href="#">Open the experiment bench</a></div>
+    </div>
+    <div class="drawing">
+      <span class="tape">Fig. 01 — five poles, five environments</span>
+      <svg viewBox="0 0 420 300" role="img" aria-label="Five carts with poles of increasing length drawn as strokes">
+        <line x1="16" y1="262" x2="404" y2="262" stroke="#3d4b46" stroke-width="1.2"/>
+        <g stroke="#e9f0ec" stroke-width="1.4" fill="none">
+          <rect x="26" y="232" width="34" height="22" rx="2"/><rect x="104" y="232" width="34" height="22" rx="2"/><rect x="182" y="232" width="34" height="22" rx="2"/><rect x="260" y="232" width="34" height="22" rx="2"/><rect x="338" y="232" width="34" height="22" rx="2"/>
+          <circle cx="35" cy="260" r="5"/><circle cx="51" cy="260" r="5"/><circle cx="113" cy="260" r="5"/><circle cx="129" cy="260" r="5"/><circle cx="191" cy="260" r="5"/><circle cx="207" cy="260" r="5"/><circle cx="269" cy="260" r="5"/><circle cx="285" cy="260" r="5"/><circle cx="347" cy="260" r="5"/><circle cx="363" cy="260" r="5"/>
+        </g>
+        <g stroke="#c98a1b" stroke-width="3" stroke-linecap="round">
+          <line x1="43" y1="232" x2="43" y2="182"/><line x1="121" y1="232" x2="121" y2="170"/><line x1="199" y1="232" x2="199" y2="158"/><line x1="277" y1="232" x2="277" y2="152"/><line x1="355" y1="232" x2="355" y2="146"/>
+        </g>
+        <g fill="#c98a1b"><circle cx="43" cy="182" r="4"/><circle cx="121" cy="170" r="4"/><circle cx="199" cy="158" r="4"/><circle cx="277" cy="152" r="4"/><circle cx="355" cy="146" r="4"/></g>
+        <g font-family="IBM Plex Mono, Menlo, monospace" font-size="11" fill="#9fb0a9" text-anchor="middle">
+          <text x="43" y="284">0.32</text><text x="121" y="284">0.42</text><text x="199" y="284">0.52</text><text x="277" y="284">0.58</text><text x="355" y="284">0.66</text><text x="210" y="298" fill="#6f807a">pole length (m) · heterogeneous fleet</text>
+        </g>
+      </svg>
+    </div>
+  </div></div>
+
+  <div class="cols">
+    <div class="narrative">
+      <p class="kicker">03 / EXPERIMENTS</p>
+      <h2>The matrix, read four ways</h2>
+      <p>Each cell trains five clients for 20 rounds with one seed. The bench on the right holds the chart for the selected question; the text here tells you what to look for and what the comparison cannot tell you.</p>
+      <p><strong>Local work.</strong> N is the number of episodes in a client's local batch — not the number of optimizer updates. One update happens per fit whatever N is, so N = 5 buys a larger, steadier batch and a larger training budget, not "more epochs".</p>
+      <table>
+        <thead><tr><th>Cell</th><th class="n">Fed final</th><th class="n">Central final</th><th class="n">Steps</th></tr></thead>
+        <tbody>
+          <tr><td>homo_N2</td><td class="n">64.7</td><td class="n">87.2</td><td class="n">8,349</td></tr>
+          <tr><td>homo_N5</td><td class="n">146.4</td><td class="n">139.3</td><td class="n">33,284</td></tr>
+          <tr><td>het_N2</td><td class="n">66.6</td><td class="n">207.1</td><td class="n">7,071</td></tr>
+          <tr><td>het_N5</td><td class="n">88.4</td><td class="n">183.4</td><td class="n">28,943</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="workspace">
+      <div class="ws-head"><span>EXPERIMENT BENCH</span><span>homo_N5 · homo_N2</span></div>
+      <div class="tabs" role="group" aria-label="Question">
+        <button type="button" aria-pressed="false">A homo vs het</button><button type="button" aria-pressed="true">B N = 2 vs 5</button><button type="button" aria-pressed="false">C fed vs central</button><button type="button" aria-pressed="false">D comm bytes</button>
+      </div>
+      <div class="tabs" role="group" aria-label="Axis" style="padding-top:6px"><button type="button" aria-pressed="true">round</button><button type="button" aria-pressed="false">cumulative steps</button></div>
+      <div class="plot"><svg id="chart" viewBox="0 0 460 300" role="img" aria-label="Chart"></svg></div>
+      <div class="readout"><span>final</span> fed 146.4 · central 139.3<br><span>best fed</span> 146.4 @ r20 · <span>steps</span> 33,284</div>
+      <div class="ws-foot"><div><b>Observation</b>Federated N=5 rises from 21 to 146 steps; the centralized learner swings as high as 390 and ends at 139.</div><div><b>Limitation</b>Single seed; N=5 consumed 4× the steps. Final checkpoints are noisy.</div></div>
+    </div>
+  </div>
+  <footer>John Akujobi · AIE 721 · observations from one seed, not statistical claims.</footer>
+</main>
+<script>
+(function(){
+  var fed=[21.1,21.5,28.9,29.0,23.2,39.4,40.3,45.5,48.2,59.9,52.7,64.3,76.2,91.1,97.3,103.8,96.3,89.3,96.8,119.7,146.4];
+  var cen=[21.1,30.9,35.2,57.6,47.0,108.3,83.3,160.2,127.0,126.2,158.1,65.7,107.7,109.0,140.2,192.4,243.7,390.0,186.5,275.5,139.3];
+  var svg=document.getElementById('chart'),ns='http://www.w3.org/2000/svg',W=460,H=300,L=38,R=10,T=14,B=30,YM=400;
+  function el(n,a){var e=document.createElementNS(ns,n);for(var k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e}
+  function X(i){return L+i*(W-L-R)/20} function Y(v){return T+(H-T-B)*(1-v/YM)}
+  for(var g=0;g<=4;g++){var v=g*100,y=Y(v);el('line',{x1:L,y1:y,x2:W-R,y2:y,stroke:g?'#e6e8e2':'#cfd3c9','stroke-width':1});el('text',{x:L-6,y:y+4,'text-anchor':'end','font-size':10.5,fill:'#55615d','font-family':'IBM Plex Mono, Menlo, monospace'}).textContent=v}
+  [0,5,10,15,20].forEach(function(r){el('text',{x:X(r),y:H-10,'text-anchor':'middle','font-size':10.5,fill:'#55615d','font-family':'IBM Plex Mono, Menlo, monospace'}).textContent='r'+r});
+  function line(vals,color,dash){var d=vals.map(function(v,i){return (i?'L':'M')+X(i).toFixed(1)+','+Y(v).toFixed(1)}).join(' ');el('path',{d:d,fill:'none',stroke:color,'stroke-width':2,'stroke-dasharray':dash||'none'})}
+  line(cen,'#c2410c','5 4'); line(fed,'#1f7a6a');
+  cen.forEach(function(v,i){el('rect',{x:X(i)-3,y:Y(v)-3,width:6,height:6,fill:'#fff',stroke:'#c2410c','stroke-width':1.4})});
+  fed.forEach(function(v,i){el('circle',{cx:X(i),cy:Y(v),r:3,fill:'#1f7a6a'})});
+})();
+</script>
+</body>
+</html>

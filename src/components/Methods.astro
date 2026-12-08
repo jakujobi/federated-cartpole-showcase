@@ -1,0 +1,205 @@
+---
+// Section 05 — methods, configuration, provenance, reproducibility and limits.
+import katex from "katex";
+
+const tex = (source: string) =>
+  katex.renderToString(source, { displayMode: true, throwOnError: false, strict: false });
+
+const equations = [
+  {
+    n: "1 · discounted return",
+    body: tex("G_t = \\sum_{k=0}^{T_\\tau-t-1} \\gamma^k\\, r_{t+k}, \\qquad \\gamma = 0.99"),
+    note: "Each trajectory is scored backwards from its own terminal step; here T_τ is the length of the trajectory containing step t, defined per trajectory.",
+  },
+  {
+    n: "2 · normalized advantage",
+    body: tex("\\hat{G}_t = \\frac{G_t - \\mu_G}{\\sigma_G + \\epsilon}"),
+    note: "Mean and standard deviation are taken over the same T steps collected in the current fit, across the client's N episodes.",
+  },
+  {
+    n: "3 · REINFORCE loss",
+    body: tex("\\mathcal{L}(\\theta) = -\\frac{1}{T}\\sum_{t=1}^{T} \\log \\pi_\\theta(a_t \\mid s_t)\\, \\hat{G}_t"),
+    note: "T is the total number of environment steps collected in the current fit, across the client's N episodes — the loss is a mean over steps, not over episodes. One gradient step per fit with a fresh Adam optimizer, learning rate 0.003, gradients clipped at norm 5.",
+  },
+  {
+    n: "4 · step-weighted FedAvg",
+    body: tex("\\theta \\leftarrow \\sum_{k=1}^{K} \\frac{s_k}{\\sum_{j=1}^{K} s_j}\\, \\theta_k"),
+    note: "The weight is the number of environment steps each client collected in this round; K = 5.",
+  },
+  {
+    n: "5 · payload per round",
+    body: tex("\\begin{aligned} B_{\\text{round}} &= 3 \\cdot K \\cdot P \\cdot 4 \\\\ &= 3 \\cdot 5 \\cdot 17{,}410 \\cdot 4 = 1{,}044{,}600\\ \\text{bytes} \\end{aligned}"),
+    note: "Fit downlink, fit uplink and evaluation downlink; evaluation replies are scalars and are not counted.",
+  },
+];
+
+const config: [string, string][] = [
+  ["Clients / partitions", "5"],
+  ["Server rounds", "20"],
+  ["Local episodes per client", "N = 2 or N = 5"],
+  ["Evaluation episodes", "10 per client · 10 on the server"],
+  ["Base seed", "42"],
+  ["Optimizer", "Adam, learning rate 0.003, fresh per fit"],
+  ["Discount γ", "0.99"],
+  ["Gradient clip", "5.0 (global norm)"],
+  ["Entropy coefficient", "0.0"],
+  ["Hidden layers", "128, 128 (ReLU)"],
+  ["Parameters", "17,410 float32 · 69,640 bytes"],
+  ["Action sampling", "stochastic in training and evaluation"],
+  ["Deployment", "SuperLink + 5 SuperNodes, loopback, one host"],
+  ["Stack", "Flower 1.44 · PyTorch · Gymnasium CartPole-v1 · Python 3.12"],
+];
+---
+
+<section id="methods" class="section grid" aria-labelledby="methods-title">
+  <div class="num" aria-hidden="true">05</div>
+  <div class="section-head">
+    <p class="eyebrow">Methods &amp; limits</p>
+    <h2 id="methods-title">The update rule, the configuration, and what this cannot show</h2>
+  </div>
+  <p class="lede">
+    Everything above comes from one implementation. This section states the equations as they are coded,
+    the configuration each cell shares, the provenance of the numbers, and the limits that a reader should
+    carry into any conclusion — including the ones this page draws.
+  </p>
+
+  <div class="equations">
+    <h3>The update rule, in five lines</h3>
+    {equations.map((eq) => (
+      <figure class="eq">
+        <figcaption>{eq.n}</figcaption>
+        <div class="math" set:html={eq.body} />
+        <p>{eq.note}</p>
+      </figure>
+    ))}
+  </div>
+
+  <div class="config">
+    <h3>Configuration</h3>
+    <table class="data">
+      <caption>Identical across the four cells unless a row says otherwise.</caption>
+      <tbody>
+        {config.map(([key, value]) => (
+          <tr><th scope="row">{key}</th><td>{value}</td></tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="note">
+      Each cell's full configuration and its centralized step budget are in the downloadable cell JSON
+      files — the <span class="mono">config</span> object and the
+      <span class="mono">central.budget</span> record inside each export.
+    </p>
+  </div>
+
+  <div class="repro">
+    <h3>Reproduce a federated cell</h3>
+    <pre><code>flwr run . local-deployment --run-config \
+  "num-partitions=5 heterogeneous=false num-server-rounds=20 \
+   local-episodes=2 eval-episodes=10 server-eval-episodes=10 \
+   base-seed=42 lr=0.003 gamma=0.99 clip-grad=5.0 min-clients=5"</code></pre>
+    <p class="note">
+      This command belongs to the private training checkout, not to this repository: the site is the
+      static write-up and does not ship the Flower app, the clients or the raw logs. It is shown as
+      provenance for the frozen run, not as a one-command reproduction from this site. For a
+      heterogeneous cell set <span class="mono">heterogeneous=true</span>; for N = 5 set
+      <span class="mono">local-episodes=5</span>. The four-cell matrix is orchestrated by
+      <span class="mono">experiments/run_matrix.py</span>, and the centralized baseline by
+      <span class="mono">experiments/centralized.py</span> with the realized per-round step budget. No
+      absolute paths or ports are reproduced on this site.
+    </p>
+    <h3>Provenance</h3>
+    <dl class="prov">
+      <dt>Source commit</dt><dd class="mono">12715bbf214115105555998bc7bbf56522c27e8c</dd>
+      <dt>Source digest</dt><dd class="mono">595752c9fd6eebfac82b61145dcad6812fd89416a2fcbefb2928d54b09e24fb9</dd>
+      <dt>FAB SHA-256</dt><dd class="mono">1e0e3c46caaeeb7f7ad04ce3fd8e5a898f6aca2650c224aa0ae6f9c34f4a3924</dd>
+      <dt>Frozen tree</dt><dd class="mono">paper/data/matrix_shipped</dd>
+    </dl>
+    <p class="note">
+      The source checkout is private and is not redistributed. The digest above was recomputed from the
+      preserved checkout and matches the baseline recorded before this site was built. The exported JSON is
+      allowlisted: values, labels and hashes only — no paths, addresses or process identifiers.
+    </p>
+  </div>
+
+  <div class="limits">
+    <div>
+      <h3>Limits</h3>
+      <ul>
+        <li><b>One seed per cell.</b> The spread shown is across evaluation episodes at one checkpoint, not across independent runs.</li>
+        <li><b>Ten evaluation episodes.</b> Episode-level standard deviations are often 40–70 return points; small final gaps are not evidence.</li>
+        <li><b>One environment, one small network.</b> CartPole-v1 with a 4 → 128 → 128 → 2 MLP; nothing here establishes behaviour on other tasks or larger models.</li>
+        <li><b>One kind of heterogeneity.</b> Gymnasium pole <span class="mono">length</span> only (the half-pole parameter) — not label skew, value skew, or differing client data volumes.</li>
+        <li><b>Asymmetric baseline.</b> The centralized agent trains on the standard pole even in heterogeneous cells.</li>
+        <li><b>Payload-only accounting.</b> No framing, TLS, retries, serialization overhead, or wide-area latency; all six processes ran on one host over loopback.</li>
+        <li><b>No privacy mechanism.</b> Keeping trajectories local is data locality, not differential privacy, secure aggregation or robustness to poisoning.</li>
+        <li><b>Raw curves.</b> No smoothing; round 0 is the untrained model, evaluated before any fit.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What would strengthen the claim</h3>
+      <ul>
+        <li>Five or more seeds per cell, with intervals across runs rather than across episodes.</li>
+        <li>Fifty to a hundred evaluation episodes per checkpoint, and both stochastic and greedy evaluation.</li>
+        <li>A centralized baseline trained on the same mixed environments, not only the standard pole.</li>
+        <li>Emulated wide-area latency and loss, with serialized-message sizes rather than payload arithmetic.</li>
+        <li>Secure aggregation or differential privacy, and a client-drift stress test.</li>
+        <li>At least one second environment, so “works on CartPole” is not mistaken for “works”.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .equations { grid-column: 2 / 8; }
+  .config { grid-column: 8 / 13; }
+  .repro { grid-column: 2 / 8; margin-top: 26px; }
+  .limits { grid-column: 8 / 13; margin-top: 26px; }
+  h3 { font-size: 1.1rem; margin-bottom: 8px; }
+  .equations h3 { margin-bottom: 12px; }
+
+  .eq {
+    margin: 0 0 16px; padding: 0 0 0 14px; border-left: 1px solid var(--rule-strong);
+    overflow-x: auto;
+  }
+  .eq figcaption {
+    font-family: var(--sans); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--ink-2); margin-bottom: 4px;
+  }
+  .math :global(.katex-display) { margin: 4px 0 6px; }
+  .math :global(.katex) { font-size: 1.02em; }
+  .eq p { font-family: var(--sans); font-size: 12.5px; line-height: 1.5; color: var(--ink-2); }
+
+  .config table { font-size: 12.5px; }
+  .config caption { text-align: left; font-family: var(--sans); font-size: 12px; color: var(--ink-2); padding-bottom: 6px; }
+  .config th { font-weight: 400; color: var(--ink-2); white-space: nowrap; padding-right: 12px; }
+  .config td { color: var(--ink); }
+
+  pre {
+    background: var(--ink); color: var(--paper); padding: 14px 16px; overflow-x: auto;
+    font-family: var(--mono); font-size: 12.5px; line-height: 1.6; margin: 4px 0 10px;
+    border-radius: var(--radius);
+  }
+  pre code { font-family: inherit; }
+
+  .prov { display: grid; grid-template-columns: max-content 1fr; gap: 5px 14px; margin: 4px 0 10px; }
+  .prov dt { font-family: var(--sans); font-size: 12px; color: var(--ink-2); }
+  .prov dd { font-size: 11.5px; color: var(--ink); overflow-wrap: anywhere; }
+
+  .limits { display: grid; grid-template-columns: 1fr; gap: 18px; }
+  .limits ul { padding-left: 1.15em; margin: 2px 0 0; }
+  .limits li { font-family: var(--sans); font-size: 13px; line-height: 1.55; color: var(--ink-2); }
+  .limits li + li { margin-top: 6px; }
+  .limits b { color: var(--ink); font-weight: 500; }
+  .note { font-family: var(--sans); font-size: 12.5px; color: var(--ink-2); line-height: 1.55; }
+  .note .mono { font-size: 0.94em; }
+
+  @media (max-width: 960px) {
+    .equations, .config, .repro, .limits { grid-column: 1 / -1; }
+    .limits { grid-template-columns: 1fr 1fr; gap: 24px; }
+  }
+  @media (max-width: 700px) {
+    .limits { grid-template-columns: 1fr; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+    .math :global(.katex) { font-size: 0.94em; }
+  }
+</style>

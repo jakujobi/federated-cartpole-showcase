@@ -1,0 +1,48 @@
+{
+ "all_requested_artifacts_succeeded": true,
+ "all_runs_succeeded": true,
+ "matrix_complete": true,
+ "mode": "deploy",
+ "generated_utc": "2026-11-20T18:09:27.015882+00:00",
+ "runs_requested": [
+  "homo_N2",
+  "homo_N5",
+  "het_N2",
+  "het_N5"
+ ],
+ "runs": [
+  {
+   "name": "homo_N2",
+   "success": true,
+   "fab_hash_match": true,
+   "source_digest": "595752c9fd6eebfac82b61145dcad6812fd89416a2fcbefb2928d54b09e24fb9",
+   "completion_error": null
+  },
+  {
+   "name": "homo_N5",
+   "success": true,
+   "fab_hash_match": true,
+   "source_digest": "595752c9fd6eebfac82b61145dcad6812fd89416a2fcbefb2928d54b09e24fb9",
+   "completion_error": null
+  },
+  {
+   "name": "het_N2",
+   "success": true,
+   "fab_hash_match": true,
+   "source_digest": "595752c9fd6eebfac82b61145dcad6812fd89416a2fcbefb2928d54b09e24fb9",
+   "completion_error": null
+  },
+  {
+   "name": "het_N5",
+   "success": true,
+   "fab_hash_match": true,
+   "source_digest": "595752c9fd6eebfac82b61145dcad6812fd89416a2fcbefb2928d54b09e24fb9",
+   "completion_error": null
+  }
+ ],
+ "fab": {
+  "bytes": 67830,
+  "files": 10,
+  "sha256": "1e0e3c46caaeeb7f7ad04ce3fd8e5a898f6aca2650c224aa0ae6f9c34f4a3924"
+ }
+}

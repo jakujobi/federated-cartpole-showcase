@@ -1,0 +1,81 @@
+{
+ "schema_version": 1,
+ "generated_utc": "2026-12-08T11:05:40+00:00",
+ "source": {
+  "project": "Flower_Fed_learning (private checkout; not redistributed)",
+  "commit": "12715bbf214115105555998bc7bbf56522c27e8c",
+  "source_digest": "595752c9fd6eebfac82b61145dcad6812fd89416a2fcbefb2928d54b09e24fb9",
+  "fab_sha256": "1e0e3c46caaeeb7f7ad04ce3fd8e5a898f6aca2650c224aa0ae6f9c34f4a3924",
+  "frozen_tree": "paper/data/matrix_shipped"
+ },
+ "transformations": [
+  "CSV rows typed (int/float, empty -> null); no values altered, interpolated or smoothed.",
+  "cum_train_steps added to federated rounds as the running sum of fit_steps_total.",
+  "Absolute paths, process identifiers, run commands, addresses and ports are never exported (allowlists).",
+  "Every export is checked against the frozen anchors and the per-round step match before writing."
+ ],
+ "cells": {
+  "homo_N2": {
+   "rows_federated": 21,
+   "rows_centralized": 21,
+   "rows_clients": 200
+  },
+  "homo_N5": {
+   "rows_federated": 21,
+   "rows_centralized": 21,
+   "rows_clients": 200
+  },
+  "het_N2": {
+   "rows_federated": 21,
+   "rows_centralized": 21,
+   "rows_clients": 200
+  },
+  "het_N5": {
+   "rows_federated": 21,
+   "rows_centralized": 21,
+   "rows_clients": 200
+  }
+ },
+ "sources": {
+  "paper/data/matrix_shipped/het_N2/centralized/budget.json": "4bbd7c9ebbd13ebbcf3adffbf53abcc2855fb2781893569900f8dfd0aabb5f32",
+  "paper/data/matrix_shipped/het_N2/centralized/rounds.csv": "5e2c7b796cd516022e58a88b7c271f566d34e93989f9908de1aa4e3b1f962a73",
+  "paper/data/matrix_shipped/het_N2/clients.csv": "78ffa9e5d6a2b965ed420ff841b6ae4e926a510257629e251f9b3114350eda5c",
+  "paper/data/matrix_shipped/het_N2/comm.json": "302c48f72d8e55b062a00709f1de3da59fc1d1b66ac98569102b0e539c6bfa0c",
+  "paper/data/matrix_shipped/het_N2/config.json": "f0e9f448e20520396ff965ed149de7bc8731a01d78ea1f603f59991c822fd1f1",
+  "paper/data/matrix_shipped/het_N2/orchestration.json": "61040632928200df4fce8c7cff60dc5420b9c066502ad33f989c15bdd96fb33f",
+  "paper/data/matrix_shipped/het_N2/rounds.csv": "7592bc4c5a24d0c3ff22f846fd2cf9baa1554ccd9dfeeaceee80b227f5f5778d",
+  "paper/data/matrix_shipped/het_N2/summary.json": "d3192ec8b0abeeeeef421c447783f5ff8e0c71ec3fb9884af6496e55e6f652ef",
+  "paper/data/matrix_shipped/het_N5/centralized/budget.json": "10c342e682a2b1640abbd17239e654578c560d2031ab83691de5ed9d4c2f75ea",
+  "paper/data/matrix_shipped/het_N5/centralized/rounds.csv": "c80c3ca60e01bd7463abb54d4245253a07df73c90d0694761230573d710f8bcd",
+  "paper/data/matrix_shipped/het_N5/clients.csv": "aaa24c519e54dc81f10cc98156ae88e3f48466c1388cf4cdd8feda4f2bf3deba",
+  "paper/data/matrix_shipped/het_N5/comm.json": "302c48f72d8e55b062a00709f1de3da59fc1d1b66ac98569102b0e539c6bfa0c",
+  "paper/data/matrix_shipped/het_N5/config.json": "73fddecfe15079f77632c6a798568f1bb915d972e4b36cc8d463c1f699bf909c",
+  "paper/data/matrix_shipped/het_N5/orchestration.json": "fe54c31c0da29497761abc517f2151b53ba4e0ae4aa5f32233f1db827dcfd4d4",
+  "paper/data/matrix_shipped/het_N5/rounds.csv": "0ada98da18a6ca307c46d6e463cd7275f70a99b087f271d1948678a549aedabd",
+  "paper/data/matrix_shipped/het_N5/summary.json": "e77c5542de4bfdaa01d27da1ecf18ac15842cc084d719f6e6b59cb72e37786b5",
+  "paper/data/matrix_shipped/homo_N2/centralized/budget.json": "03801eaa62161f84cbcc0853b7499d5d7dd712f41596084a71d3e11aba32f4db",
+  "paper/data/matrix_shipped/homo_N2/centralized/rounds.csv": "7a74846a1c49bd4b3677d5a41e7f8e2f1d02b4d2f3212ea46d6520adf9b66894",
+  "paper/data/matrix_shipped/homo_N2/clients.csv": "67b44fbbee8c186c26e844980066d0f73f85e1645502d695c8c4e3469cb3039e",
+  "paper/data/matrix_shipped/homo_N2/comm.json": "302c48f72d8e55b062a00709f1de3da59fc1d1b66ac98569102b0e539c6bfa0c",
+  "paper/data/matrix_shipped/homo_N2/config.json": "27cc7f6e8aea973961fec443f28db3213e8252badf0ce9fcd64c099bd8d67cc7",
+  "paper/data/matrix_shipped/homo_N2/orchestration.json": "fdedf928866fc0c22028a08d77c03eba4a42964da1d8b3d431a339e0e805740f",
+  "paper/data/matrix_shipped/homo_N2/rounds.csv": "391d12ef9ef9a258c6a627e0fbbcea4d64511a199255829ffd5feb6cc8ef3cce",
+  "paper/data/matrix_shipped/homo_N2/summary.json": "b20ba5bf796fcb7d07ca26298fe7e86fe1deebf4b6655cf18fe8e7f36382ed33",
+  "paper/data/matrix_shipped/homo_N5/centralized/budget.json": "5ebffdf05da493b5944d731a8ac146912402632d2b81072602ac2591a81ee2fe",
+  "paper/data/matrix_shipped/homo_N5/centralized/rounds.csv": "ba711f9a5c790b78d5297b270985fb9bda1c331f158561534923587e6f9dee35",
+  "paper/data/matrix_shipped/homo_N5/clients.csv": "40149534301c5eb6733ed145fb90eb0bc4b346b359286ecbc01ef0bd6402bec6",
+  "paper/data/matrix_shipped/homo_N5/comm.json": "302c48f72d8e55b062a00709f1de3da59fc1d1b66ac98569102b0e539c6bfa0c",
+  "paper/data/matrix_shipped/homo_N5/config.json": "ba46cf75c014f2c31675b6238c8f7e5a3e958c8cebe90c5963b0a221553a6f10",
+  "paper/data/matrix_shipped/homo_N5/orchestration.json": "086ca08952cdcc53af6de99c79b5e01dd814829fdbe4e811048d8bb5c07cef22",
+  "paper/data/matrix_shipped/homo_N5/rounds.csv": "e3e64157eba726b876b05175f52a33ae03b1b1b1224697de92f026e643aee9db",
+  "paper/data/matrix_shipped/homo_N5/summary.json": "aadeb3d51f65135286df504b299a7a4359741881c3c8499b5119a58832a47b48",
+  "paper/data/matrix_shipped/matrix.json": "de2a23c9f63f590eac4e9dfd62df009575f47ce0d38b899526493970dd5560d1"
+ },
+ "generated": {
+  "homo_N2.json": "5f8b2c6d12673f81bd9f971812a5edd240c59b86d1a3a94f50f807341e4f89ca",
+  "homo_N5.json": "390251068257afc6821622d583c7767210849ede981803e6b0d0676fbf7ec1ca",
+  "het_N2.json": "ef85bc62fa7bdfdb0cf2db41efbae72cbee5335c85bac785c230c0bfbe1d862d",
+  "het_N5.json": "4894f7890176b307bea4f825cee02b4cac74dd6fa14a9b127612e5a57da4d986",
+  "matrix.json": "367008ce82262c1aa78e34cafa6d87cb8e0d1b2860875dab32e59411b2a3e6ef"
+ }
+}

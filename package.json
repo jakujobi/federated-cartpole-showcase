@@ -1,0 +1,36 @@
+{
+  "name": "federated-cartpole-showcase",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Federated CartPole — an interactive exploration of distributed reinforcement learning (AIE 721 PA1 Track B). Static Astro research showcase.",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1",
+    "build": "astro build",
+    "preview": "astro preview --host 127.0.0.1",
+    "check": "astro check",
+    "export:data": "python3 scripts/export_data.py",
+    "preserve": "python3 scripts/preserve_check.py --project ../Flower_Fed_learning --compare evidence/preservation-baseline.json",
+    "test": "node --test tests/data.test.mjs",
+    "test:e2e": "playwright test",
+    "capture": "node scripts/capture.mjs",
+    "render:explainer": "node scripts/explainer-render.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/source-serif-4": "5.3.2",
+    "@fontsource/ibm-plex-mono": "5.3.2",
+    "@fontsource/ibm-plex-sans": "5.3.1",
+    "katex": "0.19.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.2",
+    "astro": "5.18.2",
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "node": ">=22.19.0",
+    "npm": ">=9.6.5"
+  }
+}

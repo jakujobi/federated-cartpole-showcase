@@ -1,0 +1,63 @@
+---
+// Figure: five carts on a track, each with its client's Gymnasium pole `length` parameter
+// (half the geometric pole; schematic, not a trajectory).
+interface Props {
+  id: string;
+  lengths: number[];
+  labels: string[];
+  caption: string;
+  heading?: string;
+}
+const { id, lengths, labels, caption, heading } = Astro.props;
+const W = 520, H = 300, base = 250;
+const xs = lengths.map((_, i) => 60 + i * 100);
+const poleHeight = (length: number) => Math.round(length * 188); // 0.32 m -> 60 px, 0.66 m -> 124 px
+---
+
+<figure class="fig">
+  <div class="frame">
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby={`${id}-title ${id}-desc`} width={W} height={H}>
+      <title id={`${id}-title`}>Five carts whose Gymnasium pole length parameters differ</title>
+      <desc id={`${id}-desc`}>
+        {lengths.map((length, i) => `Client ${i + 1}: Gymnasium length ${length.toFixed(2)} metres (half-pole; geometric pole ${(length * 2).toFixed(2)} metres).`).join(" ")}
+        Pole heights are drawn in proportion to the recorded parameters; the carts do not move.
+      </desc>
+      {heading && <text x="24" y="30" class="heading">{heading}</text>}
+      <line x1="24" y1={base + 8} x2={W - 24} y2={base + 8} class="track" />
+      {lengths.map((length, i) => {
+        const x = xs[i];
+        const h = poleHeight(length);
+        return (
+          <g>
+            <rect x={x - 20} y={base - 18} width="40" height="26" rx="2" class="cart" />
+            <circle cx={x - 10} cy={base + 12} r="6" class="wheel" />
+            <circle cx={x + 10} cy={base + 12} r="6" class="wheel" />
+            <line x1={x} y1={base - 18} x2={x} y2={base - 18 - h} class="pole" />
+            <circle cx={x} cy={base - 18 - h} r="5" class="tip" />
+            <text x={x} y={base + 42} text-anchor="middle" class="lbl">{labels[i]}</text>
+            <text x={x + 12} y={base - 22 - h} class="len">{length.toFixed(2)} m</text>
+          </g>
+        );
+      })}
+    </svg>
+  </div>
+  <figcaption class="cap" set:html={caption} />
+</figure>
+
+<style>
+  .fig { margin: 0; }
+  svg { display: block; width: 100%; height: auto; }
+  .track { stroke: var(--rule-strong); stroke-width: 1.4; }
+  .cart { fill: var(--surface); stroke: var(--ink); stroke-width: 1.3; }
+  .wheel { fill: var(--surface); stroke: var(--ink); stroke-width: 1.3; }
+  .pole { stroke: var(--accent); stroke-width: 3; stroke-linecap: round; }
+  .tip { fill: var(--accent); }
+  text { font-family: var(--sans); font-size: 12px; fill: var(--ink-2); }
+  .heading { font-size: 11.5px; letter-spacing: 0.08em; fill: var(--ink-2); }
+  .len { font-family: var(--mono); font-size: 11.5px; fill: var(--ink); }
+  @media (max-width: 560px) {
+    text { font-size: 20px; }
+    .heading { font-size: 16px; }
+    .len { font-size: 18px; }
+  }
+</style>

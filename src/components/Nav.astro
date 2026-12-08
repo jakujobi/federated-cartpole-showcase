@@ -1,0 +1,61 @@
+---
+const links = [
+  { href: "#task", label: "Task" },
+  { href: "#federation", label: "Federation" },
+  { href: "#experiments", label: "Experiments" },
+  { href: "#demo", label: "Demonstrations" },
+  { href: "#methods", label: "Methods" },
+];
+---
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Federated CartPole <span class="ctx">· AIE 721 · John Akujobi</span></a>
+    <nav aria-label="Sections">
+      <ul>
+        {links.map((link) => (
+          <li>
+            <a href={link.href}>
+              <span class="long">{link.label}</span>
+              <span class="short">{link.label === "Experiments" ? "Results" : link.label === "Demonstrations" ? "Demos" : link.label}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .nav {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--paper);
+    border-bottom: 1px solid var(--rule);
+  }
+  .wrap {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px 20px;
+    min-height: 54px; flex-wrap: wrap; padding-top: 6px; padding-bottom: 6px;
+  }
+  .brand {
+    font-family: var(--sans); font-size: 14px; font-weight: 600; letter-spacing: 0.02em;
+    color: var(--ink); text-decoration: none;
+  }
+  .brand span { font-weight: 400; color: var(--ink-2); }
+  .short { display: none; }
+  ul { display: flex; gap: 20px; list-style: none; margin: 0; padding: 0; font-family: var(--sans); font-size: 13px; flex-wrap: wrap; }
+  a { color: var(--ink-2); text-decoration: none; padding: 6px 0; display: inline-block; }
+  a:hover { color: var(--ink); }
+  @media (max-width: 720px) {
+    .wrap { justify-content: flex-start; }
+    nav { width: 100%; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+    nav::-webkit-scrollbar { display: none; }
+    ul { gap: 16px; flex-wrap: nowrap; padding-bottom: 2px; }
+  }
+  @media (max-width: 560px) {
+    .ctx { display: none; }
+    .long { display: none; }
+    .short { display: inline; }
+    ul { gap: 12px; font-size: 13px; }
+    a { padding: 5px 0; }
+  }
+</style>

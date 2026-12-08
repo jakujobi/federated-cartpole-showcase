@@ -1,0 +1,345 @@
+---
+// Section 02 — federation architecture: logical round stepper + deployment topology.
+const phases = [
+  {
+    id: "broadcast",
+    title: "Broadcast the global parameters",
+    text: "The server sends the current global parameters θ to all five clients. What is exchanged is model parameters rather than training trajectories or optimizer state; Flower's control and configuration messages also travel and are not part of the accounted payload.",
+  },
+  {
+    id: "trajectories",
+    title: "Collect local trajectories",
+    text: "Each client plays N episodes in its own CartPole with the current policy, sampling actions from the softmax. Trajectories stay on the client.",
+  },
+  {
+    id: "fit",
+    title: "Fit with one REINFORCE update",
+    text: "Discounted returns are normalized across all steps of the batch; one fresh Adam update (lr 0.003, gradient clip 5) minimizes the mean of −log π(a|s)·Ĝ.",
+  },
+  {
+    id: "return",
+    title: "Return parameters and metrics",
+    text: "Each client sends back its updated parameters θ_k together with per-client metrics. Among them is the environment step count s_k collected while training — the number Flower uses as that client's FedAvg weight.",
+  },
+  {
+    id: "avg",
+    title: "Average, weighted by steps",
+    text: "θ ← Σ_k (s_k / Σ_j s_j) · θ_k. A client that practised longer counts for more, because episodes have different lengths.",
+  },
+  {
+    id: "eval",
+    title: "Evaluate the new global policy",
+    text: "Each client evaluates the averaged policy over 10 episodes on its own environment; the server evaluates it over 10 episodes on the standard pole and logs the mean.",
+  },
+  {
+    id: "repeat",
+    title: "Repeat",
+    text: "Rounds repeat: 20 times in the experiments, 2 in the short rehearsal shown as an edited replay. Round 0 of every log is the untrained model, evaluated before any training.",
+  },
+];
+
+// Without JavaScript the stepper buttons and keyboard hint do nothing; a
+// noscript-only stylesheet hides them and the empty live region while the
+// static seven-phase list in the figure caption stays readable.
+const stepperNoJsStyle = `<style>.stepper .controls, .stepper .hint, .stepper [data-live] { display: none !important; }</style>`;
+---
+
+<section id="federation" class="section grid" aria-labelledby="fed-title">
+  <noscript set:html={stepperNoJsStyle} />
+  <div class="num" aria-hidden="true">02</div>
+  <div class="section-head">
+    <p class="eyebrow">Federation</p>
+    <h2 id="fed-title">One round: broadcast, local practice, weighted average, evaluation</h2>
+  </div>
+  <p class="lede">
+    The logical roles are simple — one coordinator, five learners — and Flower runs each of them as a
+    separate process. Step through a round to see what moves, what stays local, and why the average is
+    weighted the way it is.
+  </p>
+
+  <figure class="stepper" aria-labelledby="fig-round-title" data-stepper>
+    <div class="diagram-wrap">
+      <svg class="diagram desktop" viewBox="0 0 760 340" role="img" aria-labelledby="round-title round-desc" width="760" height="340">
+        <title id="round-title">One federated round: a SuperLink above five SuperNodes, with parameter traffic in both directions</title>
+        <desc id="round-desc">The server box at the top connects to five client boxes at the bottom. Downward arrows carry parameters for fitting and evaluation; upward arrows carry updated parameters and per-client metrics, including the step counts used as FedAvg weights.</desc>
+
+        <g class="server">
+          <rect x="250" y="20" width="260" height="78" rx="2" class="box" />
+          <text x="380" y="44" text-anchor="middle">SuperLink · server app</text>
+          <g class="phase-el" data-phase-group="avg"><rect x="264" y="60" width="112" height="22" rx="2" class="chip" /><text x="320" y="75" text-anchor="middle" class="dim">step-weighted FedAvg</text></g>
+          <g class="phase-el" data-phase-group="eval"><rect x="384" y="60" width="112" height="22" rx="2" class="chip" /><text x="440" y="75" text-anchor="middle" class="dim">evaluate · 10 episodes</text></g>
+        </g>
+        <g class="phase-el" data-phase-group="repeat">
+          <path d="M512 36 C 566 36 566 82 512 82" class="flow" /><polygon points="512,82 524,76 524,88" class="head" />
+          <text x="574" y="63" class="dim">next round</text>
+        </g>
+
+        {
+          [0, 1, 2, 3, 4].map((i) => {
+            const x = 20 + i * 148;
+            return (
+              <g class="client">
+                <g class="phase-el" data-phase-group="broadcast eval">
+                  <line x1={x + 40} y1="98" x2={x + 40} y2="216" class="flow" /><polygon points={`${x + 40},224 ${x + 34},212 ${x + 46},212`} class="head" />
+                </g>
+                <g class="phase-el" data-phase-group="return">
+                  <line x1={x + 80} y1="222" x2={x + 80} y2="106" class="flow" /><polygon points={`${x + 80},98 ${x + 74},110 ${x + 86},110`} class="head" />
+                </g>
+                <rect x={x} y="230" width="120" height="90" rx="2" class="box" />
+                <text x={x + 60} y="250" text-anchor="middle">SuperNode {i + 1}</text>
+                <text x={x + 60} y="264" text-anchor="middle" class="dim">client app</text>
+                <g class="phase-el" data-phase-group="trajectories">
+                  <rect x={x + 8} y="272" width="60" height="40" rx="2" class="chip" />
+                  <rect x={x + 24} y="290" width="18" height="8" class="cart" />
+                  <line x1={x + 33} y1="290" x2={x + 40} y2="276" class="pole" />
+                  <text x={x + 38} y="308" text-anchor="middle" class="mono">env</text>
+                </g>
+                <g class="phase-el" data-phase-group="fit">
+                  <rect x={x + 68} y="272" width="44" height="40" rx="2" class="chip" />
+                  <text x={x + 90} y="296" text-anchor="middle" class="mono">policy</text>
+                </g>
+              </g>
+            );
+          })
+        }
+      </svg>
+
+      <svg class="diagram mobile" viewBox="0 0 360 620" role="img" aria-labelledby="round-title-m round-desc-m" width="360" height="620">
+        <title id="round-title-m">One federated round, stacked: a SuperLink above five SuperNodes</title>
+        <desc id="round-desc-m">The server connects to five clients. The left spine carries parameters down; the right spine carries updated parameters and per-client metrics, including FedAvg step counts, up.</desc>
+        <g class="server">
+          <rect x="48" y="16" width="264" height="64" rx="2" class="box" />
+          <text x="180" y="40" text-anchor="middle">SuperLink · server app</text>
+          <g class="phase-el" data-phase-group="avg"><rect x="60" y="52" width="118" height="20" rx="2" class="chip" /><text x="119" y="66" text-anchor="middle" class="dim">step-weighted FedAvg</text></g>
+          <g class="phase-el" data-phase-group="eval"><rect x="184" y="52" width="116" height="20" rx="2" class="chip" /><text x="242" y="66" text-anchor="middle" class="dim">eval · 10 episodes</text></g>
+        </g>
+        <g class="phase-el" data-phase-group="repeat">
+          <path d="M314 26 C 346 26 346 70 314 70" class="flow" /><polygon points="314,70 324,64 324,76" class="head" />
+        </g>
+        <g class="phase-el" data-phase-group="broadcast eval">
+          <line x1="20" y1="48" x2="20" y2="556" class="flow" /><line x1="48" y1="48" x2="20" y2="48" class="flow" />
+        </g>
+        <g class="phase-el" data-phase-group="return">
+          <line x1="340" y1="48" x2="340" y2="556" class="flow" /><line x1="312" y1="48" x2="340" y2="48" class="flow" /><polygon points="314,48 326,42 326,54" class="head" />
+        </g>
+        {
+          [0, 1, 2, 3, 4].map((i) => {
+            const y = 110 + i * 96;
+            return (
+              <g class="client">
+                <g class="phase-el" data-phase-group="broadcast eval">
+                  <line x1="20" y1={y + 32} x2="44" y2={y + 32} class="flow" /><polygon points={`48,${y + 32} 36,${y + 26} 36,${y + 38}`} class="head" />
+                </g>
+                <g class="phase-el" data-phase-group="return">
+                  <line x1="312" y1={y + 32} x2="336" y2={y + 32} class="flow" /><polygon points={`340,${y + 32} 328,${y + 26} 328,${y + 38}`} class="head" />
+                </g>
+                <rect x="48" y={y} width="264" height="64" rx="2" class="box" />
+                <text x="180" y={y + 22} text-anchor="middle">SuperNode {i + 1} · client app</text>
+                <g class="phase-el" data-phase-group="trajectories">
+                  <rect x="60" y={y + 32} width="118" height="24" rx="2" class="chip" />
+                  <rect x="72" y={y + 46} width="14" height="6" class="cart" /><line x1="79" y1={y + 46} x2="85" y2={y + 34} class="pole" />
+                  <text x="136" y={y + 48} text-anchor="middle" class="mono">own CartPole</text>
+                </g>
+                <g class="phase-el" data-phase-group="fit">
+                  <rect x="184" y={y + 32} width="116" height="24" rx="2" class="chip" />
+                  <text x="242" y={y + 48} text-anchor="middle" class="mono">one update</text>
+                </g>
+              </g>
+            );
+          })
+        }
+      </svg>
+
+      <div class="diagram-key">
+        <p><span class="arrow down" aria-hidden="true">↓</span> parameters θ to every client — fit downlink and evaluation downlink</p>
+        <p><span class="arrow up" aria-hidden="true">↑</span> updated parameters θ<sub>k</sub> and per-client metrics, including the step count s<sub>k</sub> used as the FedAvg weight — fit uplink</p>
+      </div>
+    </div>
+
+    <div class="panel" role="group" aria-roledescription="stepper" aria-label="Round phases">
+      <p class="progress mono" aria-hidden="true"><span data-step>1</span> / 7</p>
+      <h3 data-title> Broadcast the global parameters</h3>
+      <p class="phase-text" data-text>
+        The server sends the current global parameters θ to all five clients. What is exchanged is model
+        parameters rather than training trajectories or optimizer state; Flower's control and
+        configuration messages also travel and are not part of the accounted payload.
+      </p>
+      <div class="controls">
+        <button type="button" class="btn ghost" data-restart>Restart</button>
+        <button type="button" class="btn ghost" data-back>Back</button>
+        <button type="button" class="btn primary" data-play>Play</button>
+        <button type="button" class="btn ghost" data-next>Next</button>
+      </div>
+      <p class="hint">Left and right arrow keys also step; the diagram highlights what moves at each phase.</p>
+      <p class="sr-only" aria-live="polite" data-live></p>
+    </div>
+
+    <figcaption class="cap" id="fig-round-title">
+      <b>Figure 4.</b> One federated round — a conceptual schematic of the implemented code path, not a
+      replay of logged per-client states and not a full protocol trace. Trajectories stay in the client
+      boxes; the arrows show the model parameters and the FedAvg weight (the step count s<sub>k</sub>).
+      The real messages also carry Flower configuration and per-client metrics, which the diagram omits.
+      <details>
+        <summary>All seven phases as text</summary>
+        <ol>
+          {phases.map((phase) => (
+            <li data-phase-id={phase.id}><strong>{phase.title}.</strong> {phase.text}</li>
+          ))}
+        </ol>
+      </details>
+    </figcaption>
+  </figure>
+
+  <figure class="deploy">
+    <div class="frame">
+      <svg class="diagram desktop" viewBox="0 0 560 260" role="img" aria-labelledby="dep-title dep-desc" width="560" height="260">
+        <title id="dep-title">Deployment topology: six processes on one host</title>
+        <desc id="dep-desc">Inside a box labelled one host, loopback, a SuperLink process connects to five SuperNode processes. The Flower command line drives the SuperLink.</desc>
+        <rect x="8" y="8" width="544" height="240" rx="2" class="host" />
+        <text x="24" y="30" class="dim">ONE HOST · LOOPBACK · SIX PROCESSES</text>
+        <rect x="24" y="42" width="170" height="58" rx="2" class="proc" />
+        <text x="109" y="66" text-anchor="middle">SuperLink</text>
+        <text x="109" y="84" text-anchor="middle" class="mono">flower-superlink</text>
+        <rect x="24" y="180" width="170" height="36" rx="2" class="proc soft" />
+        <text x="109" y="203" text-anchor="middle" class="mono">flwr run . (driver)</text>
+        <line x1="109" y1="100" x2="109" y2="180" class="link" />
+        {
+          [0, 1, 2, 3, 4].map((i) => {
+            const y = 38 + i * 34;
+            return (
+              <g>
+                <line x1="194" y1={71} x2="250" y2={y + 13} class="link" />
+                <rect x="250" y={y} width="160" height="26" rx="2" class="proc" />
+                <text x="330" y={y + 17} text-anchor="middle">SuperNode {i + 1}</text>
+              </g>
+            );
+          })
+        }
+        <text x="24" y="238" class="dim">SuperLink: FedAvg · evaluation · logging</text>
+        <text x="250" y="238" class="dim">each SuperNode: own CartPole · policy · one fit</text>
+      </svg>
+      <svg class="diagram mobile" viewBox="0 0 360 300" role="img" aria-labelledby="dep-title-m dep-desc-m" width="360" height="300">
+        <title id="dep-title-m">Deployment topology, stacked: six processes on one host</title>
+        <desc id="dep-desc-m">Inside one host over loopback, a SuperLink server process connects to five SuperNode client processes; the Flower command line drives the SuperLink.</desc>
+        <rect x="6" y="6" width="348" height="288" rx="2" class="host" />
+        <text x="18" y="24" class="dim">ONE HOST · LOOPBACK · SIX PROCESSES</text>
+        <rect x="20" y="34" width="320" height="42" rx="2" class="proc" />
+        <text x="180" y="52" text-anchor="middle">SuperLink · server app</text>
+        <text x="180" y="68" text-anchor="middle" class="dim mono">FedAvg · evaluation · logging</text>
+        <line x1="12" y1="55" x2="12" y2="218" class="link" />
+        {
+          [0, 1, 2, 3, 4].map((i) => {
+            const y = 86 + i * 30;
+            return (
+              <g>
+                <line x1="12" y1={y + 12} x2="20" y2={y + 12} class="link" />
+                <rect x="20" y={y} width="320" height="24" rx="2" class="proc" />
+                <text x="180" y={y + 16} text-anchor="middle">SuperNode {i + 1} · client app</text>
+              </g>
+            );
+          })
+        }
+        <rect x="20" y="238" width="320" height="32" rx="2" class="proc soft" />
+        <text x="180" y="258" text-anchor="middle" class="mono">flwr run . (driver)</text>
+        <text x="18" y="286" class="dim">addresses are ephemeral; loopback only</text>
+      </svg>
+    </div>
+    <figcaption class="cap">
+      <b>Figure 5.</b> Deployment mode, as the assignment requires: the SuperLink and each SuperNode are
+      separate processes connected over the network stack, so a client could join from another machine.
+      These experiments ran all six on one host over loopback — not five physical computers.
+    </figcaption>
+  </figure>
+
+  <div class="text">
+    <h3>What is exchanged, and what is not</h3>
+    <p>
+      Three full model copies per client per round: the parameters sent down for fitting, the updated
+      parameters sent back up, and the parameters sent down again for client-side evaluation. Evaluation
+      replies carry scalars only. 17,410 float32 values make 69,640 bytes a copy; five clients and three
+      copies make 1,044,600 bytes a round. The estimate counts model parameter copies only — Flower's
+      control, configuration and metric messages are not in it.
+    </p>
+    <h3>Why weight by steps</h3>
+    <p>
+      An episode can last 9 steps or 400. Counting each client as one vote would let a client that
+      barely practised outweigh one that practised forty times longer, so FedAvg's weights here are the
+      environment steps each client actually collected — the assignment's Track B requirement, and the
+      same quantity the centralized baseline is matched on.
+    </p>
+    <p class="note">Keeping trajectories local is data locality, not a privacy guarantee: no differential privacy, secure aggregation or robust aggregation is used.</p>
+  </div>
+</section>
+
+<style>
+  .stepper { grid-column: 2 / 13; display: grid; grid-template-columns: 9fr 3fr; gap: 22px; align-items: start; }
+  .diagram-wrap { min-width: 0; }
+  .diagram { display: block; width: 100%; height: auto; }
+  .diagram.mobile { display: none; }
+  .panel { border-left: 1px solid var(--rule); padding-left: 18px; }
+  .panel:focus-visible { outline: 2px solid var(--focus); outline-offset: 6px; }
+  .progress { font-size: 12px; color: var(--ink-2); margin-bottom: 10px; letter-spacing: 0.04em; }
+  .panel h3 { font-size: 1.125rem; margin-bottom: 8px; }
+  .phase-text { font-family: var(--sans); font-size: 14px; line-height: 1.55; color: var(--ink-2); margin-bottom: 16px; }
+  .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .controls .btn { min-height: 40px; padding: 8px 12px; font-size: 13px; }
+  .diagram-key { margin-top: 12px; display: grid; gap: 3px; }
+  .diagram-key p { font-family: var(--sans); font-size: 12.5px; line-height: 1.45; color: var(--ink-2); }
+  .arrow { font-family: var(--mono); font-size: 14px; color: var(--accent); margin-right: 3px; }
+  .arrow.up { color: var(--ink-2); }
+  .hint { font-family: var(--sans); font-size: 12px; color: var(--ink-2); margin-top: 12px; }
+  .stepper > .cap { grid-column: 1 / -1; }
+  .stepper .cap details { margin-top: 8px; }
+  .stepper .cap ol { font-family: var(--sans); font-size: 13.5px; line-height: 1.55; color: var(--ink-2); padding-left: 1.4em; margin: 4px 0 12px; }
+  .stepper .cap li + li { margin-top: 6px; }
+  .stepper .cap strong { color: var(--ink); }
+
+  .deploy { grid-column: 2 / 8; }
+  .text { grid-column: 8 / 13; }
+  .text h3 { font-size: 1.0625rem; margin-bottom: 6px; }
+  .text p { font-size: var(--fs-small); line-height: 1.6; margin-bottom: 18px; }
+  .note { color: var(--ink-2); }
+
+  .chip { fill: var(--paper); stroke: var(--rule-strong); stroke-width: 1; }
+  .box { fill: var(--surface); stroke: var(--ink); stroke-width: 1.2; }
+  .stepper svg text, .deploy svg text { font-family: var(--sans); font-size: 12px; fill: var(--ink); }
+  .stepper svg .dim, .deploy svg .dim { font-size: 10.5px; fill: var(--ink-2); }
+  .stepper svg .mono, .deploy svg .mono { font-family: var(--mono); font-size: 10px; }
+  .head { fill: var(--ink-2); }
+  .flow + .head, .phase-el .head { fill: var(--ink-2); }
+  .phase-el.on .head { fill: var(--accent); }
+  .phase-el.on .flow { stroke: var(--accent); }
+  .phase-el.on .chip { stroke: var(--accent); }
+  .phase-el.on .box { stroke: var(--accent); }
+  .cart { fill: var(--surface); stroke: var(--ink); stroke-width: 1; }
+  .host { fill: none; stroke: var(--rule-strong); stroke-dasharray: 4 3; }
+  .proc { fill: var(--surface); stroke: var(--ink); stroke-width: 1.2; }
+  .proc.soft { stroke: var(--rule-strong); }
+  .link { stroke: var(--ink-2); stroke-width: 1.1; }
+
+  @media (max-width: 960px) {
+    .stepper { grid-column: 1 / -1; grid-template-columns: 1fr; }
+    .panel { border-left: 0; border-top: 1px solid var(--rule); padding: 14px 0 0; }
+    .deploy, .text { grid-column: 1 / -1; }
+  }
+  @media (max-width: 640px) {
+    .diagram.desktop { display: none; }
+    .diagram.mobile { display: block; }
+  }
+</style>
+
+<script>
+  import { initStepper } from "./interactive/stepper";
+
+  const root = document.querySelector<HTMLElement>("[data-stepper]");
+  if (root) {
+    // Focus and the arrow-key instruction only make sense once the stepper
+    // actually runs; without JavaScript the panel stays a plain named group.
+    const panel = root.querySelector<HTMLElement>(".panel");
+    if (panel) {
+      panel.tabIndex = 0;
+      panel.setAttribute("aria-label", "Round phases. Use the left and right arrow keys to step.");
+    }
+    initStepper(root);
+  }
+</script>

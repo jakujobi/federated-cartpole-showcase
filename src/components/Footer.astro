@@ -1,0 +1,41 @@
+---
+const year = 2026;
+---
+
+<footer class="foot">
+  <div class="wrap grid">
+    <div class="about">
+      <p class="title">Federated CartPole</p>
+      <p>An interactive exploration of distributed reinforcement learning. John Akujobi, AIE 721
+        Distributed Machine Learning Systems, Programming Assignment I (Track B), {year}.</p>
+    </div>
+    <div class="facts">
+      <p class="mono">SOURCE DIGEST 595752c9…e24fb9</p>
+      <p class="mono">COMMIT 12715bbf · MATRIX COMPLETE · FAB MATCH</p>
+      <p>Built only from the frozen submission matrix. Single-seed observations, not statistical claims.</p>
+    </div>
+    <div class="notices">
+      <p>No analytics, no tracking, no external requests. Fonts are self-hosted under the SIL Open Font License;
+        typesetting uses KaTeX (MIT).</p>
+      <p>License for this site and its data: to be chosen by the author before any publication.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .foot {
+    background: var(--footer-bg); color: var(--footer-ink);
+    margin-top: 0; padding: 48px 0 56px; font-family: var(--sans); font-size: 13.5px; line-height: 1.55;
+  }
+  .grid { row-gap: 20px; }
+  .about { grid-column: 1 / 6; }
+  .facts { grid-column: 6 / 9; }
+  .notices { grid-column: 9 / 13; }
+  p { color: var(--footer-ink-2); max-width: none; }
+  p + p { margin-top: 8px; }
+  .title { font-family: var(--serif); font-size: 1.125rem; color: var(--footer-ink); margin-bottom: 4px; }
+  .mono { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.04em; }
+  @media (max-width: 960px) {
+    .about, .facts, .notices { grid-column: 1 / -1; }
+  }
+</style>
