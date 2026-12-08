@@ -113,11 +113,12 @@ instruction, an unnamed no-JavaScript chart panel, and a silent cancelled touch 
 corrected and independently rechecked on the rebuilt site. See `TEST_REPORT.md` for the executed
 checks and their limits.
 
-The project has no showcase commit. A checksum identifies an archive, not a version-controlled source
-tree. Final checks used supported Node 22.23.5 and npm 10.9.9 with the existing dependencies; a clean
-installation remains unverified. Earlier checks used older versions below the declared requirements.
-This candidate is not approval to publish, deploy, push, change visibility, grant a licence or
-distribute private course material.
+The repository now has a root commit, `d643044` on `main`; a release archive's checksum still
+identifies the packaged 0.2.0 snapshot separately. Final checks used supported Node 22.23.5 and npm
+10.9.9, and a fresh clone of that commit completed `npm ci`, `astro check`, the production build and
+the data tests with a warm npm cache. A cold-cache install was not tested. Earlier checks used older
+versions below the declared requirements. This candidate is not approval to publish, deploy, push,
+change visibility, grant a licence or distribute private course material.
 
 ## 0.2.0 local candidate status (2026-12-08)
 
@@ -142,7 +143,9 @@ The corrected 0.2.0 candidate has no remaining local release blocker: Astro diag
 tests, 10 scanner tests, the production build, Firefox 32/32, Chromium 32/32, the 97-file release
 scan, the 487.3 KiB non-video payload measurement and the protected-checkout preservation check all
 pass. The 82-second MP4 has 1,968 frames, H.264 High/yuv420p, no audio, clean full decode and
-faststart atom order. Independent visual re-review passed after the final footer repair.
+faststart atom order. Independent visual re-review passed after the final footer repair. A fresh
+clone of the committed tree also completed `npm ci`, `astro check`, the production build and the data
+tests under Node 22.23.5 / npm 10.9.9, using a warm npm cache.
 
 This verdict approves only local owner review. It is **not** approval to publish, deploy, push,
 change repository visibility, distribute the owner-review source package or grant a licence. The

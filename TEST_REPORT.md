@@ -11,13 +11,12 @@ edited.
 
 ## Environment
 
-- Final runs: Node.js 22.23.5, npm 10.9.9, Python 3.14.4, Playwright 1.65.2 and FFmpeg/FFprobe,
-  using existing dependencies.
+- Final runs: Node.js 22.23.5, npm 10.9.9, Python 3.14.4, Playwright 1.65.2 and FFmpeg/FFprobe.
 - Astro requires npm 9.6.5 or newer, and locked transitive dependency `undici` declares Node 22.19.0
-  or newer. The version-1 lockfile was produced by npm 6. An isolated, offline `npm ci --ignore-scripts`
-  with the supported versions installed 367 packages but warned that some old-lockfile metadata was
-  unavailable in cache. It did not run lifecycle scripts or build the site, so a normal clean install
-  and build remain unverified.
+  or newer. A fresh clone of commit `d643044` used those supported versions: `npm ci` installed 367
+  packages, `npm run check` reported 0/0/0, `npm run build` produced `dist/`, and `npm test` passed
+  24/24. npm warned that the version-1 lockfile (created by npm 6) needed supplemental metadata from
+  the registry, and the install used a warm cache; a cold-cache install was not tested.
 - Browser automation used locally installed Firefox and Chromium. Each suite started a fresh
   loopback-only preview on a free port; no preview was reused and all preview servers were stopped.
 - The explainer renderer uses the installed Playwright Chromium executable and local FFmpeg. It
@@ -108,8 +107,8 @@ Final evidence:
 - The checks do not establish accessibility with a real screen reader or physical mobile device,
   or correctness in WebKit and every browser or viewport.
 - Rebuilding the frozen exports or running the preservation comparison requires the separate private
-  training checkout, which is not redistributed. A clean installation using supported Node and npm
-  remains untested.
+  training checkout, which is not redistributed. A cold-cache or offline clean installation was not
+  tested; the verified clean clone used a warm npm cache.
 - The static output assumes domain-root hosting; a subpath requires an Astro `base` configuration and
   a new build. These checks cover the local build, not the live Netlify deployment.
 - The local owner-review source package includes audit/evidence material, including private archive

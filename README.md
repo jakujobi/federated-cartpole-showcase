@@ -50,11 +50,14 @@ rounds = 20,892,000 bytes (19.92 MiB). This is an accounting identity, not a net
 
 ## Commands
 
-The final checks ran with Node.js 22.23.5 and npm 10.9.9 using already-installed dependencies. The
-project declares Node 22.19.0 or newer because a locked transitive dependency (`undici`) requires it;
-Astro requires npm 9.6.5 or newer. The existing version-1 lockfile was generated with npm 6; a clean
-install with supported Node and npm has not yet been verified. The local showcase repository has no
-commits yet; a release archive's checksum, not a site commit, identifies the packaged snapshot.
+The final checks ran with Node.js 22.23.5 and npm 10.9.9, and a fresh clone of the repository also
+installed and built successfully with those versions. The project declares Node 22.19.0 or newer
+because a locked transitive dependency (`undici`) requires it; Astro requires npm 9.6.5 or newer.
+The version-1 lockfile from npm 6 triggers a one-time “old lockfile” warning while npm fetches
+supplemental metadata from the registry, but `npm ci`, `astro check`, the production build and the
+data tests all passed. The install used a warm npm cache; a cold-cache installation was not tested.
+The repository's root commit is `d643044`; a release archive's checksum still identifies the packaged
+0.2.0 snapshot separately.
 
 ```sh
 npm ci                 # install dependencies from the lockfile
