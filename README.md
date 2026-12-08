@@ -7,12 +7,12 @@ site lets a reader inspect the four frozen experiment cells, compare federated w
 training at matched step budgets, watch an original silent explainer plus two recorded demonstrations,
 and read the methods and limits.
 
-This repository is the **0.2.0 local release candidate**. The earlier site is publicly deployed at
-[https://fedcartpole.netlify.app/](https://fedcartpole.netlify.app/) by the owner's decision.
-The live deployment and this working tree are separate things: changes made after that deployment —
-including the 0.2.0 explainer and its documentation updates — are **not** deployed, so the live site
-does not match this tree. Publishing the repository (a public GitHub push), licensing
-and visibility remain the owner's decisions.
+This repository is the **0.2.0 release**. The source is public at
+[https://github.com/jakujobi/federated-cartpole-showcase](https://github.com/jakujobi/federated-cartpole-showcase)
+and the site is hosted at [https://fedcartpole.netlify.app/](https://fedcartpole.netlify.app/); see
+`TEST_REPORT.md` for the deployment status of this build. The source code is licensed under the
+Hippocratic License 2.1; the prose, figures, data and videos are licensed under CC BY 4.0. See
+[Licence](#licence).
 
 ## What the experiment shows
 
@@ -78,6 +78,19 @@ npm run render:explainer           # regenerate public/media/explainer.mp4 and p
 Playwright. It renders 1,968 SVG frames locally; the resulting static site has no FFmpeg or browser
 runtime dependency. `npm run render:explainer -- --poster-only` regenerates just the poster.
 
+## Deployment
+
+Netlify is configured by `netlify.toml`: it runs `npm run build` and publishes `dist/`. For a manual
+deploy, build and upload that directory:
+
+```sh
+npm run build
+npx netlify-cli deploy --prod --dir=dist
+```
+
+The CLI needs a one-time `netlify login` and `netlify link` to the existing site. Connecting the
+GitHub repository to Netlify enables deploys on push.
+
 The browser suite needs Playwright's Firefox installed. It starts a fresh preview by default and fails
 if its default port is in use; set `E2E_PORT` to an available local port instead. Set
 `PW_REUSE_PREVIEW=1` only when you have separately verified the server on that port: otherwise the
@@ -99,6 +112,7 @@ addresses, ports, process identifiers or raw logs.
 ## Repository map
 
 ```
+netlify.toml                 Netlify build command and publish directory
 src/
   pages/index.astro          page composition
   components/                Hero, TaskSection, Federation, Experiments, Demonstrations, Methods
@@ -129,7 +143,7 @@ evidence/
 
 The owner-review archive also contains `FACTS.md`, `coordination/` and
 `evidence/preservation-baseline.json`. Those are intentionally not tracked in this repository; see
-“Licence and publication status”.
+“Licence”.
 
 ## Verification
 
@@ -195,17 +209,23 @@ need an Astro `base` configuration and a new build.
 The digest is recomputed by `scripts/preserve_check.py`; it matches the baseline recorded before the
 site was built. The private checkout and the graded archive are not redistributed.
 
-## Licence and publication status
+## Licence
 
-No licence is granted. Nothing in this repository grants rights to the project's own code, data,
-text or media. The live site at [https://fedcartpole.netlify.app/](https://fedcartpole.netlify.app/)
-exists by the owner's deployment decision; redeploying the newer working-tree changes, pushing to a
-public GitHub repository, choosing a licence and changing visibility all remain the owner's
-decisions and require the owner's explicit approval.
+- **Source code** — Astro components, TypeScript, build and test scripts: Hippocratic License 2.1
+  (`Hippocratic-2.1`), full text in [`LICENSE`](LICENSE). It is an Ethical Source license, not an
+  OSI-approved open-source license; it permits broad use subject to human-rights conditions.
+- **Prose, figures, data exports and videos** — Creative Commons Attribution 4.0 International
+  (CC BY 4.0), full text in [`LICENSE-CONTENT`](LICENSE-CONTENT). Reuse is allowed with attribution.
+- **Third-party components** — under their own licences; see `THIRD_PARTY_NOTICES.md` and `licenses/`.
 
-The working tree is an owner-review package, not a cleared public repository. Three internal items
-are intentionally **excluded from this Git repository** and retained only in the local owner-review
-source archive (`release/reviewed-0.2.0/`, which is itself not tracked):
+The project is public at
+[https://github.com/jakujobi/federated-cartpole-showcase](https://github.com/jakujobi/federated-cartpole-showcase).
+The historical owner-review archive (`release/reviewed-0.2.0/`) is not part of the repository and is
+not part of the public release; it contains internal audit material and should not be distributed
+without a privacy review.
+
+Three internal items are intentionally **excluded from this Git repository** and retained only in
+that archive:
 
 - `FACTS.md` — internal evidence audit of the private training checkout (course material, archive
   and audit detail).
@@ -213,11 +233,9 @@ source archive (`release/reviewed-0.2.0/`, which is itself not tracked):
   do-not-upload archives.
 - `coordination/` — internal task board, roles and process notes.
 
-Keeping them out of the repository avoids baking private archive names into Git history. A separate
-privacy and rights review of the archive is still required before the archive itself is distributed.
-The design and verification records that remain here (`DESIGN_REVIEW.md`, `SKILLS_USED.md`,
-`evidence/design/`, `evidence/screenshots/`) document the process. Third-party components and their
-licences are listed in `THIRD_PARTY_NOTICES.md`; full texts are in `licenses/`.
+Keeping them out of the repository avoids baking private archive names into Git history. The design
+and verification records that remain here (`DESIGN_REVIEW.md`, `SKILLS_USED.md`, `evidence/design/`,
+`evidence/screenshots/`) document the process.
 
 ## Recording the demo
 

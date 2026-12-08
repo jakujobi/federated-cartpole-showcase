@@ -6,6 +6,7 @@ npm-debug.log*
 # verification and gate metadata
 test-results/
 .mimosa/
+.netlify/
 # packaged release artifacts
 release/
 # local environments

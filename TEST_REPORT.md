@@ -1,9 +1,11 @@
 # Verification report — local 0.2.0 candidate
 
 **Coverage note (2026-12-08):** every result below was measured on the final local 0.2.0 candidate,
-including the corrected closing-scene explainer render and optimized poster. The publicly deployed
-site at https://fedcartpole.netlify.app/ predates these changes and was not redeployed or
-re-verified. The 0.1.0 and 0.1.1 archives are historical and are not covered by this report.
+including the corrected closing-scene explainer render and optimized poster. The repository is public
+at [github.com/jakujobi/federated-cartpole-showcase](https://github.com/jakujobi/federated-cartpole-showcase).
+The site is hosted at https://fedcartpole.netlify.app/; the deployment status of this build is recorded
+under “Deployment status” below. The 0.1.0 and 0.1.1 archives are historical and are not covered by
+this report.
 
 The final checks used a fresh production build and the already-installed dependencies. This is not
 a clean-install verification. The frozen experiment data and protected training checkout were not
@@ -44,6 +46,12 @@ and scientific copy. The focused explainer test loads metadata, confirms 1280×7
 checks reported no serious or critical findings at the tested settings, including mobile-width
 runs with disclosures open. The touchscreen-tap test is emulation, not a physical device; synthetic
 pointer tests do not establish real-device drag or browser gesture behavior.
+
+## Deployment status
+
+The repository is public. `netlify.toml` configures Netlify with `npm run build` and publish
+directory `dist/`. The 0.2.0 build is prepared for deployment; the live deployment is recorded here
+once performed and verified.
 
 ## Explainer media verification
 

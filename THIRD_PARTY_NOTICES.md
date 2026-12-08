@@ -1,8 +1,8 @@
 # Third-party notices
 
 This site is built with the following open-source packages and fonts. Full licence texts are in
-`licenses/`. Nothing here grants a licence to the project's own code, data or media; that decision
-belongs to the owner.
+`licenses/`. The project's own licence — Hippocratic License 2.1 for code and CC BY 4.0 for content —
+is stated at the end of this file.
 
 ## Distributed in the built site
 
@@ -60,7 +60,7 @@ evidence, not reproduced assets.
 
 ## Licence status of this repository
 
-No licence is granted for the project's own source, data, text or media yet. The owner must choose
-the licence and approve publication before this repository is made public or deployed. The
-third-party licences above continue to apply to their respective components regardless of that
-decision.
+The project's own source code is licensed under the Hippocratic License 2.1 (`Hippocratic-2.1`);
+the prose, figures, data exports and videos are licensed under CC BY 4.0. Full texts are in
+`LICENSE` and `LICENSE-CONTENT`. The third-party licences above continue to apply to their
+respective components.

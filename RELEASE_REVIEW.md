@@ -1,5 +1,13 @@
 # RELEASE_REVIEW.md
 
+> **Current status (2026-12-08):** the project is released publicly under the Hippocratic License
+> 2.1 for code and CC BY 4.0 for prose, figures, data and videos. The source is public at
+> [github.com/jakujobi/federated-cartpole-showcase](https://github.com/jakujobi/federated-cartpole-showcase)
+> and the site is hosted at [fedcartpole.netlify.app](https://fedcartpole.netlify.app/). The review
+> history below records the checks and verdicts as they stood before publication; the historical
+> “not approval to publish” statements applied to those review stages, not to the owner's later
+> decision.
+
 Independent release review of the Federated CartPole showcase. The reviewer was a separate agent
 with no implementation role and a read-only mandate; it did not modify, publish or push anything.
 
@@ -147,6 +155,8 @@ faststart atom order. Independent visual re-review passed after the final footer
 clone of the committed tree also completed `npm ci`, `astro check`, the production build and the data
 tests under Node 22.23.5 / npm 10.9.9, using a warm npm cache.
 
-This verdict approves only local owner review. It is **not** approval to publish, deploy, push,
-change repository visibility, distribute the owner-review source package or grant a licence. The
-live Netlify deployment remains unchanged.
+This verdict approved only local owner review at the time it was written. The owner subsequently
+approved a public release and chose the Hippocratic License 2.1 (code) and CC BY 4.0 (content). The
+public repository is [github.com/jakujobi/federated-cartpole-showcase](https://github.com/jakujobi/federated-cartpole-showcase);
+the historical owner-review source archive remains private and is not part of the public release.
+The Netlify deployment status of this build is recorded in `TEST_REPORT.md`.

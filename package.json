@@ -2,6 +2,7 @@
   "name": "federated-cartpole-showcase",
   "version": "0.2.0",
   "private": true,
+  "license": "Hippocratic-2.1",
   "description": "Federated CartPole — an interactive exploration of distributed reinforcement learning (AIE 721 PA1 Track B). Static Astro research showcase.",
   "type": "module",
   "scripts": {
