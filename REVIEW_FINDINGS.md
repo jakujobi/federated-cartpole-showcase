@@ -283,5 +283,7 @@ not trained on the same mixed environments in heterogeneous cells.
 four P1 fixes, the implemented P2 changes, and the recorded terminal-demo clip. It was pushed to
 `origin/main`, and the live Netlify site was verified to serve it: the review markers, the terminal
 video (`200`, `video/mp4`) and its SVG poster (`200`, `image/svg+xml`) are present. The earlier
-"not pushed" status described the review handoff, not the current release. See `TEST_REPORT.md` for
-the final counts and the Mimosa dependency-advisory caveat.
+"not pushed" status described the review handoff, not the current release. Later copy and layout
+passes were released as `820a904` and `8642595`; the layout build widens the explainer, collapses
+the transcript into a native disclosure and removes stacked spacing. See `TEST_REPORT.md` for the
+final counts and the Mimosa dependency-advisory caveat.

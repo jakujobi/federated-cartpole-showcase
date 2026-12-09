@@ -4,7 +4,9 @@
 the corrected explainer notation, the first-minute changes, the accessibility and sharing fixes, the
 new references/weights/data-dictionary content and the re-rendered media. The quality-review changes
 were released as `0018155`. A later copy-editing pass removed em dashes and curly quotes and
-re-rendered the explainer; it was released as `820a904`. The live site serves that build. The repository is public at
+re-rendered the explainer; it was released as `820a904`. A final layout pass widened the explainer,
+moved the transcript into a native disclosure and removed stacked spacing; it was released as
+`8642595`. The live site serves that build. The repository is public at
 [github.com/jakujobi/federated-cartpole-showcase](https://github.com/jakujobi/federated-cartpole-showcase).
 The 0.1.0 and 0.1.1 archives are historical and are not covered by this report.
 
@@ -35,8 +37,8 @@ edited.
 | `npm run build` | PASS, exit 0; static production build generated |
 | Firefox Playwright + axe | PASS, exit 0; 34/34 |
 | Chromium Playwright + axe | PASS, exit 0; 34/34 |
-| `python3 -I scripts/release_check.py` | PASS, exit 0; 99 files, 0 findings; static route 253,576 bytes (247.6 KiB) |
-| `node scripts/payload_check.mjs <fresh-loopback-preview-url>` | PASS, exit 0; 505,591 bytes (493.7 KiB) excluding video, under the 500 KiB budget (6.3 KiB headroom); no failed responses |
+| `python3 -I scripts/release_check.py` | PASS, exit 0; 99 files, 0 findings; static route 254,303 bytes (248.3 KiB) |
+| `node scripts/payload_check.mjs <fresh-loopback-preview-url>` | PASS, exit 0; 505,733 bytes (493.9 KiB) excluding video, under the 500 KiB budget (6.1 KiB headroom); no failed responses |
 | `npm run preserve` | PASS, exit 0; `preserved: true`, `changes: {}` |
 
 The browser suite covers the stepper, explorer controls, keyboard, pointer and emulated touch
@@ -51,13 +53,16 @@ pointer tests do not establish real-device drag or browser gesture behavior.
 ## Deployment status
 
 The repository is public at [github.com/jakujobi/federated-cartpole-showcase](https://github.com/jakujobi/federated-cartpole-showcase),
-and `origin/main` is at commit `820a904`, pushed on 2026-12-08. The review build `0018155` added the
-compact 360 × 390 mobile diagram, the 300 px desktop phase panel, the communication ledger, the
-revised controls and the recorded terminal demo. It was verified live, including Chromium checks at
-1440 and 390 px and 200 responses for the terminal video and poster. The copy-editing build `820a904`
-then removed em dashes and curly quotes and re-rendered the explainer. The live site was checked for
-the new copy and serves `820a904`. `netlify.toml` configures Netlify with `npm run build` and publish
-directory `dist/`.
+and the deployed site was built from commit `8642595`, pushed on 2026-12-08. Documentation files are
+not part of the build, so later docs-only commits do not change the deployed output. The review build
+`0018155` added the compact 360 × 390 mobile diagram, the 300 px desktop phase panel, the
+communication ledger, the revised controls and the recorded terminal demo. It was verified live,
+including Chromium checks at 1440 and 390 px and 200 responses for the terminal video and poster.
+The copy-editing build `820a904` then removed em dashes and curly quotes and re-rendered the
+explainer. The layout build `8642595` widened the explainer, collapsed the transcript into a native
+disclosure, rebalanced the Task section and removed stacked grid margins. The live site was checked
+at 1440 and 390 px and serves the build produced by `8642595`. `netlify.toml` configures Netlify
+with `npm run build` and publish directory `dist/`.
 
 ## Explainer media verification
 
@@ -81,8 +86,8 @@ non-video initial route to 548,945 bytes (536.1 KiB), failing the established 50
 poster was re-encoded at JPEG quality 60 and inspected at full size. Later candidates measured
 498,970 bytes (487.3 KiB) and 499,436 bytes (487.7 KiB). After the final quality-review additions,
 the re-rendered explainer and the terminal clip, the initial route measured 505,683 bytes (493.8 KiB).
-After the copy-editing pass it measured 505,591 bytes (493.7 KiB), leaving 6,409 bytes of headroom
-under the 512,000-byte budget.
+After the copy-editing pass it measured 505,591 bytes (493.7 KiB). After the layout pass it measured
+505,733 bytes (493.9 KiB), leaving 6,267 bytes of headroom under the 512,000-byte budget.
 
 The final quality-review render was inspected at 12, 14, 17, 31 and 32 seconds. The scene-2 badges
 read `w` and the scene-4 uplink reads `updated weights w`; the server card reads `averages weights`.
@@ -245,7 +250,8 @@ preserves the blank mobile table values; the regenerated after-captures show the
 Element-scoped captures can show the sticky
 header partway down a tall section; that is a capture artifact, not a page-overflow result.
 
-Deployment: `820a904` is live. It includes the quality-review build and the later copy-editing pass.
+Deployment: the layout pass at `8642595` is live. It includes the quality-review build, the
+copy-editing pass and the layout pass.
 
 ## What these checks do not establish
 
@@ -259,8 +265,8 @@ Deployment: `820a904` is live. It includes the quality-review build and the late
   training checkout, which is not redistributed. A cold-cache or offline clean installation was not
   tested; the verified clean clone used a warm npm cache.
 - The static output assumes domain-root hosting; a subpath requires an Astro `base` configuration and
-  a new build. These checks cover the local review build and the later copy edits; the live site
-  serves the released `820a904` build.
+  a new build. These checks cover the local review build and the later copy and layout edits; the
+  live site serves the build produced by `8642595`.
 - The local owner-review source package includes audit/evidence material, including private archive
   filenames in `evidence/preservation-baseline.json`; neither it nor binary evidence is cleared for
   public distribution. A separate privacy and rights review is needed before any release.

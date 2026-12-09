@@ -3,7 +3,7 @@
 This document records what changed in the quality-review pass, why it changed, and how it was
 checked. It is paired with `REVIEW_FINDINGS.md` (what was found) and `TEST_REPORT.md` (the final
 verification record). These changes were reviewed, then released with owner approval as commit
-`0018155`; the live site was verified to serve them.
+`0018155`; later copy and layout passes were released as `820a904` and `8642595`.
 
 ## Scientific accuracy and academic integrity
 
@@ -114,6 +114,21 @@ Clip 2, and the single rollout is Clip 3. `RECORDING_GUIDE.md` and `DESIGN_REVIE
 - The Federation section now shows the real per-client weight example rather than only describing
   the weighting rule.
 
+## Post-review layout pass
+
+Released as `8642595`.
+
+- The explainer now fills its card instead of sharing a row with the full transcript. At 1440 px the
+  video is 994 px wide, about 96 percent of the card.
+- The transcript is a native `<details>` disclosure below the video. It is closed by default, opens
+  without JavaScript, and shows all eight cues in two desktop columns.
+- Removed top margins that were stacking on top of the 28 px grid row gap in Demonstrations,
+  Experiments, Federation and Methods.
+- Rebalanced the Task section so "Why federate at all?" sits under Figure 3 instead of leaving a
+  large empty column under the policy figure.
+- Added a desktop regression check for explainer width and updated the transcript tests for the
+  closed and open states.
+
 ## Verification
 
 The final local results are in `TEST_REPORT.md`. In summary:
@@ -136,5 +151,5 @@ The final local results are in `TEST_REPORT.md`. In summary:
   the "what would strengthen the claim" list.
 - **Netlify HUD**: the owner can disable it in the site settings if a strictly script-free page is
   required. The source cannot remove a host-injected script.
-- **Deployment and publication**: completed with owner approval. Commit `0018155` is pushed and the
-  live Netlify site serves it, including the terminal clip.
+- **Deployment and publication**: completed with owner approval. Commit `8642595` is pushed and the
+  live Netlify site serves it, including the terminal clip, the copy edits and the layout pass.

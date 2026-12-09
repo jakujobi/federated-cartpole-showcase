@@ -2,7 +2,9 @@
 
 **Status:** complete and released. Commit `0018155` was pushed to `origin/main`, and the live Netlify
 site was verified to serve it. A later copy-editing pass removed em dashes and curly quotes and
-re-rendered the explainer; it was released as `820a904`. No purchase was made.
+re-rendered the explainer; it was released as `820a904`. A layout pass then widened the explainer,
+collapsed the transcript into a native disclosure and removed stacked spacing; it was released as
+`8642595`. No purchase was made.
 
 ## What was reviewed
 
@@ -33,8 +35,8 @@ Firefox and Chromium, axe-core, a full explainer decode, and a history/JSON/medi
 
 ## Notable P2 improvements
 
-- Explainer `preload="none"`; small clips keep metadata. Initial route: **493.7 KiB**, under the
-  500 KiB budget with 6.3 KiB headroom.
+- Explainer `preload="none"`; small clips keep metadata. Initial route: **493.9 KiB**, under the
+  500 KiB budget with 6.1 KiB headroom.
 - Stepper pacing from 2.8 s to 4.5 s; Play/Pause no longer misuses `aria-pressed`; autoplay no longer
   re-announces the whole panel every step.
 - Observation and limitation now appear above the chart.
@@ -46,7 +48,7 @@ Firefox and Chromium, axe-core, a full explainer decode, and a history/JSON/medi
 - Clip 4 added: a 70.6-second screen recording of a real two-round terminal run, labelled as recorded
   rather than live, with a visible summary and text equivalent.
 
-## Verification (released `0018155`; copy pass `820a904`, 2026-12-08)
+## Verification (released `0018155`; copy pass `820a904`; layout pass `8642595`, 2026-12-08)
 
 | Check | Result |
 |---|---|
@@ -56,8 +58,8 @@ Firefox and Chromium, axe-core, a full explainer decode, and a history/JSON/medi
 | Production build | succeeds |
 | Firefox Playwright + axe | 34/34 |
 | Chromium Playwright + axe | 34/34 |
-| Release scan | 99 files, 0 findings; static route 253,576 bytes |
-| Initial-route payload | 505,591 bytes (493.7 KiB), under 512,000 bytes |
+| Release scan | 99 files, 0 findings; static route 254,303 bytes |
+| Initial-route payload | 505,733 bytes (493.9 KiB), under 512,000 bytes |
 | `npm run preserve` | `preserved: true`, `changes: {}` |
 | Explainer decode | exit 0; 82.000 s, 1,968 frames, 1280×720, H.264 |
 | Explainer SHA-256 | `b23318e123daf0f2cdecc675b9769270627063d57c04e86c4e1b20bd92ef863c` |
