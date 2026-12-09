@@ -335,7 +335,7 @@ const noJsStyle = `<style>${noJsSelectors} { display: none !important; }</style>
 </section>
 
 <style is:global>
-  .explorer { grid-column: 2 / 13; margin: 10px 0 26px; }
+  .explorer { grid-column: 2 / 13; margin: 0; }
   .section > .meta-strip { grid-column: 2 / 13; }
   .explorer-head { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: flex-end; justify-content: space-between; border-top: 1px solid var(--ink); padding-top: 12px; }
   .tabs { display: flex; flex-wrap: wrap; gap: 4px; }
@@ -407,7 +407,7 @@ const noJsStyle = `<style>${noJsSelectors} { display: none !important; }</style>
   .observations h3 { font-size: 1rem; margin-bottom: 4px; }
   .observations p { font-family: var(--sans); font-size: 13.5px; line-height: 1.55; color: var(--ink-2); max-width: 54ch; }
 
-  .table-block { grid-column: 2 / 13; margin-top: 18px; }
+  .table-block { grid-column: 2 / 13; }
   .table-block h3, .round-tables h3 { font-size: 1.15rem; margin-bottom: 8px; }
   .table-block .table-scroll { overflow-x: auto; }
   .table-block .table-scroll:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
@@ -427,7 +427,7 @@ const noJsStyle = `<style>${noJsSelectors} { display: none !important; }</style>
   .data-dictionary dt { color: var(--ink); }
   .data-dictionary dd { color: var(--ink-2); line-height: 1.5; }
 
-  .round-tables { grid-column: 2 / 13; margin-top: 26px; }
+  .round-tables { grid-column: 2 / 13; }
   .cell-table { border-top: 1px solid var(--rule); padding: 2px 0; }
   .cell-table summary { font-family: var(--sans); font-size: 13px; }
   .cell-table .table-scroll { overflow-x: auto; margin: 4px 0 14px; }

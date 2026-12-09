@@ -190,7 +190,7 @@ configuration and a new build.
   visible; only the decorative section numbers are hidden.
 - All four videos have native controls, posters and text equivalents; the explainer and recorded
   clips have no audio, and nothing autoplays. The explainer's complete timestamped transcript is
-  server-rendered and available without JavaScript.
+  server-rendered inside a native disclosure that opens without JavaScript.
 - `prefers-reduced-motion` removes transitions; the stepper remains fully usable by buttons.
 - The final initial route transfers 493.7 KiB including the explainer poster but excluding video,
   under the 500 KiB budget (6.3 KiB headroom). The explainer and terminal clip use `preload="none"`;

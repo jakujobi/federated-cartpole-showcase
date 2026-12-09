@@ -263,18 +263,22 @@ test.describe("demonstrations", () => {
     await expect(video).toHaveAttribute("controls", "");
     await expect(video).not.toHaveAttribute("autoplay");
 
-    // Transcript: visible on screen without JS, named as the text alternative
-    // for a silent video, programmatically associated with the player, and
-    // describing visuals as well as narration so it can be followed without
-    // watching. On-screen animated words are never called closed captions.
+    // Transcript: collapsed behind a native disclosure, named as the text
+    // alternative for a silent video, programmatically associated with the
+    // player, and describing visuals as well as narration so it can be
+    // followed without watching. It opens without JavaScript, and on-screen
+    // animated words are never called closed captions.
     const transcript = card.locator("[data-explainer-transcript]");
-    await expect(transcript).toBeVisible();
+    await expect(transcript.locator("summary")).toBeVisible();
+    await expect(transcript).not.toHaveAttribute("open", "");
     await expect(transcript).toContainText(/text alternative for a silent video/i);
     await expect(card).toContainText(/on-screen text, not closed captions/i);
     const describedBy = await video.getAttribute("aria-describedby");
     expect(describedBy, "video is associated with the transcript").toBeTruthy();
-    // The referenced element is the transcript region itself (it holds the cues).
+    // The referenced element is the transcript disclosure itself (it holds the cues).
     await expect(page.locator(`#${describedBy} ol li`)).toHaveCount(8);
+    await transcript.locator("summary").click();
+    await expect(transcript).toHaveAttribute("open", "");
     const cues = transcript.locator("ol li");
     await expect(cues).toHaveCount(8);
     expect(await transcript.locator("ol li[data-time]").count()).toBe(8);
@@ -306,6 +310,11 @@ test.describe("demonstrations", () => {
     await expect(cues.nth(7)).toContainText("frozen, hash-checked exports");
     await expect(video).toHaveAttribute("width", "1280");
     await expect(video).toHaveAttribute("height", "720");
+    const cardBox = await card.boundingBox();
+    const videoBox = await video.boundingBox();
+    expect(cardBox, "explainer card is laid out").not.toBeNull();
+    expect(videoBox, "explainer video is laid out").not.toBeNull();
+    expect(videoBox!.width / cardBox!.width, "explainer fills the card width").toBeGreaterThan(0.9);
     await expect(card.locator("figcaption")).toContainText("82 s, 1280 × 720, 24 fps, H.264 yuv420p");
     await expect(card.locator("figcaption")).toContainText("poster is frame 0:53");
 
@@ -384,7 +393,9 @@ test.describe("without JavaScript", () => {
     await expect(page.locator(".summary-table")).toContainText("146.4");
     await expect(page.locator("#demo video")).toHaveCount(4);
     const transcript = page.locator("[data-explainer-transcript]");
-    await expect(transcript).toBeVisible();
+    await expect(transcript.locator("summary")).toBeVisible();
+    await transcript.locator("summary").click();
+    await expect(transcript).toHaveAttribute("open", "");
     await expect(transcript.locator("ol li")).toHaveCount(8);
     await expect(transcript).toContainText(/text alternative for a silent video/i);
     await expect(page.locator("noscript p.instruction")).toContainText("needs JavaScript");

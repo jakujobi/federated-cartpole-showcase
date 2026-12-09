@@ -87,30 +87,30 @@ const cues = [
       <span class="badge">Illustrative animation · silent · not footage</span>
       <h3>How the system works, illustrated</h3>
     </div>
-    <div class="explainer-body">
-      <div class="explainer-media">
-        <video
-          controls
-          preload="none"
-          playsinline
-          width="1280"
-          height="720"
-          class="explainer-video"
-          poster="media/explainer-poster.jpg"
-          aria-label="Silent 82-second illustrative animation of the federated workflow, with local client fits, step-weighted FedAvg, deployment-mode parameter and metrics exchange, real evaluation data and a four-cell endpoint comparison. Not recorded footage; the complete timestamped text alternative follows."
-          aria-describedby="explainer-transcript"
-        >
-          <source src="media/explainer.mp4" type="video/mp4" />
-          Your browser cannot play this MP4. The complete text alternative is beside this player.
-        </video>
-        <p class="cap media-note">
-          Silent, with no audio track and no autoplay. Fullscreen is welcome. The words animated into the
-          picture are on-screen text, not closed captions. The complete transcript beside it is the
-          video's text alternative, so the video works without sound or a large screen.
-        </p>
-      </div>
-      <section class="transcript" id="explainer-transcript" data-explainer-transcript aria-labelledby="explainer-transcript-title">
-        <h4 id="explainer-transcript-title">Transcript: text alternative for a silent video</h4>
+    <div class="explainer-media">
+      <video
+        controls
+        preload="none"
+        playsinline
+        width="1280"
+        height="720"
+        class="explainer-video"
+        poster="media/explainer-poster.jpg"
+        aria-label="Silent 82-second illustrative animation of the federated workflow, with local client fits, step-weighted FedAvg, deployment-mode parameter and metrics exchange, real evaluation data and a four-cell endpoint comparison. Not recorded footage; the complete timestamped text alternative follows."
+        aria-describedby="explainer-transcript"
+      >
+        <source src="media/explainer.mp4" type="video/mp4" />
+        Your browser cannot play this MP4. The complete text alternative is below this player.
+      </video>
+      <p class="cap media-note">
+        Silent, with no audio track and no autoplay. Fullscreen is welcome. The words animated into the
+        picture are on-screen text, not closed captions. The complete transcript below is the
+        video's text alternative, so the video works without sound or a large screen.
+      </p>
+    </div>
+    <details class="transcript" id="explainer-transcript" data-explainer-transcript>
+      <summary id="explainer-transcript-title">Transcript: text alternative for a silent video</summary>
+      <div class="transcript-body">
         <p class="note">
           Complete text alternative, not a caption track. The video is silent and has no audio. Every
           meaningful on-screen statement and visual description follows the silent video scene by scene.
@@ -125,8 +125,8 @@ const cues = [
             </li>
           ))}
         </ol>
-      </section>
-    </div>
+      </div>
+    </details>
     <figcaption class="cap">
       <b>Clip 1 · explainer.</b> Silent 82 s, 1280 × 720, 24 fps, H.264 yuv420p, fast-start MP4.
       Illustrative animation made for this site. Recorded data appears only in the het_N5 evaluation
@@ -321,7 +321,7 @@ const cues = [
 <style>
   .explainer-card {
     grid-column: 2 / 13;
-    margin: 4px 0 0;
+    margin: 0;
     padding: 20px 20px 16px;
     background: var(--surface);
     border: 1px solid var(--rule);
@@ -335,29 +335,32 @@ const cues = [
     text-transform: uppercase; color: var(--badge-ink); background: var(--badge-bg);
     border: 1px solid var(--badge-rule); padding: 3px 7px;
   }
-  .explainer-body {
-    display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    gap: 20px; align-items: start;
-  }
+  .explainer-media { width: 100%; }
   video { display: block; width: 100%; height: auto; background: #10151a; border: 1px solid var(--rule); }
   .explainer-video { aspect-ratio: 16 / 9; }
-  .media-note { max-width: 62ch; }
-  .transcript h4 { font-size: 1.06rem; margin: 2px 0 4px; }
+  .media-note { max-width: 72ch; }
+  .transcript { margin-top: 12px; border-bottom: 1px solid var(--rule); }
+  .transcript summary { font-size: 14px; font-weight: 600; padding-top: 14px; padding-bottom: 14px; }
+  .transcript[open] summary { border-bottom: 1px solid var(--rule); }
+  .transcript-body { padding: 10px 0 8px; }
   .transcript .note {
     font-family: var(--sans); font-size: 12px; color: var(--ink-2); line-height: 1.5;
-    margin-bottom: 8px; max-width: none;
+    margin-bottom: 8px; max-width: 82ch;
   }
-  .cue-list { list-style: none; padding: 0; margin: 0; }
+  .cue-list {
+    list-style: none; padding: 0; margin: 0;
+    display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-items: start;
+  }
   .cue-list li {
     display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px;
     padding: 9px 2px 9px 8px; border-top: 1px solid var(--rule);
     font-family: var(--sans); font-size: 13px; line-height: 1.5; color: var(--ink-2);
   }
-  .cue-list li:first-child { border-top: 0; }
+  .cue-list li:nth-child(-n + 2) { border-top: 0; }
   .cue-list time { font-family: var(--mono); font-size: 11.5px; color: var(--ink); white-space: nowrap; padding-top: 1px; }
   .cue-list p { margin: 0; max-width: none; }
-  .explainer-card > figcaption.cap { margin-top: 14px; max-width: none; }
-  .demo-grid { grid-column: 2 / 13; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 26px; }
+  .explainer-card > figcaption.cap { margin-top: 14px; max-width: 92ch; }
+  .demo-grid { grid-column: 2 / 13; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
   .video-card { margin: 0; }
   .video-card .cap { max-width: 62ch; }
   .terminal-card { grid-column: 1 / -1; scroll-margin-top: 96px; }
@@ -398,11 +401,11 @@ const cues = [
   .what li + li { margin-top: 5px; }
   .what b { color: var(--ink); font-weight: 500; }
   .what .mono { font-size: 0.92em; }
-  .demo-notes { grid-column: 2 / 9; margin-top: 26px; }
+  .demo-notes { grid-column: 2 / 9; }
   .demo-notes h3 { font-size: 1.06rem; margin-bottom: 6px; }
   .demo-notes p { font-size: var(--fs-small); line-height: 1.6; margin-bottom: 12px; }
   .demo-notes .note { color: var(--ink-2); font-family: var(--sans); font-size: 12.5px; }
-  .demo-facts { grid-column: 9 / 13; margin-top: 26px; border-top: 1px solid var(--rule); padding-top: 10px; }
+  .demo-facts { grid-column: 9 / 13; border-top: 1px solid var(--rule); padding-top: 10px; }
   .demo-facts h3 { font-size: 1.06rem; margin-bottom: 8px; }
   .demo-facts dl { display: grid; grid-template-columns: max-content 1fr; gap: 5px 12px; margin: 0; }
   .demo-facts dt { font-family: var(--sans); font-size: 12px; color: var(--ink-2); }
@@ -410,6 +413,8 @@ const cues = [
   .demo-facts .note { font-family: var(--sans); font-size: 12px; color: var(--ink-2); margin-top: 10px; line-height: 1.5; }
   @media (max-width: 960px) {
     .explainer-card, .demo-grid, .demo-notes, .demo-facts { grid-column: 1 / -1; }
-    .demo-grid, .explainer-body { grid-template-columns: 1fr; }
+    .demo-grid { grid-template-columns: 1fr; }
+    .cue-list { grid-template-columns: 1fr; }
+    .cue-list li:nth-child(2) { border-top: 1px solid var(--rule); }
   }
 </style>
