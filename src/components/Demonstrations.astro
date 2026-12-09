@@ -1,5 +1,5 @@
 ---
-// Section 04 — three self-hosted videos, each labelled for exactly what it is.
+// Section 04 — four self-hosted videos, each labelled for exactly what it is.
 // File sizes are read from public/media at build time.
 // @ts-ignore - @types/node is not a dependency; this frontmatter executes in Node.
 import { statSync } from "node:fs";
@@ -16,9 +16,10 @@ const kb = (b: number | null): string =>
 const explainerBytes = mediaBytes("explainer.mp4");
 const rehearsalBytes = mediaBytes("rehearsal.mp4");
 const policyBytes = mediaBytes("cartpole_policy.mp4");
-const sizes = [explainerBytes, rehearsalBytes, policyBytes];
+const terminalBytes = mediaBytes("terminal-demo.mp4");
+const sizes = [explainerBytes, rehearsalBytes, policyBytes, terminalBytes];
 const totalKb = sizes.every((b) => b !== null)
-  ? `${Math.round(sizes.reduce((sum, b) => sum + (b ?? 0), 0) / 1000)} KB for the three files`
+  ? `${Math.round(sizes.reduce((sum, b) => sum + (b ?? 0), 0) / 1000)} KB for the four files`
   : "computed from the shipped files at build time";
 
 // Complete text track from scripts/explainer-transcript.md, with exact timings.
@@ -32,7 +33,7 @@ const cues = [
   {
     time: "0:08–0:18",
     datetime: "PT8S",
-    text: 'A hub reads “one shared policy” and “a small MLP (hidden 128 · 128).” Five client cards, Client 1–5, each show a mini cart-pole and its het_N5 half-pole length: 0.32 m, 0.42 m, 0.52 m, 0.58 m, 0.66 m (physical pole lengths are twice these half-lengths: 0.64–1.32 m). Staggered Δw badges appear. Text changes from “Each client fits locally” to “One update per client fit.” Fine print: “pole lengths: partitions of run het_N5.”',
+    text: 'A hub reads “one shared policy” and “a small MLP (hidden 128 · 128).” Five client cards, Client 1–5, each show a mini cart-pole and its het_N5 half-pole length: 0.32 m, 0.42 m, 0.52 m, 0.58 m, 0.66 m (physical pole lengths are twice these half-lengths: 0.64–1.32 m). Staggered w badges show each client’s full updated weights, not a parameter difference. Text changes from “Each client fits locally” to “One update per client fit.” Fine print: “pole lengths: partitions of run het_N5.”',
   },
   {
     time: "0:18–0:29",
@@ -42,7 +43,7 @@ const cues = [
   {
     time: "0:29–0:39",
     datetime: "PT29S",
-    text: 'Left card: “5 client processes” / “deployment mode · one host,” five Client i chips with trajectory squiggles. Right card: “server” / “aggregates updates,” with a “shared policy” chip. Uplink shows “Δw parameters” and five colored dots labelled “metrics” (twice); downlink shows “new policy w.” A dashed arrow with an X is tagged “stays local.” Large text changes: “Updates and metrics go to the server” → “The updated policy returns to all” → “Trajectories stay local.” Fine print: “no privacy guarantee is claimed · one server + five client processes on one host.” This is Flower deployment mode, not simulation; trajectories stay local in this setup, which is not a privacy guarantee.',
+    text: 'Left card: “5 client processes” / “deployment mode · one host,” five Client i chips with trajectory squiggles. Right card: “server” / “averages weights,” with a “shared policy” chip. Uplink shows “updated weights w” (full updated parameters, not a parameter difference) and five colored dots labelled “metrics” (twice); downlink shows “new policy w.” A dashed arrow with an X is tagged “stays local.” Large text changes: “Updates and metrics go to the server” → “The updated policy returns to all” → “Trajectories stay local.” Fine print: “no privacy guarantee is claimed · one server + five client processes on one host.” This is Flower deployment mode, not simulation; trajectories stay local in this setup, which is not a privacy guarantee.',
   },
   {
     time: "0:39–0:54",
@@ -71,13 +72,14 @@ const cues = [
   <div class="num" aria-hidden="true">04</div>
   <div class="section-head">
     <p class="eyebrow">Demonstrations</p>
-    <h2 id="demo-title">Three videos, each labelled for what it is</h2>
+    <h2 id="demo-title">Four videos, each labelled for what it is</h2>
   </div>
   <p class="lede">
     The first video is an illustrative animation of the workflow, drawn for this site — not recorded
-    footage. The other two are recordings: one is an edited replay of a short deployed run; the other
-    shows a trained policy playing a single episode. Neither recording is a live browser experiment.
-    The four-cell comparison comes from the frozen matrix; the clips are separate demonstrations.
+    footage. The other three are recordings: one is an edited replay of a short deployed run; one
+    shows a trained policy playing a single episode; and one is a screen recording of the actual
+    two-round terminal demo. None is a live browser experiment. The four-cell comparison comes from
+    the frozen matrix; the clips are separate demonstrations.
   </p>
 
   <figure class="explainer-card" id="explainer" data-explainer>
@@ -89,7 +91,7 @@ const cues = [
       <div class="explainer-media">
         <video
           controls
-          preload="metadata"
+          preload="none"
           playsinline
           width="1280"
           height="720"
@@ -110,9 +112,10 @@ const cues = [
       <section class="transcript" id="explainer-transcript" data-explainer-transcript aria-labelledby="explainer-transcript-title">
         <h4 id="explainer-transcript-title">Transcript — text alternative for a silent video</h4>
         <p class="note">
-          Complete text track: the meaningful on-screen statements and visual descriptions below follow the
-          silent video scene by scene. Values are read from frozen exports (one seed per cell, ten evaluation
-          episodes per point); the transcript is available without JavaScript.
+          Complete text alternative, not a caption track: the video is silent and has no audio. Every
+          meaningful on-screen statement and visual description follows the silent video scene by scene.
+          Values are read from frozen exports (one seed per cell, ten evaluation episodes per point); the
+          transcript is available without JavaScript.
         </p>
         <ol class="cue-list">
           {cues.map((cue) => (
@@ -125,7 +128,7 @@ const cues = [
       </section>
     </div>
     <figcaption class="cap">
-      <b>Clip 3 · explainer.</b> Silent 82 s, 1280 × 720, 24 fps, H.264 yuv420p, fast-start MP4.
+      <b>Clip 1 · explainer.</b> Silent 82 s, 1280 × 720, 24 fps, H.264 yuv420p, fast-start MP4.
       Illustrative animation made for this site; recorded data only in the het_N5 evaluation chart
       (0:39–0:54) and four-cell final-round comparison (0:54–1:06). The chart's ±1 SD is spread across
       evaluation episodes, not across seeds. The poster is frame 0:53, when the scene 5 chart and final
@@ -153,7 +156,7 @@ const cues = [
         Your browser cannot play this MP4. The same facts are written out below.
       </video>
       <figcaption class="cap">
-        <b>Clip 1.</b> 60 s, 1920 × 1080, no audio. A recorded fallback assembled from the actual rehearsal
+        <b>Clip 2.</b> 60 s, 1920 × 1080, no audio. A recorded fallback assembled from the actual rehearsal
         logs: waiting time is omitted and the cards are edited, so it is <em>not</em> an uninterrupted screen
         recording. Two rounds, homogeneous fleet, N = 2, five clients, two evaluation episodes — an execution
         check, not a performance study. Source: the project's recorded rehearsal run
@@ -188,7 +191,7 @@ const cues = [
         Your browser cannot play this MP4. The same facts are written out below.
       </video>
       <figcaption class="cap">
-        <b>Clip 2.</b> 6.8 s, 1280 × 720, no audio. A genuine Gymnasium rollout of the final
+        <b>Clip 3.</b> 6.8 s, 1280 × 720, no audio. A genuine Gymnasium rollout of the final
         <span class="mono">homo_N5</span> model, sampled stochastically (action seed 42, reset seed 42000). It
         ends with a return of 142 in this episode. One episode is not aggregate performance: the same model's
         final server-evaluated mean over ten episodes is 146.4.
@@ -204,21 +207,97 @@ const cues = [
         </ol>
       </details>
     </figure>
+
+    <figure class="video-card terminal-card" id="terminal-demo">
+      <div class="video-head">
+        <span class="badge">Recorded terminal run · not live</span>
+        <h3>The demo, run in a terminal</h3>
+      </div>
+      <video
+        controls
+        preload="none"
+        playsinline
+        width="1440"
+        height="908"
+        poster="media/terminal-demo-poster.svg"
+        aria-label="Seventy-one-second screen recording of a real two-round, five-client terminal demo: preflight checks, Flower round logs, validation summary and the results table. Selected log lines are condensed for readability; the text equivalent follows."
+        aria-describedby="terminal-demo-summary"
+      >
+        <source src="media/terminal-demo.mp4" type="video/mp4" />
+        Your browser cannot play this MP4. The same output is written out below.
+      </video>
+      <p class="cap media-note">
+        Fullscreen is welcome; at phone width the terminal text is small. The summary and text
+        equivalent below carry the same facts.
+      </p>
+      <figcaption class="cap">
+        <b>Clip 4 · terminal demo.</b> 70.6 s, 1440 × 908, 30 fps, no audio. Cropped to the terminal
+        window and re-encoded for the web from the screen recording; nothing was added to the output.
+        A real two-round, five-client run with N = 2 and two evaluation episodes, completed in
+        50.657 s with 13/13 validation checks. The terminal view is condensed to selected log lines;
+        the full log is retained with the run artifacts. The poster is a designed title card summarizing
+        the recorded run, not a photograph of the screen.
+      </figcaption>
+      <div class="terminal-summary" id="terminal-demo-summary">
+        <h4>What the recording shows</h4>
+        <ul>
+          <li>Preflight passed with Flower 1.44.0, Torch 2.9.1+cpu and Gymnasium 1.4.0.</li>
+          <li>Five clients sampled and five results received in each of two rounds; the initial server evaluation was 12.5 ± 1.5 over 25 steps.</li>
+          <li>Global server evaluation moved 12.5 → 13.0 → 21.0 across initial, round 1 and round 2; these are two-episode readings, not a learning trend.</li>
+          <li>The run finished in 50.657 s; <span class="mono">success=true</span>, <span class="mono">validation=true</span>, and all 13 checks passed, including source unchanged and ports stopped.</li>
+          <li>Communication bytes in the table are accounted model-payload bytes, not a network capture.</li>
+        </ul>
+      </div>
+      <details class="what">
+        <summary>Text equivalent of the terminal output</summary>
+        <div class="terminal-output">
+          <p><b>Scope.</b> Five clients, two rounds, N = 2 local episodes, two evaluation episodes. A short systems demo, not the 20-round research matrix.</p>
+          <p><b>Preflight.</b> <span class="mono">flwr 1.44.0 · torch 2.9.1+cpu · gymnasium 1.4.0</span>.</p>
+          <p><b>Run.</b> <span class="mono">.venv/bin/python demo/run_demo.py --name live3 --timeout 120</span>. ServerApp starts with K = 5 clients and R = 2 rounds. Initial evaluation: mean 12.5, std 1.5, 25 steps. Round 1: 5/5 nodes sampled, 5/5 results, global evaluation mean 13.0, std 0.0, 26 steps. Round 2: 5/5 nodes sampled, 5/5 results, global evaluation mean 21.0, std 8.0, 42 steps. Strategy execution finished in 23.28 s.</p>
+          <p><b>Validation.</b> 50.657 s; <span class="mono">success=true</span>; <span class="mono">validation=true</span>; 13/13 checks passed, including <span class="mono">source_unchanged</span>, <span class="mono">ports_stopped</span>, and <span class="mono">owned_processes_stopped</span>.</p>
+          <div class="terminal-table-scroll" role="region" aria-label="Recorded round values, scrollable" tabindex="0">
+            <table class="terminal-table">
+              <caption>Recorded round values from the run's <span class="mono">rounds.csv</span>.</caption>
+              <thead>
+                <tr>
+                  <th scope="col">round</th>
+                  <th scope="col">fit steps</th>
+                  <th scope="col">fit return</th>
+                  <th scope="col">server eval mean</th>
+                  <th scope="col">server eval std</th>
+                  <th scope="col">comm. this round (B)</th>
+                  <th scope="col">comm. total (B)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">0</th><td>0</td><td>—</td><td>12.5</td><td>1.5</td><td>0</td><td>0</td></tr>
+                <tr><th scope="row">1</th><td>300</td><td>30.0</td><td>13.0</td><td>0.0</td><td>1,044,600</td><td>1,044,600</td></tr>
+                <tr><th scope="row">2</th><td>224</td><td>22.4</td><td>21.0</td><td>8.0</td><td>1,044,600</td><td>2,089,200</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note">Communication is counted model-payload bytes (fit downlink, fit uplink and evaluation downlink), not a packet capture. The fit return is the local training return; the server evaluation is the global model's score. Two evaluation episodes cannot establish a trend.</p>
+        </div>
+      </details>
+    </figure>
   </div>
 
   <div class="demo-notes">
     <h3>Why these clips, and what they do not show</h3>
     <p>
-      Clip 1 illustrates a completed deployment — six processes, a round loop, logs. Clip 2 answers “what does
-      the trained policy look like?” — one rollout. Neither clip establishes a trend: the 21 server evaluations
-      per cell show the observed curves, and the tables report their episode-level spread. The rehearsal's 12.5 → 13.0 → 21.0
-      is a two-round smoke test with two evaluation episodes; it is not the 20-round matrix and must not be
+      Clip 2 illustrates a completed deployment — six processes, a round loop, logs. Clip 3 answers “what does
+      the trained policy look like?” — one rollout. Clip 4 records the same kind of execution check in a
+      terminal: a real two-round, five-client run with 13/13 validation checks. None of the recordings
+      establishes a trend: the 21 server evaluations per cell show the observed curves, and the tables report
+      their episode-level spread. The terminal run's 12.5 → 13.0 → 21.0 is the same two-round smoke-test
+      pattern as the rehearsal, with two evaluation episodes; it is not the 20-round matrix and must not be
       read as one. The explainer's chart and endpoint bars show recorded values from the frozen matrix; no new
       experiment data is added.
     </p>
     <p class="note">
-      Files are served from this site, not from a third-party video host; no cookies, autoplay or tracking are
-      involved. Per-file sizes are computed from the shipped files at build time.
+      Files are served from this site, not from a third-party video host; the site's own code sets no
+      cookies, does not autoplay and does not track. Netlify injects its own badge/HUD script on the
+      hosted page. Per-file sizes are computed from the shipped files at build time.
     </p>
   </div>
 
@@ -226,8 +305,9 @@ const cues = [
     <h3>At a glance</h3>
     <dl>
       <dt>Explainer</dt><dd>82 s · 1280 × 720 · 24 fps · silent · H.264 yuv420p · {kb(explainerBytes)}</dd>
-      <dt>Clip 1</dt><dd>60.0 s · 1920 × 1080 · 12 fps · {kb(rehearsalBytes)}</dd>
-      <dt>Clip 2</dt><dd>6.8 s · 1280 × 720 · 30 fps · {kb(policyBytes)}</dd>
+      <dt>Clip 2 · rehearsal</dt><dd>60.0 s · 1920 × 1080 · 12 fps · {kb(rehearsalBytes)}</dd>
+      <dt>Clip 3 · policy</dt><dd>6.8 s · 1280 × 720 · 30 fps · {kb(policyBytes)}</dd>
+      <dt>Clip 4 · terminal</dt><dd>70.6 s · 1440 × 908 · 30 fps · {kb(terminalBytes)}</dd>
       <dt>Audio</dt><dd>none in any clip; the explainer's narration is on-screen text in the picture</dd>
       <dt>Player</dt><dd>native HTML video, same origin</dd>
       <dt>Autoplay</dt><dd>off</dd>
@@ -279,6 +359,38 @@ const cues = [
   .demo-grid { grid-column: 2 / 13; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 26px; }
   .video-card { margin: 0; }
   .video-card .cap { max-width: 62ch; }
+  .terminal-card { grid-column: 1 / -1; scroll-margin-top: 96px; }
+  .terminal-card .cap { max-width: 80ch; }
+  .terminal-summary { margin-top: 10px; }
+  .terminal-summary h4 { font-size: 1.06rem; margin: 2px 0 6px; }
+  .terminal-summary ul {
+    font-family: var(--sans); font-size: 13px; line-height: 1.55; color: var(--ink-2);
+    padding-left: 1.3em; margin: 0;
+  }
+  .terminal-summary li + li { margin-top: 5px; }
+  .terminal-table-scroll { overflow-x: auto; margin-top: 10px; }
+  .terminal-table-scroll:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .terminal-table {
+    border-collapse: collapse; min-width: 720px; width: 100%;
+    font-family: var(--mono); font-size: 12px;
+  }
+  .terminal-table caption {
+    caption-side: top; text-align: left; font-family: var(--sans); font-size: 12px;
+    color: var(--ink-2); padding-bottom: 6px;
+  }
+  .terminal-table th, .terminal-table td {
+    border-bottom: 1px solid var(--rule); padding: 6px 8px; text-align: right; white-space: nowrap;
+  }
+  .terminal-table th:first-child, .terminal-table td:first-child { text-align: left; }
+  .terminal-table thead th {
+    font-family: var(--sans); font-size: 11px; font-weight: 500; color: var(--ink-2);
+    text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .terminal-table tbody th { font-weight: 500; }
+  .terminal-output p {
+    font-family: var(--sans); font-size: 13px; line-height: 1.55; color: var(--ink-2); margin: 0 0 8px;
+  }
+  .terminal-output .note { font-size: 12px; }
   .what { margin-top: 8px; }
   .what summary { font-size: 13px; }
   .what ol { font-family: var(--sans); font-size: 13px; line-height: 1.55; color: var(--ink-2); padding-left: 1.3em; margin: 2px 0 12px; }

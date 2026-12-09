@@ -8,6 +8,10 @@ const year = 2026;
       <p class="title">Federated CartPole</p>
       <p>An interactive exploration of distributed reinforcement learning. John Akujobi, AIE 721
         Distributed Machine Learning Systems, Programming Assignment I (Track B), {year}.</p>
+      <p class="source">
+        Source: <a href="https://github.com/jakujobi/federated-cartpole-showcase">github.com/jakujobi/federated-cartpole-showcase</a>
+        · Author: <a href="https://github.com/jakujobi">John Akujobi</a>
+      </p>
     </div>
     <div class="facts">
       <p class="mono">SOURCE DIGEST 595752c9…e24fb9</p>
@@ -15,8 +19,10 @@ const year = 2026;
       <p>Built only from the frozen submission matrix. Single-seed observations, not statistical claims.</p>
     </div>
     <div class="notices">
-      <p>No analytics, no tracking, no external requests. Fonts are self-hosted under the SIL Open Font License;
-        typesetting uses KaTeX (MIT).</p>
+      <p>No analytics or tracking in this site's own code, and no third-party assets. Netlify injects
+        its own badge/HUD script on the hosted page; disable it in the site settings if a strictly
+        script-free page is required.</p>
+      <p>Fonts are self-hosted under the SIL Open Font License; typesetting uses KaTeX (MIT).</p>
       <p>Code: <a href="https://firstdonoharm.dev/version/2/1/license/">Hippocratic License 2.1</a>.
         Text, figures, data and video: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
         Third-party components keep their own licences.</p>
@@ -37,8 +43,9 @@ const year = 2026;
   p + p { margin-top: 8px; }
   .title { font-family: var(--serif); font-size: 1.125rem; color: var(--footer-ink); margin-bottom: 4px; }
   .mono { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.04em; }
-  .notices a { color: var(--footer-ink); }
-  .notices a:hover { color: #fff; }
+  .notices a, .source a { color: var(--footer-ink); }
+  .notices a:hover, .source a:hover { color: #fff; }
+  .source { margin-top: 8px; }
   @media (max-width: 960px) {
     .about, .facts, .notices { grid-column: 1 / -1; }
   }

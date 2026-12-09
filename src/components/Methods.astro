@@ -14,7 +14,7 @@ const equations = [
   {
     n: "2 · normalized advantage",
     body: tex("\\hat{G}_t = \\frac{G_t - \\mu_G}{\\sigma_G + \\epsilon}"),
-    note: "Mean and standard deviation are taken over the same T steps collected in the current fit, across the client's N episodes.",
+    note: "Mean and standard deviation are taken over the same T steps collected in the current fit, across the client's N episodes; σ_G is the population standard deviation (unbiased=False) and ε = 1e-8.",
   },
   {
     n: "3 · REINFORCE loss",
@@ -147,6 +147,48 @@ const config: [string, string][] = [
       </ul>
     </div>
   </div>
+
+  <div class="references">
+    <h3>References and citation</h3>
+    <ol class="refs">
+      <li>
+        Barto, A. G., Sutton, R. S., &amp; Anderson, C. W. (1983). Neuronlike adaptive elements that can
+        solve difficult learning control problems. <i>IEEE Transactions on Systems, Man, and Cybernetics</i>,
+        SMC-13(5), 834–846.
+        <a href="https://doi.org/10.1109/TSMC.1983.6313077">doi:10.1109/TSMC.1983.6313077</a>
+      </li>
+      <li>
+        Beutel, D. J., et al. (2020). Flower: A friendly federated learning research framework.
+        <i>arXiv:2007.14390</i>. <a href="https://arxiv.org/abs/2007.14390">arxiv.org/abs/2007.14390</a>
+      </li>
+      <li>
+        Kingma, D. P., &amp; Ba, J. (2015). Adam: A method for stochastic optimization.
+        <i>ICLR 2015</i>. <a href="https://arxiv.org/abs/1412.6980">arxiv.org/abs/1412.6980</a>
+      </li>
+      <li>
+        McMahan, B., Moore, E., Ramage, D., Hampson, S., &amp; Agüera y Arcas, B. (2017).
+        Communication-efficient learning of deep networks from decentralized data.
+        <i>AISTATS 2017</i>, PMLR 54, 1273–1282.
+        <a href="https://proceedings.mlr.press/v54/mcmahan17a.html">proceedings.mlr.press/v54/mcmahan17a.html</a>
+      </li>
+      <li>
+        Towers, M., et al. (2024). Gymnasium: A standard interface for reinforcement learning
+        environments. <i>arXiv:2407.17032</i>.
+        <a href="https://arxiv.org/abs/2407.17032">arxiv.org/abs/2407.17032</a>
+      </li>
+      <li>
+        Williams, R. J. (1992). Simple statistical gradient-following algorithms for connectionist
+        reinforcement learning. <i>Machine Learning</i>, 8(3–4), 229–256.
+        <a href="https://doi.org/10.1007/BF00992696">doi:10.1007/BF00992696</a>
+      </li>
+    </ol>
+    <p class="cite">
+      <b>Cite this project.</b> John Akujobi (2026). <i>Federated CartPole: an interactive study of
+      step-weighted FedAvg on CartPole-v1</i>. https://fedcartpole.netlify.app/. Source code:
+      https://github.com/jakujobi/federated-cartpole-showcase. Text, figures, data and video: CC BY 4.0;
+      source code: Hippocratic License 2.1.
+    </p>
+  </div>
 </section>
 
 <style>
@@ -190,11 +232,25 @@ const config: [string, string][] = [
   .limits li { font-family: var(--sans); font-size: 13px; line-height: 1.55; color: var(--ink-2); }
   .limits li + li { margin-top: 6px; }
   .limits b { color: var(--ink); font-weight: 500; }
+  .references { grid-column: 2 / 13; margin-top: 26px; border-top: 1px solid var(--rule); padding-top: 14px; }
+  .refs { margin: 0; padding-left: 1.4em; }
+  .refs li {
+    font-family: var(--sans); font-size: 12.5px; line-height: 1.6; color: var(--ink-2);
+    padding-left: 2px; overflow-wrap: anywhere;
+  }
+  .refs li + li { margin-top: 7px; }
+  .refs a { color: var(--accent-ink); }
+  .refs i { color: var(--ink); }
+  .cite {
+    margin-top: 14px; padding: 10px 12px; background: var(--surface);
+    font-family: var(--sans); font-size: 12.5px; line-height: 1.55; color: var(--ink-2);
+    border-left: 2px solid var(--accent);
+  }
   .note { font-family: var(--sans); font-size: 12.5px; color: var(--ink-2); line-height: 1.55; }
   .note .mono { font-size: 0.94em; }
 
   @media (max-width: 960px) {
-    .equations, .config, .repro, .limits { grid-column: 1 / -1; }
+    .equations, .config, .repro, .limits, .references { grid-column: 1 / -1; }
     .limits { grid-template-columns: 1fr 1fr; gap: 24px; }
   }
   @media (max-width: 700px) {

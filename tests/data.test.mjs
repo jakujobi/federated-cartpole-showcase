@@ -248,6 +248,41 @@ test("the demonstration is labelled as an edited rehearsal replay, not live", ()
   assert.match(federationSrc, /short rehearsal shown as an edited replay/, "Federation.astro");
 });
 
+test("the explainer shows full updated client weights, not parameter differences", () => {
+  const renderer = readSource("scripts/explainer-render.mjs");
+  const transcript = readSource("scripts/explainer-transcript.md");
+  const demonstrations = flatten(readSource("src/components/Demonstrations.astro"));
+  for (const [name, text] of [
+    ["renderer", renderer],
+    ["transcript", transcript],
+    ["Demonstrations.astro", demonstrations],
+  ]) {
+    assert.doesNotMatch(text, /Δw|\\u0394w/i, `${name} still uses delta notation`);
+  }
+  assert.match(renderer, /txt\(centers\[i\], yy \+ 5\.5, 'w'/, "scene 2 badge");
+  assert.match(renderer, /txt\(x, 306, 'updated weights w'/, "scene 4 uplink");
+  assert.match(renderer, /averages weights/, "scene 4 server label");
+  assert.match(transcript, /full updated weights/, "transcript explains full weights");
+  assert.match(demonstrations, /full updated weights/, "text equivalent explains full weights");
+  assert.match(demonstrations, /not a parameter difference/, "text equivalent rules out deltas");
+});
+
+test("the Federation weight example matches the frozen het_N5 round-1 fit rows", () => {
+  const rows = data.het_N5.clients.filter((r) => r.round === 1 && r.phase === "fit");
+  assert.equal(rows.length, 5);
+  const total = rows.reduce((sum, r) => sum + r.steps, 0);
+  assert.equal(total, 550);
+  for (const r of rows) {
+    const share = ((r.steps / total) * 100).toFixed(1);
+    const ret = r.return_mean.toFixed(1);
+    assert.match(
+      federationSrc,
+      new RegExp(`<td class="num">${r.steps}</td><td class="num">${share}%</td><td class="num">${ret}</td>`),
+      `partition ${r.partition_id}`
+    );
+  }
+});
+
 test("REINFORCE loss is a mean over the fit step total T, not over N episodes", () => {
   assert.doesNotMatch(methodsSrc, /frac\{1\}\{N\}/, "Methods.astro loss denominator");
   assert.match(methodsSrc, /frac\{1\}\{T\}/, "Methods.astro loss denominator");

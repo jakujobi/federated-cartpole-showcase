@@ -1,0 +1,31 @@
+[
+  {
+    "width": 1440,
+    "file": "evidence/screenshots/quality-review/evidence-before-experiments-1440.png",
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "scrollHeight": 12148,
+    "title": "Federated CartPole — an interactive exploration of distributed reinforcement learning",
+    "horizontalOverflow": false,
+    "consoleErrors": [],
+    "failed": [
+      "https://fedcartpole.netlify.app/media/explainer.mp4 NS_ERROR_PARSED_DATA_CACHED",
+      "https://fedcartpole.netlify.app/media/rehearsal.mp4 NS_ERROR_PARSED_DATA_CACHED"
+    ]
+  },
+  {
+    "width": 390,
+    "file": "evidence/screenshots/quality-review/evidence-before-experiments-390.png",
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "scrollHeight": 20004,
+    "title": "Federated CartPole — an interactive exploration of distributed reinforcement learning",
+    "horizontalOverflow": false,
+    "consoleErrors": [],
+    "failed": [
+      "https://fedcartpole.netlify.app/media/rehearsal.mp4 NS_ERROR_PARSED_DATA_CACHED",
+      "https://fedcartpole.netlify.app/media/cartpole_policy.mp4 NS_ERROR_PARSED_DATA_CACHED",
+      "https://fedcartpole.netlify.app/media/explainer.mp4 NS_ERROR_PARSED_DATA_CACHED"
+    ]
+  }
+]

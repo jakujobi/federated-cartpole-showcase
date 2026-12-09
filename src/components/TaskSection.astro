@@ -117,6 +117,14 @@
       learning, analogous to, but not the same as, non-IID data in supervised learning. The server always
       evaluates on the standard pole.
     </p>
+    <h3>Why federate at all?</h3>
+    <p>
+      Federated learning is motivated by settings where raw experience should not or cannot leave its
+      source — private sensor logs, medical records, on-device interactions. The data stays put and
+      the updated model weights travel instead. This project tests that mechanism on a toy task; it
+      does not test privacy.
+      Keeping trajectories local is data locality, not differential privacy or secure aggregation.
+    </p>
   </div>
 </section>
 

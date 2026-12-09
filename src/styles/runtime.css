@@ -37,3 +37,22 @@
 @media (prefers-reduced-motion: reduce) {
   .stepper svg g.phase-el { transition: none; }
 }
+
+/* Print: keep the prose, tables and text alternatives; drop controls and video. */
+@media print {
+  @page { margin: 16mm 14mm; }
+  html, body { background: #fff !important; color: #000 !important; font-size: 10.5pt; }
+  .skip, .nav, .controls, .hint, [data-live], .tabs, .selectors, .downloads,
+  .data-dictionary, .foot { display: none !important; }
+  a { color: #000 !important; text-decoration: none; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 8.5pt; color: #444; }
+  h1, h2, h3 { break-after: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  figure, table, .eq, .weights-example, .transcript li, .video-card, .plot-wrap { break-inside: avoid; }
+  video { display: none !important; }
+  details > summary { display: none; }
+  details > *:not(summary) { display: block !important; }
+  [hidden] { display: none !important; }
+  .hero { padding-top: 0; }
+  .section { padding-top: 18pt; }
+}

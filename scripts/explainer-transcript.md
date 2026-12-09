@@ -21,7 +21,8 @@ render time from the frozen exports in `src/data/generated/*.json` (one seed per
 - Five client cards: `Client 1..5`, each with a mini cart-pole and its real pole length
   from run het_N5: `half-pole 0.32 m`, `0.42 m`, `0.52 m`, `0.58 m`, `0.66 m`
   (the physical pole lengths are twice these half-lengths: 0.64–1.32 m).
-- Floating badges: `Δw` (one per client, staggered)
+- Floating badges: `w` (one per client, staggered; each is the client's full updated weights,
+  not a parameter difference)
 - Big captions (swap): **"Each client fits locally"** → **"One update per client fit"**
 - Fine print: `pole lengths: partitions of run het_N5`
 
@@ -41,8 +42,9 @@ render time from the frozen exports in `src/data/generated/*.json` (one seed per
 
 ### 0:29–0:39 — Scene 4 · What moves, what stays
 - Left card: `5 client processes` / `deployment mode · one host` (five chips `Client i` with
-  trajectory squiggles). Right card: `server` / `aggregates updates` / chip `shared policy`.
-- Uplink tile: `Δw parameters` + five colored dots labelled `metrics` (twice); both
+  trajectory squiggles). Right card: `server` / `averages weights` / chip `shared policy`.
+- Uplink tile: `updated weights w` + five colored dots labelled `metrics` (twice); the client
+  sends full updated weights, not a parameter difference; both
   uplink and downlink travel entirely through the gap between the client and server cards.
   Downlink tile: `new policy w`.
 - Blocked dashed arrow with X, tag `stays local`.

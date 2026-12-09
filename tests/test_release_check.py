@@ -6,9 +6,9 @@ is touched. Standard library only, no pytest: run with
 
     python3 -I -m unittest discover -s tests -p 'test_release_check.py'
 
-The credential-literal rule has no dedicated test fixture in this suite. Running
-the scan on a clean build does not independently prove that rule will catch a
-credential if one appears.
+The credential-literal rule is exercised with a synthetic, non-usable marker
+assembled at runtime, so the test source itself contains no credential-shaped
+literal.
 """
 
 from __future__ import annotations
@@ -151,6 +151,14 @@ class PrivacyMarkerTests(ReleaseCheckTestCase):
         code, report = run_check(self.dist)
         self.assertEqual(code, 1)
         self.assert_finding(report, "superseded-results", "_astro/app.js")
+
+    def test_credential_literal_fails(self) -> None:
+        # Built at runtime from two pieces; the value is a non-usable placeholder.
+        name = "api" + "_key"
+        self.inject(f'const {name} = "REDACTED-NOT-A-REAL-KEY-000";')
+        code, report = run_check(self.dist)
+        self.assertEqual(code, 1)
+        self.assert_finding(report, "credential-literal", "_astro/app.js")
 
 
 class ReportingTests(ReleaseCheckTestCase):

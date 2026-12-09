@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="908" viewBox="0 0 1440 908" role="img" aria-labelledby="title desc">
+  <title id="title">Federated CartPole recorded terminal demo</title>
+  <desc id="desc">Designed title card summarizing the recorded terminal run: five clients, two rounds, N equals two, two evaluation episodes; preflight, round logs, validation and the results table. Selected log lines are condensed for readability.</desc>
+  <rect width="1440" height="908" fill="#0b0f14"/>
+  <rect x="0.5" y="0.5" width="1439" height="907" fill="none" stroke="#2a3441"/>
+  <g font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="18" xml:space="preserve">
+    <text x="28" y="50" fill="#5fd7af">FEDERATED CARTPOLE</text>
+    <text x="28" y="80" fill="#8a94a6">Recorded terminal demo · Flower deployment mode</text>
+    <text x="28" y="110" fill="#d8dee9">5 clients · 2 rounds · N=2 · 2 evaluation episodes</text>
+    <text x="28" y="140" fill="#8a94a6">Screen capture of a real run · selected log lines, condensed for readability.</text>
+    <text x="28" y="170" fill="#8a94a6">Short systems demo, not the 20-round research matrix.</text>
+
+    <text x="28" y="216" fill="#87afd7">demo <tspan fill="#d8dee9">$ .venv/bin/python demo/run_demo.py --name live3 --timeout 120</tspan></text>
+    <text x="28" y="246" fill="#d8dee9">fed cartpole ServerApp starting: K=5 clients, R=2 rounds, heterogeneous=False, local-episodes=2</text>
+    <text x="28" y="276" fill="#d8dee9">Number of rounds: 2</text>
+    <text x="28" y="306" fill="#d8dee9">initial evaluation: mean 12.5 · std 1.5 · 25 steps</text>
+    <text x="28" y="336" fill="#d8dee9">[ROUND 1/2]</text>
+    <text x="28" y="366" fill="#d8dee9">configure_train: Sampled 5 nodes (out of 5)</text>
+    <text x="28" y="396" fill="#d8dee9">aggregate_train: Received 5 results and 0 failures</text>
+    <text x="28" y="426" fill="#d8dee9">Global evaluation: mean 13.0 · std 0.0 · 26 steps</text>
+    <text x="28" y="456" fill="#d8dee9">[ROUND 2/2]</text>
+    <text x="28" y="486" fill="#d8dee9">configure_train: Sampled 5 nodes (out of 5)</text>
+    <text x="28" y="516" fill="#d8dee9">aggregate_train: Received 5 results and 0 failures</text>
+    <text x="28" y="546" fill="#d8dee9">Global evaluation: mean 21.0 · std 8.0 · 42 steps</text>
+    <text x="28" y="576" fill="#8a94a6">Strategy execution finished in 23.28s</text>
+
+    <text x="28" y="626" fill="#5fd7af">50.657s · success=true validation=true · checks: 13/13 passed</text>
+    <text x="28" y="656" fill="#8a94a6">Full log retained with the run artifacts · selected lines condensed.</text>
+    <text x="28" y="706" fill="#87afd7">demo <tspan fill="#d8dee9">$</tspan></text>
+    <rect x="96" y="690" width="10" height="20" fill="#d8dee9"/>
+  </g>
+</svg>

@@ -1,6 +1,6 @@
 // Seven-phase round stepper. Text lives in the HTML (the <details> list), so the
 // component degrades to a complete static description without JavaScript.
-const STEP_MS = 2800;
+const STEP_MS = 4500;
 
 export function initStepper(root: HTMLElement): void {
   const items = Array.from(root.querySelectorAll<HTMLLIElement>("details li[data-phase-id]"));
@@ -29,7 +29,7 @@ export function initStepper(root: HTMLElement): void {
     play.textContent = timer !== null ? "Pause" : "Play";
   };
 
-  const render = () => {
+  const render = (announceFull = true) => {
     const phase = phases[index];
     title.textContent = phase.title;
     text.textContent = phase.text;
@@ -42,32 +42,34 @@ export function initStepper(root: HTMLElement): void {
     next.disabled = index === last;
     restart.disabled = index === 0;
     updatePlayLabel();
-    live.textContent = `Step ${index + 1} of ${phases.length}: ${phase.title}. ${phase.text}`;
+    live.textContent = announceFull
+      ? `Step ${index + 1} of ${phases.length}: ${phase.title}. ${phase.text}`
+      : `Step ${index + 1} of ${phases.length}: ${phase.title}.`;
   };
 
-  const stop = () => {
+  const stop = (announceFull = false) => {
+    const wasRunning = timer !== null;
     if (timer !== null) {
       window.clearInterval(timer);
       timer = null;
     }
-    play.setAttribute("aria-pressed", "false");
-    updatePlayLabel();
+    if (wasRunning && announceFull) render(true);
+    else updatePlayLabel();
   };
 
-  const go = (target: number) => {
+  const go = (target: number, announceFull = true) => {
     index = Math.max(0, Math.min(last, target));
-    render();
-    if (index === last) stop();
+    render(announceFull);
+    if (index === last) stop(false);
   };
 
-  back.addEventListener("click", () => { stop(); go(index - 1); });
-  next.addEventListener("click", () => { stop(); go(index + 1); });
-  restart.addEventListener("click", () => { stop(); go(0); });
+  back.addEventListener("click", () => { stop(false); go(index - 1); });
+  next.addEventListener("click", () => { stop(false); go(index + 1); });
+  restart.addEventListener("click", () => { stop(false); go(0); });
   play.addEventListener("click", () => {
-    if (timer !== null) { stop(); return; }
+    if (timer !== null) { stop(true); return; }
     if (index === last) { index = 0; render(); }
-    timer = window.setInterval(() => go(index + 1), STEP_MS);
-    play.setAttribute("aria-pressed", "true");
+    timer = window.setInterval(() => go(index + 1, false), STEP_MS);
     updatePlayLabel();
   });
   panel.addEventListener("keydown", (event) => {

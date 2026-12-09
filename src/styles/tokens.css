@@ -176,7 +176,7 @@ details[open] summary::after { transform: rotate(90deg); }
 @media (max-width: 960px) {
   .wrap { padding: 0 20px; }
   .grid { row-gap: 22px; }
-  .num { display: none; }
+  .section > .num { display: none; }
   .section-head, .lede { grid-column: 1 / -1; }
 }
 @media (max-width: 720px) {

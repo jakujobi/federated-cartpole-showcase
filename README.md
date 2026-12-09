@@ -45,8 +45,10 @@ rounds = 20,892,000 bytes (19.92 MiB). This is an accounting identity, not a net
 - Playwright 1.65.2 (Firefox and Chromium) and axe-core for verification.
 - The original explainer is regenerated locally with Playwright Chromium and FFmpeg; neither is a
   runtime dependency of the static site.
-- No backend, accounts, analytics, cookies, CDNs or third-party video hosting. All media is served
-  from the same origin; videos do not autoplay.
+- No backend, accounts, analytics, cookies, CDNs or third-party video hosting in the site source.
+  All media is served from the same origin; videos do not autoplay. Netlify injects its own
+  badge/HUD script on the hosted page; disable it in the site settings if a strictly script-free
+  page is required.
 
 ## Commands
 
@@ -56,7 +58,7 @@ because a locked transitive dependency (`undici`) requires it; Astro requires np
 The version-1 lockfile from npm 6 triggers a one-time “old lockfile” warning while npm fetches
 supplemental metadata from the registry, but `npm ci`, `astro check`, the production build and the
 data tests all passed. The install used a warm npm cache; a cold-cache installation was not tested.
-The repository's root commit is `d643044`; the current `main` is `01a0e2e`. A release archive's
+The repository's root commit is `d643044`; the published `main` is `01a0e2e`. A release archive's
 checksum still identifies the packaged 0.2.0 snapshot separately.
 
 ```sh
@@ -113,6 +115,10 @@ addresses, ports, process identifiers or raw logs.
 
 ```
 netlify.toml                 Netlify build command and publish directory
+REVIEW_FINDINGS.md           final quality-review findings, evidence and dispositions
+IMPROVEMENTS.md              implemented review changes and their justification
+VOICEOVER_HANDOFF.md         narration handoff: timings, terminology and constraints
+OWNER_SUMMARY.md             one-page owner summary of this review pass
 src/
   pages/index.astro          page composition
   components/                Hero, TaskSection, Federation, Experiments, Demonstrations, Methods
@@ -121,7 +127,7 @@ src/
   styles/                    tokens.css, runtime.css
 public/
   data/                      downloadable JSON (same allowlisted data)
-  media/                     explainer MP4/poster plus two recorded clips and posters
+  media/                     explainer MP4/poster plus three recorded clips and posters
 scripts/
   export_data.py             frozen CSV → allowlisted JSON
   preserve_check.py          source checkout integrity check
@@ -139,6 +145,7 @@ tests/
 evidence/
   design/                    research notes, comps, critique records
   screenshots/               reviewed desktop/mobile captures
+  screenshots/quality-review/  before/after section captures for the final review
 ```
 
 The owner-review archive also contains `FACTS.md`, `coordination/` and
@@ -163,10 +170,11 @@ npm run preserve
 ```
 
 See `TEST_REPORT.md` for the recorded 0.2.0 results and `RELEASE_REVIEW.md` for the release verdict.
-The 0.1.0 and 0.1.1 archives are historical and are not the current candidate. These checks cover the
-0.2.0 review build, including the Federation improvements. The live Netlify site was redeployed from
-`01a0e2e` on 2026-12-08 and serves that build; a live Chromium check at 1440 and 390 px confirmed the
-new markers and controls. Screenshot evidence and the critique→repair history are in
+The final quality-review pass is recorded in `REVIEW_FINDINGS.md` and `IMPROVEMENTS.md`; its local
+changes are not deployed. The 0.1.0 and 0.1.1 archives are historical and are not the current
+candidate. These checks cover the 0.2.0 review build, including the Federation improvements. The live
+Netlify site was redeployed from `01a0e2e` on 2026-12-08 and serves that build; a live Chromium check
+at 1440 and 390 px confirmed the new markers and controls. Screenshot evidence and the critique→repair history are in
 `DESIGN_REVIEW.md` and `evidence/`. The static build assumes it is served from a domain's root; the
 live Netlify site matches that assumption, and subpath hosting would need an Astro `base`
 configuration and a new build.
@@ -177,13 +185,16 @@ configuration and a new build.
 - Tabs implement the ARIA tabs pattern with roving tab stops and arrow/Home/End keys; the chart is
   keyboard-inspectable with a live readout, a takeaway caption, an accessible description and a
   chart-specific table fallback.
-- All three videos have native controls, posters and text equivalents; the explainer and recorded
+- At phone width, an at-a-glance results table precedes the full table, and numeric table cells stay
+  visible; only the decorative section numbers are hidden.
+- All four videos have native controls, posters and text equivalents; the explainer and recorded
   clips have no audio, and nothing autoplays. The explainer's complete timestamped transcript is
   server-rendered and available without JavaScript.
 - `prefers-reduced-motion` removes transitions; the stepper remains fully usable by buttons.
-- The final initial route transfers 487.7 KiB including the explainer poster but excluding video,
-  under the 500 KiB budget. Videos use `preload="metadata"` and do not autoplay; the browser may
-  fetch video data before playback.
+- The final initial route transfers 493.8 KiB including the explainer poster but excluding video,
+  under the 500 KiB budget (6.2 KiB headroom). The explainer and terminal clip use `preload="none"`;
+  the two short recorded clips use `preload="metadata"` and do not autoplay. The browser may still
+  fetch metadata for them before playback.
 - Tested at 360, 390, 768, 1024 and 1440 px widths with no horizontal overflow.
 
 ## Limits (read these before quoting a number)

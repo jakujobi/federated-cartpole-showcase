@@ -7,7 +7,7 @@ explainer from `scripts/explainer-transcript.md`. The rendered `public/media/exp
 Visual and scientific reviews found fixes, which were applied: use “updated” rather than “improved,”
 identify exact half-pole lengths, and show all four comparison values. Final site verification is
 recorded in `TEST_REPORT.md`; the local 0.2.0 candidate is not the current live deployment. The
-existing two recorded clips remain distinct from the illustrative animation.
+existing three recorded clips remain distinct from the illustrative animation.
 
 ## The background, in plain language
 
@@ -70,14 +70,14 @@ new deployment.
    used Node 22.23.5 and npm 10.9.9 with existing dependencies. A clean installation with supported
    versions has not been verified. Keep the preview terminal running but outside the recording.
 2. Browser at 100% zoom, window about 1440 × 900; hide bookmarks and notifications.
-3. Confirm all three videos play and the posters appear; confirm the chart responds to hover and arrow
+3. Confirm all four videos play and the posters appear; confirm the chart responds to hover and arrow
    keys, and that the round stepper advances with Play/Pause and steps with Next/Back.
 4. Close other tabs and any terminal windows that show local paths. Record only the browser.
 5. Do a 20-second test capture with audio if you will narrate; check levels.
 6. Do **not** start a training run during the recording. Every number in the charts and tables comes
-   from the frozen four-cell matrix. The two recorded clips are artefacts that carry their own
-   separate prerecorded numbers — a two-round rehearsal and a one-episode rollout — so never present
-   a clip number as a matrix result.
+   from the frozen four-cell matrix. The three recorded clips are artefacts that carry their own
+   separate prerecorded numbers — a two-round rehearsal, a one-episode rollout and a terminal screen
+   recording of the same short-run execution check — so never present a clip number as a matrix result.
 
 ## Click path and script
 
@@ -191,13 +191,13 @@ illustrative animation built from the frozen result data, not a policy rollout.
 > parameters by realized fit steps, and trajectories stay local. The result panels show the frozen
 > four-cell comparison. It is an illustration, not live policy performance.”
 
-Then play Clip 1 briefly.
+Then play Clip 2 briefly.
 
 > “This is an edited replay of an actual two-round rehearsal: five clients, N equals two, two
 > evaluation episodes. Waiting time is cut and the cards are edited. It is an execution check, not a
 > performance study, and it is labelled that way on the page.”
 
-Play Clip 2.
+Play Clip 3.
 
 > “This is one stochastic rollout of the final homogeneous N-equals-five policy. It ends at 142 in
 > this episode. The model’s ten-episode server mean is 146.4. One episode is not aggregate

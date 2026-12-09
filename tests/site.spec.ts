@@ -47,9 +47,13 @@ test.describe("round stepper", () => {
     await expect(title).toContainText("Collect local trajectories");
 
     await stepper.getByRole("button", { name: "Play" }).click();
-    await expect(stepper.getByRole("button", { name: "Pause" })).toHaveAttribute("aria-pressed", "true");
-    await stepper.getByRole("button", { name: "Pause" }).click();
-    await expect(stepper.getByRole("button", { name: "Play" })).toHaveAttribute("aria-pressed", "false");
+    const pause = stepper.getByRole("button", { name: "Pause" });
+    await expect(pause).toBeVisible();
+    await expect(pause).not.toHaveAttribute("aria-pressed", /.*/);
+    await pause.click();
+    const play = stepper.getByRole("button", { name: "Play" });
+    await expect(play).toBeVisible();
+    await expect(play).not.toHaveAttribute("aria-pressed", /.*/);
 
     await stepper.locator(".panel").focus();
     await page.keyboard.press("End");
@@ -135,6 +139,23 @@ test.describe("experiment explorer", () => {
     expect(cell.final.fed_return_mean).toBe(146.4);
   });
 
+  test("mobile result tables show their numeric cells", async ({ page }) => {
+    await page.goto("/");
+    await page.setViewportSize({ width: 390, height: 844 });
+    const mobile = page.locator(".mobile-results");
+    await expect(mobile).toBeVisible();
+    const firstSummary = mobile.locator("tbody tr").first();
+    await expect(firstSummary.locator("td").nth(0)).toHaveText("64.7");
+    await expect(firstSummary.locator("td").nth(1)).toHaveText("87.2");
+    // The section numbers are decorative and hidden on mobile; data cells are not.
+    await expect(page.locator("#task > .num")).toBeHidden();
+    await expect(page.locator(".summary-table tbody tr").first().locator("td").nth(2)).toBeVisible();
+    await page.locator("#federation").scrollIntoViewIfNeeded();
+    const firstWeight = page.locator(".weights-example tbody tr").first().locator("td");
+    await expect(firstWeight.nth(0)).toHaveText("96");
+    await expect(firstWeight.nth(0)).toBeVisible();
+  });
+
   test("no horizontal overflow at 360 and 390", async ({ page }) => {
     await page.goto("/");
     for (const width of [360, 390, 768, 1024]) {
@@ -150,16 +171,17 @@ test.describe("experiment explorer", () => {
 });
 
 test.describe("demonstrations", () => {
-  test("three native videos with posters and reachable sources", async ({ page, request }) => {
+  test("four native videos with posters and reachable sources", async ({ page, request }) => {
     await page.goto("/");
     const videos = page.locator("#demo video");
-    await expect(videos).toHaveCount(3);
-    for (let i = 0; i < 3; i++) {
+    await expect(videos).toHaveCount(4);
+    const preload = ["none", "metadata", "metadata", "none"];
+    for (let i = 0; i < 4; i++) {
       const video = videos.nth(i);
       await expect(video).toHaveAttribute("controls", "");
-      await expect(video).toHaveAttribute("preload", "metadata");
+      await expect(video).toHaveAttribute("preload", preload[i]);
       await expect(video).not.toHaveAttribute("autoplay");
-      await expect(video).toHaveAttribute("poster", /media\/.*-poster\.jpg/);
+      await expect(video).toHaveAttribute("poster", /media\/.*-poster\.(jpg|svg)/);
       const src = await video.locator("source").getAttribute("src");
       const response = await request.get(`/${src}`);
       expect(response.status(), src!).toBe(200);
@@ -177,6 +199,9 @@ test.describe("demonstrations", () => {
     const video = page.locator("#explainer video");
     await expect(video).toHaveAttribute("controls", "");
     await expect(video).not.toHaveAttribute("autoplay");
+    // preload="none" keeps the initial route light; load() asks for the
+    // metadata explicitly, which is the same request a play press would make.
+    await video.evaluate((element) => (element as HTMLVideoElement).load());
     await expect.poll(
       () => video.evaluate((element) => (element as HTMLVideoElement).readyState),
       { timeout: 30_000 },
@@ -217,7 +242,7 @@ test.describe("demonstrations", () => {
   test("explainer is labelled illustrative, silent, and carries a timestamped transcript", async ({ page }) => {
     await page.goto("/");
     // Hero points at the explainer, and the anchor resolves to exactly one card.
-    const cta = page.locator(".hero").getByRole("link", { name: /illustrated explainer/ });
+    const cta = page.locator(".hero").getByRole("link", { name: /82-second explainer/ });
     await expect(cta).toHaveAttribute("href", "#explainer");
     await expect(page.locator("#explainer")).toHaveCount(1);
 
@@ -227,11 +252,12 @@ test.describe("demonstrations", () => {
     await expect(badge).toContainText("not footage");
     await expect(card).toContainText(/silent/i);
 
-    // The two recordings keep their own distinct labels below the explainer.
+    // The three recordings keep their own distinct labels below the explainer.
     const badges = page.locator("#demo .video-card .badge");
-    await expect(badges).toHaveCount(2);
+    await expect(badges).toHaveCount(3);
     await expect(badges.nth(0)).toContainText("Edited log replay · not live");
     await expect(badges.nth(1)).toContainText("Single episode · stochastic");
+    await expect(badges.nth(2)).toContainText("Recorded terminal run · not live");
 
     const video = card.locator("video");
     await expect(video).toHaveAttribute("controls", "");
@@ -290,9 +316,62 @@ test.describe("demonstrations", () => {
     const explainerRow = facts.locator("dt").filter({ hasText: "Explainer" }).locator("xpath=following-sibling::dd[1]");
     await expect(explainerRow).toHaveCount(1);
     await expect(explainerRow).toHaveText(/82 s · 1280 × 720 · 24 fps · silent · H\.264 yuv420p · \d+ KB/);
-    const totalRow = facts.locator("dd").filter({ hasText: /KB for the three files|final build/ });
+    const totalRow = facts.locator("dd").filter({ hasText: /KB for the four files|final build/ });
     await expect(totalRow).toHaveCount(1);
     await expect(facts.locator("dd").filter({ hasText: "KB" }).first()).toContainText("KB");
+  });
+
+  test("terminal demo is labelled as a recorded run with a text equivalent", async ({ page }) => {
+    await page.goto("/");
+    const card = page.locator("#demo #terminal-demo");
+    await expect(card).toHaveCount(1);
+    await expect(card.locator(".badge")).toContainText("Recorded terminal run · not live");
+    await expect(card).toContainText(/condensed to selected log lines/i);
+    await expect(card).toContainText(/not the 20-round research matrix/i);
+
+    const video = card.locator("video");
+    await expect(video).toHaveAttribute("aria-label", /Selected log lines are condensed/i);
+    await expect(video).toHaveAttribute("controls", "");
+    await expect(video).toHaveAttribute("preload", "none");
+    await expect(video).not.toHaveAttribute("autoplay");
+    await expect(video).toHaveAttribute("width", "1440");
+    await expect(video).toHaveAttribute("height", "908");
+    await expect(video).toHaveAttribute("poster", "media/terminal-demo-poster.svg");
+    await expect(video.locator("source")).toHaveAttribute("src", "media/terminal-demo.mp4");
+
+    // preload="none" keeps the 1.4 MB file off the initial route; load() asks for
+    // metadata explicitly, which is the same request a play press would make.
+    await video.evaluate((element) => (element as HTMLVideoElement).load());
+    await expect.poll(
+      () => video.evaluate((element) => (element as HTMLVideoElement).readyState),
+      { timeout: 30_000 },
+    ).toBeGreaterThanOrEqual(1);
+    const metadata = await video.evaluate((element) => {
+      const media = element as HTMLVideoElement;
+      return { width: media.videoWidth, height: media.videoHeight, duration: media.duration, error: media.error?.code ?? null };
+    });
+    expect(metadata.width).toBe(1440);
+    expect(metadata.height).toBe(908);
+    expect(metadata.duration).toBeGreaterThan(70);
+    expect(metadata.duration).toBeLessThan(71);
+    expect(metadata.error).toBeNull();
+
+    const describedBy = await video.getAttribute("aria-describedby");
+    expect(describedBy, "video is associated with the summary").toBeTruthy();
+    const summary = page.locator(`#${describedBy}`);
+    await expect(summary).toBeVisible();
+    await expect(summary).toContainText("12.5 → 13.0 → 21.0");
+    await expect(summary).toContainText("all 13 checks passed");
+    await expect(card).toContainText("13/13 validation checks");
+    await expect(summary).toContainText("50.657");
+    await expect(summary).toContainText("not a network capture");
+
+    const textEquivalent = card.locator("details");
+    await textEquivalent.locator("summary").click();
+    await expect(textEquivalent).toContainText("1,044,600");
+    await expect(textEquivalent).toContainText("2,089,200");
+    await expect(textEquivalent).toContainText("source_unchanged");
+    await expect(textEquivalent).toContainText("ports_stopped");
   });
 });
 
@@ -303,7 +382,7 @@ test.describe("without JavaScript", () => {
     await page.goto("/");
     await expect(page.locator(".summary-table tbody tr")).toHaveCount(4);
     await expect(page.locator(".summary-table")).toContainText("146.4");
-    await expect(page.locator("#demo video")).toHaveCount(3);
+    await expect(page.locator("#demo video")).toHaveCount(4);
     const transcript = page.locator("[data-explainer-transcript]");
     await expect(transcript).toBeVisible();
     await expect(transcript.locator("ol li")).toHaveCount(8);

@@ -16,3 +16,7 @@ __pycache__/
 # python tooling caches
 .pytest_cache/
 .DS_Store
+# internal owner-review material (private archive only; never publish)
+FACTS.md
+coordination/
+evidence/preservation-baseline.json

@@ -47,7 +47,7 @@ Sources: `evidence/design/CRITIQUE_01.md` (independent vision director) and the 
 | Mobile y-axis dropped its units | Axis now reads “return (steps survived)” at every width |
 | Legend rule for ≤3 series | **Waived**: direct labels carry values, not names; the legend is the only place where colour/marker and series name meet. Recorded in `DESIGN.md` |
 | Reduced-motion alternative for the stepper | Explicit `transition: none` under `prefers-reduced-motion`; controls remain fully usable |
-| Videos lacked a complete text equivalent | Clip 1 has a card-by-card text equivalent; Clip 2 has a timeline (step 14 → 104 → 142, RUNNING → TERMINATED) plus the footer/seed/checkpoint description |
+| Videos lacked a complete text equivalent | Clip 2 has a card-by-card text equivalent; Clip 3 has a timeline (step 14 → 104 → 142, RUNNING → TERMINATED) plus the footer/seed/checkpoint description |
 | Badge colours were hard-coded | Moved to `--badge-ink`, `--badge-bg`, `--badge-rule`; text carries the meaning (7.77:1) |
 | Eyebrow above every heading | **Waived**: the kicker carries section/question identity and is set in 11 px caps. Recorded in `DESIGN.md` |
 | Figure anatomy not uniform | **Waived for schematics**: data figures carry the full title/subtitle/caption/table contract; schematic figures use in-SVG headings and captions. Recorded in `DESIGN.md` |

@@ -3,10 +3,12 @@
 > **Current status (2026-12-08):** the project is released publicly under the Hippocratic License
 > 2.1 for code and CC BY 4.0 for prose, figures, data and videos. The source is public at
 > [github.com/jakujobi/federated-cartpole-showcase](https://github.com/jakujobi/federated-cartpole-showcase)
-> and the site is hosted at [fedcartpole.netlify.app](https://fedcartpole.netlify.app/). The review
-> history below records the checks and verdicts as they stood before publication and before the
-> post-release Federation review; the historical “not approval to publish” statements applied to
-> those review stages, not to the owner's later decision.
+> and the site is hosted at [fedcartpole.netlify.app](https://fedcartpole.netlify.app/). A final
+> quality-review pass is recorded in `REVIEW_FINDINGS.md` and `IMPROVEMENTS.md`; those local changes
+> are not pushed or deployed and still require the owner's approval. The review history below records
+> the checks and verdicts as they stood before publication and before the post-release Federation
+> review; the historical “not approval to publish” statements applied to those review stages, not to
+> the owner's later decision.
 
 Independent release review of the Federated CartPole showcase. The reviewer was a separate agent
 with no implementation role and a read-only mandate; it did not modify, publish or push anything.

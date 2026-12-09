@@ -353,7 +353,7 @@ function s2(p, t) {
     if (k > 0) {
       const yy = lerp(CARDY - 26, CARDY - 58, outC(k));
       out += circ(centers[i], yy, 17, { fill: C.client[i], opacity: k < 1 ? 0.5 + 0.5 * k : 1 });
-      out += txt(centers[i], yy + 5.5, '\u0394w', { size: 16, w: 700, fill: '#0d131d' });
+      out += txt(centers[i], yy + 5.5, 'w', { size: 18, w: 700, fill: '#0d131d' });
     }
   }
   out += captionSwap(p, [
@@ -478,7 +478,7 @@ function s4(p, t) {
   out += group(
     rr(svX, svY, svW, svH, 16, { fill: C.card, stroke: 'rgba(255,255,255,0.24)', sw: 1.8 }) +
       txt(svX + svW / 2, svY + 40, 'server', { size: 28, w: 700 }) +
-      txt(svX + svW / 2, svY + 66, 'aggregates updates', { size: 19, fill: C.dim }) +
+      txt(svX + svW / 2, svY + 66, 'averages weights', { size: 19, fill: C.dim }) +
       rr(svX + 40, svY + 100, svW - 80, 60, 11, { fill: 'rgba(69,214,200,0.12)', stroke: C.teal, sw: 1.8 }) +
       txt(svX + svW / 2, svY + 137, 'shared policy', { size: 22, w: 700, fill: C.teal })
     , { dy: (1 - cardO) * 14, opacity: cardO });
@@ -491,7 +491,7 @@ function s4(p, t) {
     const x = lerp(565, 785, inOut(ph));
     const o = Math.sin(Math.PI * ph);
     out += rr(x - 95, 277, 190, 46, 9, { fill: 'rgba(110,168,254,0.16)', stroke: '#6ea8fe', sw: 1.8, opacity: o }) +
-      txt(x, 306, '\u0394w parameters', { size: 20, w: 700, opacity: o });
+      txt(x, 306, 'updated weights w', { size: 20, w: 700, opacity: o });
     for (let i = 0; i < 5; i++) {
       out += circ(x - 108 - i * 17, 300, 4.5, { fill: C.client[i], opacity: o * (1 - i * 0.14) });
     }

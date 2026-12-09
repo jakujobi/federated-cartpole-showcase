@@ -165,7 +165,7 @@ const stepperNoJsStyle = `<style>.stepper .controls, .stepper .hint, .stepper [d
         configuration messages also travel and are not part of the accounted payload.
       </p>
       <div class="controls">
-        <button type="button" class="btn primary" data-play aria-pressed="false">Play</button>
+        <button type="button" class="btn primary" data-play>Play</button>
         <button type="button" class="btn ghost" data-back>Back</button>
         <button type="button" class="btn ghost" data-next>Next</button>
         <button type="button" class="btn ghost" data-restart>Restart</button>
@@ -189,6 +189,37 @@ const stepperNoJsStyle = `<style>.stepper .controls, .stepper .hint, .stepper [d
       </details>
     </figcaption>
   </figure>
+
+  <div class="weights-example">
+    <h3>Example: the weights in one real round</h3>
+    <p class="note">
+      Round 1 of run <span class="mono">het_N5</span>. Fit steps are the environment steps each client
+      collected; the FedAvg weight is that client's share of the total. The returns are reported metrics
+      and are not averaged.
+    </p>
+    <table class="data">
+      <caption>Round 1 · het_N5 · five clients · total fit steps 550</caption>
+      <thead>
+        <tr>
+          <th scope="col">Client</th>
+          <th scope="col">Fit steps s<sub>k</sub></th>
+          <th scope="col">FedAvg weight</th>
+          <th scope="col">Reported return</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">1</th><td class="num">96</td><td class="num">17.5%</td><td class="num">19.2</td></tr>
+        <tr><th scope="row">2</th><td class="num">91</td><td class="num">16.5%</td><td class="num">18.2</td></tr>
+        <tr><th scope="row">3</th><td class="num">102</td><td class="num">18.5%</td><td class="num">20.4</td></tr>
+        <tr><th scope="row">4</th><td class="num">126</td><td class="num">22.9%</td><td class="num">25.2</td></tr>
+        <tr><th scope="row">5</th><td class="num">135</td><td class="num">24.5%</td><td class="num">27.0</td></tr>
+      </tbody>
+    </table>
+    <p class="note">
+      Rounded shares sum to 99.9%; the average uses the exact step counts. A client that practised longer
+      counts for more because episodes have different lengths.
+    </p>
+  </div>
 
   <figure class="deploy">
     <div class="frame">
@@ -316,6 +347,16 @@ const stepperNoJsStyle = `<style>.stepper .controls, .stepper .hint, .stepper [d
   .stepper .cap li + li { margin-top: 6px; }
   .stepper .cap strong { color: var(--ink); }
 
+  .weights-example { grid-column: 2 / 13; margin-top: 18px; }
+  .weights-example h3 { font-size: 1.1rem; margin-bottom: 6px; }
+  .weights-example table { font-size: 12.5px; }
+  .weights-example caption {
+    text-align: left; font-family: var(--sans); font-size: 12px; color: var(--ink-2); padding-bottom: 6px;
+  }
+  .weights-example .note {
+    font-family: var(--sans); font-size: 12.5px; color: var(--ink-2); line-height: 1.55; margin: 6px 0;
+  }
+
   .deploy { grid-column: 2 / 8; }
   .text { grid-column: 8 / 13; }
   .text h3 { font-size: 1.0625rem; margin-bottom: 6px; }
@@ -345,6 +386,7 @@ const stepperNoJsStyle = `<style>.stepper .controls, .stepper .hint, .stepper [d
 
   @media (max-width: 1100px) {
     .stepper { grid-column: 1 / -1; grid-template-columns: 1fr; }
+    .weights-example { grid-column: 1 / -1; }
     .panel { border-left: 0; border-top: 1px solid var(--rule); padding: 14px 0 0; }
   }
   @media (max-width: 960px) {

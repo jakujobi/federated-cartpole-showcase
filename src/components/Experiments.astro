@@ -142,30 +142,6 @@ const noJsStyle = `<style>${noJsSelectors} { display: none !important; }</style>
     <noscript set:html={noJsStyle} />
 
     <div class="question-panel" id="chart-panel" role="tabpanel" aria-label="Question A · heterogeneity">
-    <figure class="chart-figure">
-      <figcaption class="chart-head">
-        <p class="chart-kicker" data-chart-kicker>Question A · heterogeneity</p>
-        <h3 data-chart-title>Homogeneous vs heterogeneous fleet</h3>
-        <p class="chart-sub" data-chart-sub>Local episodes N = 2 · server-evaluated return on the standard pole · mean of 10 evaluation episodes; ± is 1 SD</p>
-      </figcaption>
-      <div class="plot-wrap" data-plot-wrap>
-        <svg class="plot" data-chart role="img" tabindex="0" aria-describedby="chart-instructions chart-readout">
-          <title>Federated and centralized return by round</title>
-          <desc>Chart of server-evaluated return. Use the left and right arrow keys to inspect each round.</desc>
-        </svg>
-      </div>
-      <p class="readout" id="chart-readout" data-readout>Selecting the final round…</p>
-      <p class="sr-only" data-live aria-live="polite"></p>
-      <ul class="legend" data-legend aria-label="Series"></ul>
-      <p class="chart-caption" data-chart-caption></p>
-      <details class="chart-data">
-        <summary>View this chart as a table</summary>
-        <div class="table-scroll" role="region" aria-label="Explorer chart data table, scrollable" tabindex="0">
-          <table class="data chart-table" data-chart-table></table>
-        </div>
-      </details>
-    </figure>
-
     <div class="observations">
       <div data-panel="A">
         <h3>Observation</h3>
@@ -226,11 +202,45 @@ const noJsStyle = `<style>${noJsSelectors} { display: none !important; }</style>
         </p>
       </div>
     </div>
+    <figure class="chart-figure">
+      <figcaption class="chart-head">
+        <p class="chart-kicker" data-chart-kicker>Question A · heterogeneity</p>
+        <h3 data-chart-title>Homogeneous vs heterogeneous fleet</h3>
+        <p class="chart-sub" data-chart-sub>Local episodes N = 2 · server-evaluated return on the standard pole · mean of 10 evaluation episodes; ± is 1 SD</p>
+      </figcaption>
+      <div class="plot-wrap" data-plot-wrap>
+        <svg class="plot" data-chart role="img" tabindex="0" aria-describedby="chart-instructions chart-readout">
+          <title>Federated and centralized return by round</title>
+          <desc>Chart of server-evaluated return. Use the left and right arrow keys to inspect each round.</desc>
+        </svg>
+      </div>
+      <p class="readout" id="chart-readout" data-readout>Selecting the final round…</p>
+      <p class="sr-only" data-live aria-live="polite"></p>
+      <ul class="legend" data-legend aria-label="Series"></ul>
+      <p class="chart-caption" data-chart-caption></p>
+      <details class="chart-data">
+        <summary>View this chart as a table</summary>
+        <div class="table-scroll" role="region" aria-label="Explorer chart data table, scrollable" tabindex="0">
+          <table class="data chart-table" data-chart-table></table>
+        </div>
+      </details>
+    </figure>
     </div>
   </div>
 
   <div class="table-block">
     <h3>Every final result</h3>
+    <table class="data mobile-results">
+      <caption>At a glance — federated vs centralized final mean return. The full table follows.</caption>
+      <thead>
+        <tr><th scope="col">Cell</th><th scope="col">Federated</th><th scope="col">Centralized</th></tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr><th scope="row"><span class="mono">{r.key}</span></th><td class="num">{fmt(r.fed)}</td><td class="num">{fmt(r.cen)}</td></tr>
+        ))}
+      </tbody>
+    </table>
     <p class="scroll-hint">Scroll sideways for all columns →</p>
     <div class="table-scroll" role="region" aria-label="Final results table, scrollable" tabindex="0">
       <table class="data summary-table">
@@ -273,6 +283,21 @@ const noJsStyle = `<style>${noJsSelectors} { display: none !important; }</style>
       <a href="data/matrix.json" download>matrix.json</a>
       <a href="data/manifest.json" download>manifest.json</a>
     </div>
+    <details class="data-dictionary">
+      <summary>What the JSON downloads contain</summary>
+      <dl>
+        <dt><span class="mono">rounds</span></dt>
+        <dd>21 checkpoints (round 0 = untrained) with server-evaluated mean and standard deviation, cumulative training steps and accounted bytes per round.</dd>
+        <dt><span class="mono">clients</span></dt>
+        <dd>200 rows per cell — 20 rounds × 5 clients × 2 phases — with partition, phase, steps, episodes, pole length, return mean and loss. Round 0 has no client rows.</dd>
+        <dt><span class="mono">central</span></dt>
+        <dd>The centralized baseline's 21 checkpoints and its matched step budget.</dd>
+        <dt><span class="mono">final</span>, <span class="mono">comm</span></dt>
+        <dd>Final means and spreads, best round, total training steps, and the payload accounting model.</dd>
+        <dt><span class="mono">manifest.json</span></dt>
+        <dd>Source commit, digests, per-file hashes and the export transformations.</dd>
+      </dl>
+    </details>
   </div>
 
   <div class="round-tables">
@@ -374,7 +399,7 @@ const noJsStyle = `<style>${noJsSelectors} { display: none !important; }</style>
   .rust { color: var(--central); }
   .ink { color: var(--ink); }
 
-  .observations { margin-top: 16px; border-top: 1px solid var(--rule); padding-top: 14px; }
+  .observations { margin: 16px 0 18px; border-top: 1px solid var(--rule); padding-top: 14px; }
   .observations [data-panel] {
     display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto;
     grid-auto-flow: column; gap: 0 44px;
@@ -387,6 +412,7 @@ const noJsStyle = `<style>${noJsSelectors} { display: none !important; }</style>
   .table-block .table-scroll { overflow-x: auto; }
   .table-block .table-scroll:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
   .scroll-hint { display: none; font-family: var(--sans); font-size: 12px; color: var(--ink-2); margin-bottom: 5px; }
+  .mobile-results { display: none; }
   .summary-table { min-width: 760px; }
   .summary-table caption { text-align: left; font-family: var(--sans); font-size: 12px; color: var(--ink-2); padding-bottom: 7px; }
   .summary-table .sd { color: var(--ink-2); font-size: 0.85em; }
@@ -395,6 +421,11 @@ const noJsStyle = `<style>${noJsSelectors} { display: none !important; }</style>
   .downloads { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; margin-top: 12px; font-family: var(--sans); font-size: 12.5px; }
   .dl-label { color: var(--ink-2); letter-spacing: 0.02em; }
   .downloads a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .data-dictionary { margin-top: 12px; font-family: var(--sans); font-size: 12.5px; }
+  .data-dictionary summary { cursor: pointer; color: var(--accent); }
+  .data-dictionary dl { display: grid; grid-template-columns: max-content 1fr; gap: 5px 14px; margin: 8px 0 0; }
+  .data-dictionary dt { color: var(--ink); }
+  .data-dictionary dd { color: var(--ink-2); line-height: 1.5; }
 
   .round-tables { grid-column: 2 / 13; margin-top: 26px; }
   .cell-table { border-top: 1px solid var(--rule); padding: 2px 0; }
@@ -409,6 +440,17 @@ const noJsStyle = `<style>${noJsSelectors} { display: none !important; }</style>
   }
   @media (max-width: 860px) {
     .scroll-hint { display: block; }
+  }
+  @media (max-width: 700px) {
+    .mobile-results {
+      display: table; margin: 10px 0 14px; font-size: 13px;
+    }
+    .mobile-results caption {
+      text-align: left; font-family: var(--sans); font-size: 12px; color: var(--ink-2); padding-bottom: 6px;
+    }
+    .mobile-results th, .mobile-results td { padding: 5px 8px; }
+    .data-dictionary dl { grid-template-columns: 1fr; gap: 2px 0; }
+    .data-dictionary dd { margin-bottom: 6px; }
   }
   @media (max-width: 560px) {
     .explorer-head { gap: 10px; }

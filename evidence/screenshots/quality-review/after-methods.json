@@ -1,0 +1,24 @@
+[
+  {
+    "width": 1440,
+    "file": "evidence/screenshots/quality-review/evidence-after-methods-1440.png",
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "scrollHeight": 13588,
+    "title": "Federated CartPole — an interactive exploration of distributed reinforcement learning",
+    "horizontalOverflow": false,
+    "consoleErrors": [],
+    "failed": []
+  },
+  {
+    "width": 390,
+    "file": "evidence/screenshots/quality-review/evidence-after-methods-390.png",
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "scrollHeight": 22288,
+    "title": "Federated CartPole — an interactive exploration of distributed reinforcement learning",
+    "horizontalOverflow": false,
+    "consoleErrors": [],
+    "failed": []
+  }
+]
