@@ -2,9 +2,9 @@
 
 **Coverage note (2026-12-08):** the table below is the final local quality-review build. It includes
 the corrected explainer notation, the first-minute changes, the accessibility and sharing fixes, the
-new references/weights/data-dictionary content and the re-rendered media. Those changes were released
-as `0018155` and the live site serves that build. A later copy-editing pass is local only and is not
-part of the released build. The repository is public at
+new references/weights/data-dictionary content and the re-rendered media. The quality-review changes
+were released as `0018155`. A later copy-editing pass removed em dashes and curly quotes and
+re-rendered the explainer; it was released as `820a904`. The live site serves that build. The repository is public at
 [github.com/jakujobi/federated-cartpole-showcase](https://github.com/jakujobi/federated-cartpole-showcase).
 The 0.1.0 and 0.1.1 archives are historical and are not covered by this report.
 
@@ -51,13 +51,13 @@ pointer tests do not establish real-device drag or browser gesture behavior.
 ## Deployment status
 
 The repository is public at [github.com/jakujobi/federated-cartpole-showcase](https://github.com/jakujobi/federated-cartpole-showcase),
-and `origin/main` is at commit `0018155`, pushed on 2026-12-08. The live site at
-https://fedcartpole.netlify.app/ was verified on 2026-12-08 to serve the review build: the compact
-360 × 390 mobile diagram, the 300 px desktop phase panel, the communication ledger, the revised
-controls and the recorded terminal demo. A live Chromium check at 1440 and 390 px confirmed the new
-markers and the phase transitions, and the terminal video and poster both returned 200 with the
-expected content types. `netlify.toml` configures Netlify with `npm run build` and publish directory
-`dist/`.
+and `origin/main` is at commit `820a904`, pushed on 2026-12-08. The review build `0018155` added the
+compact 360 × 390 mobile diagram, the 300 px desktop phase panel, the communication ledger, the
+revised controls and the recorded terminal demo. It was verified live, including Chromium checks at
+1440 and 390 px and 200 responses for the terminal video and poster. The copy-editing build `820a904`
+then removed em dashes and curly quotes and re-rendered the explainer. The live site was checked for
+the new copy and serves `820a904`. `netlify.toml` configures Netlify with `npm run build` and publish
+directory `dist/`.
 
 ## Explainer media verification
 
@@ -245,8 +245,7 @@ preserves the blank mobile table values; the regenerated after-captures show the
 Element-scoped captures can show the sticky
 header partway down a tall section; that is a capture artifact, not a page-overflow result.
 
-Deployment: `0018155` is live. A later copy-editing pass is local and requires the owner's approval
-before it is pushed or deployed.
+Deployment: `820a904` is live. It includes the quality-review build and the later copy-editing pass.
 
 ## What these checks do not establish
 
@@ -260,8 +259,8 @@ before it is pushed or deployed.
   training checkout, which is not redistributed. A cold-cache or offline clean installation was not
   tested; the verified clean clone used a warm npm cache.
 - The static output assumes domain-root hosting; a subpath requires an Astro `base` configuration and
-  a new build. These checks cover the local review build; the live site serves the released
-  `0018155` build, not later local copy edits.
+  a new build. These checks cover the local review build and the later copy edits; the live site
+  serves the released `820a904` build.
 - The local owner-review source package includes audit/evidence material, including private archive
   filenames in `evidence/preservation-baseline.json`; neither it nor binary evidence is cleared for
   public distribution. A separate privacy and rights review is needed before any release.

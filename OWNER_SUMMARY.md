@@ -1,7 +1,8 @@
 # Owner summary: final quality review
 
 **Status:** complete and released. Commit `0018155` was pushed to `origin/main`, and the live Netlify
-site was verified to serve it. No purchase was made.
+site was verified to serve it. A later copy-editing pass removed em dashes and curly quotes and
+re-rendered the explainer; it was released as `820a904`. No purchase was made.
 
 ## What was reviewed
 
@@ -45,7 +46,7 @@ Firefox and Chromium, axe-core, a full explainer decode, and a history/JSON/medi
 - Clip 4 added: a 70.6-second screen recording of a real two-round terminal run, labelled as recorded
   rather than live, with a visible summary and text equivalent.
 
-## Verification (released `0018155`, 2026-12-08)
+## Verification (released `0018155`; copy pass `820a904`, 2026-12-08)
 
 | Check | Result |
 |---|---|

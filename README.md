@@ -58,7 +58,7 @@ because a locked transitive dependency (`undici`) requires it; Astro requires np
 The version-1 lockfile from npm 6 triggers a one-time "old lockfile" warning while npm fetches
 supplemental metadata from the registry, but `npm ci`, `astro check`, the production build and the
 data tests all passed. The install used a warm npm cache; a cold-cache installation was not tested.
-The repository's root commit is `d643044`; the published `main` is `0018155`. A release archive's
+The repository's root commit is `d643044`; the published `main` is `820a904`. A release archive's
 checksum still identifies the packaged 0.2.0 snapshot separately.
 
 ```sh
@@ -171,10 +171,11 @@ npm run preserve
 
 See `TEST_REPORT.md` for the recorded 0.2.0 results and `RELEASE_REVIEW.md` for the release verdict.
 The final quality-review pass is recorded in `REVIEW_FINDINGS.md` and `IMPROVEMENTS.md`; its changes
-were released as `0018155`. The 0.1.0 and 0.1.1 archives are historical and are not the current
-candidate. These checks cover the 0.2.0 review build, including the Federation improvements and the
-recorded terminal demo. The live Netlify site serves that build; a live Chromium check at 1440 and
-390 px confirmed the new markers and controls. Screenshot evidence and the critique and repair history are in
+were released as `0018155`. A later copy-editing pass removed em dashes and curly quotes, re-rendered
+the explainer, and was released as `820a904`. The 0.1.0 and 0.1.1 archives are historical and are not
+the current candidate. These checks cover the 0.2.0 review build, including the Federation
+improvements, the recorded terminal demo and the copy edits. The live Netlify site serves that build;
+a live Chromium check at 1440 and 390 px confirmed the new markers and controls. Screenshot evidence and the critique and repair history are in
 `DESIGN_REVIEW.md` and `evidence/`. The static build assumes it is served from a domain's root; the
 live Netlify site matches that assumption, and subpath hosting would need an Astro `base`
 configuration and a new build.
