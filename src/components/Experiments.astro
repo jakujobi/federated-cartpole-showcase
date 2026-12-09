@@ -1,5 +1,5 @@
 ---
-// Section 03 — the four-cell experiment matrix, explorable and fully tabulated.
+// Section 03: the four-cell experiment matrix, explorable and fully tabulated.
 import homoN2 from "../data/generated/homo_N2.json";
 import homoN5 from "../data/generated/homo_N5.json";
 import hetN2 from "../data/generated/het_N2.json";
@@ -31,7 +31,7 @@ const slim = Object.fromEntries(
   }),
 );
 
-const fmt = (v: number | null | undefined, d = 1) => (v === null || v === undefined ? "—" : v.toFixed(d));
+const fmt = (v: number | null | undefined, d = 1) => (v === null || v === undefined ? "n/a" : v.toFixed(d));
 const int = (v: number) => v.toLocaleString("en-US");
 const mb = (bytes: number) => (bytes / 1_000_000).toFixed(2);
 
@@ -74,10 +74,10 @@ const noJsStyle = `<style>${noJsSelectors} { display: none !important; }</style>
     <h2 id="exp-title">Four runs, one seed, and what the curves can support</h2>
   </div>
   <p class="lede">
-    The matrix crosses two fleet settings with two local batch sizes: homogeneous or heterogeneous poles, and
-    N = 2 or N = 5 episodes per client per round. Each of the four cells trained for 20 rounds from the same
-    seed and evaluated the global policy on the standard pole after every round. The tabs below re-draw the
-    same logged numbers as different comparisons; every point is also in the table and the downloadable JSON.
+    The matrix crosses two fleet settings with two local batch sizes: homogeneous or heterogeneous poles,
+    and N = 2 or N = 5 episodes per client per round. Each cell trained for 20 rounds from the same seed
+    and evaluated the global policy on the standard pole after every round. The tabs below redraw the same
+    logged numbers as different comparisons. Every point is also in the table and the downloadable JSON.
   </p>
 
   <div class="meta-strip" aria-label="Experiment matrix facts">
@@ -129,15 +129,15 @@ const noJsStyle = `<style>${noJsSelectors} { display: none !important; }</style>
     </div>
 
     <p class="instruction" id="chart-instructions">
-      Pick a question, then tap or hover the plot — or focus it and use the left and right arrow keys —
-      to read any round. On touch screens a tap or a drag along the plot picks the nearest round and the
-      selection stays after you lift your finger; vertical scrolling keeps working. On the training-steps
+      Pick a question, then tap or hover the plot, or focus it and use the left and right arrow keys, to
+      read any round. On touch screens, a tap or drag along the plot picks the nearest round and the
+      selection stays after you lift your finger. Vertical scrolling keeps working. On the training-steps
       axis every series sits at its own cumulative step count for the selected round, so the rings mark
-      different positions. The readout below the chart gives the mean and spread at the selected point;
-      the ±1 SD toggle shades episode spread across the whole curve.
+      different positions. The readout below the chart gives the mean and spread at the selected point.
+      The ±1 SD toggle shades episode spread across the whole curve.
     </p>
     <noscript>
-      <p class="instruction">The interactive chart needs JavaScript. The finals are in “Every final result” below; every round is in “Round by round” and in the downloadable JSON.</p>
+      <p class="instruction">The interactive chart needs JavaScript. The finals are in "Every final result" below. Every round is in "Round by round" and in the downloadable JSON.</p>
     </noscript>
     <noscript set:html={noJsStyle} />
 
@@ -146,29 +146,29 @@ const noJsStyle = `<style>${noJsSelectors} { display: none !important; }</style>
       <div data-panel="A">
         <h3>Observation</h3>
         <p>
-          At N = 2 the heterogeneous fleet ends at 66.6 against 64.7 for the homogeneous fleet; at N = 5 it
-          ends at 88.4 against 146.4. The gap is large at N = 5, but the order is not a law: it is one pair of
-          seeds and ten evaluation episodes per point.
+          At N = 2 the heterogeneous fleet ends at 66.6 against 64.7 for the homogeneous fleet. At N = 5
+          it ends at 88.4 against 146.4. The gap is large at N = 5, but two single-seed runs cannot
+          establish a general ordering. Each point comes from ten evaluation episodes.
         </p>
         <h3>Limitation</h3>
         <p>
-          Every curve here is a single run. Episode-level spread is often 40–70 return points, so a
+          Every curve here is a single run. Episode-level spread is often 40 to 70 return points, so a
           difference of a few points between two finals is not evidence of a difference between methods.
         </p>
       </div>
       <div data-panel="B" hidden>
         <h3>Observation</h3>
         <p>
-          With five local episodes per round the homogeneous final ends at 146.4 in this run against 64.7
+          With five local episodes per round the homogeneous final ends at 146.4 in this run, against 64.7
           with N = 2, at 33,284 training steps instead of 8,349. In the heterogeneous fleet N = 5 ends at
-          88.4 against 66.6. The two cells' centralized baselines are not one curve at a fixed step count:
-          each is matched to its own cell's realized budget — 207.1 for het · N = 2 (7,071 steps) and
+          88.4 against 66.6. The two cells' centralized baselines are not one curve at a fixed step count.
+          Each is matched to its own cell's realized budget: 207.1 for het · N = 2 (7,071 steps) and
           183.4 for het · N = 5 (28,943 steps).
         </p>
         <h3>Limitation</h3>
         <p>
           Every client fit is one gradient update in both cells. What N changes is the trajectories and
-          environment steps each update sees, and with them the realized step budget — so this is not an
+          environment steps each update sees, and with them the realized step budget. So this is not an
           isolated batch-size experiment.
         </p>
       </div>
@@ -182,7 +182,7 @@ const noJsStyle = `<style>${noJsSelectors} { display: none !important; }</style>
         <h3>Limitation</h3>
         <p>
           The centralized baseline is given the same realized training steps as its own cell's federated
-          run — matched within each cell, not across N — but in heterogeneous cells it trains on the
+          run, matched within each cell, not across N. In heterogeneous cells it trains on the
           standard pole while clients train on perturbed poles. It is a matched-budget reference, not an
           identical environment.
         </p>
@@ -190,10 +190,10 @@ const noJsStyle = `<style>${noJsSelectors} { display: none !important; }</style>
       <div data-panel="D" hidden>
         <h3>Observation</h3>
         <p>
-          Each training round 1–20 accounts for three model copies per client: {int(roundBytes)} bytes.
-          Twenty rounds total {int(totalBytes)} bytes, or {mb(totalBytes)} MB (19.92 MiB) — round 0
-          precedes training and carries 0 — and the figure is identical in all four cells because it
-          depends only on parameter count and client count.
+          Each training round 1 to 20 accounts for three model copies per client: {int(roundBytes)} bytes.
+          Twenty rounds total {int(totalBytes)} bytes, or {mb(totalBytes)} MB (19.92 MiB). Round 0
+          precedes training and carries 0. The figure is identical in all four cells because it depends
+          only on parameter count and client count.
         </p>
         <h3>Limitation</h3>
         <p>
@@ -206,7 +206,7 @@ const noJsStyle = `<style>${noJsSelectors} { display: none !important; }</style>
       <figcaption class="chart-head">
         <p class="chart-kicker" data-chart-kicker>Question A · heterogeneity</p>
         <h3 data-chart-title>Homogeneous vs heterogeneous fleet</h3>
-        <p class="chart-sub" data-chart-sub>Local episodes N = 2 · server-evaluated return on the standard pole · mean of 10 evaluation episodes; ± is 1 SD</p>
+        <p class="chart-sub" data-chart-sub>Local episodes N = 2. Server-evaluated return on the standard pole. Mean of 10 evaluation episodes; ± is 1 SD.</p>
       </figcaption>
       <div class="plot-wrap" data-plot-wrap>
         <svg class="plot" data-chart role="img" tabindex="0" aria-describedby="chart-instructions chart-readout">
@@ -231,7 +231,7 @@ const noJsStyle = `<style>${noJsSelectors} { display: none !important; }</style>
   <div class="table-block">
     <h3>Every final result</h3>
     <table class="data mobile-results">
-      <caption>At a glance — federated vs centralized final mean return. The full table follows.</caption>
+      <caption>At a glance: federated vs centralized final mean return. The full table follows.</caption>
       <thead>
         <tr><th scope="col">Cell</th><th scope="col">Federated</th><th scope="col">Centralized</th></tr>
       </thead>
@@ -289,7 +289,7 @@ const noJsStyle = `<style>${noJsSelectors} { display: none !important; }</style>
         <dt><span class="mono">rounds</span></dt>
         <dd>21 checkpoints (round 0 = untrained) with server-evaluated mean and standard deviation, cumulative training steps and accounted bytes per round.</dd>
         <dt><span class="mono">clients</span></dt>
-        <dd>200 rows per cell — 20 rounds × 5 clients × 2 phases — with partition, phase, steps, episodes, pole length, return mean and loss. Round 0 has no client rows.</dd>
+        <dd>200 rows per cell, from 20 rounds × 5 clients × 2 phases, with partition, phase, steps, episodes, pole length, return mean and loss. Round 0 has no client rows.</dd>
         <dt><span class="mono">central</span></dt>
         <dd>The centralized baseline's 21 checkpoints and its matched step budget.</dd>
         <dt><span class="mono">final</span>, <span class="mono">comm</span></dt>
@@ -306,7 +306,7 @@ const noJsStyle = `<style>${noJsSelectors} { display: none !important; }</style>
       const c = CELLS[k];
       return (
         <details class="cell-table">
-          <summary><span class="mono">{k}</span> — 21 checkpoints, {int(c.final.fed_train_steps)} training steps</summary>
+          <summary><span class="mono">{k}</span>: 21 checkpoints, {int(c.final.fed_train_steps)} training steps</summary>
           <div class="table-scroll" role="region" aria-label={`${k} round-by-round table, scrollable`} tabindex="0">
             <table class="data">
               <caption>Per-round server-evaluated return for <span class="mono">{k}</span>, mean ± SD across 10 evaluation episodes, with cumulative federated training steps and accounted round payload.</caption>

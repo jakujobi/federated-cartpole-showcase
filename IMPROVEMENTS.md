@@ -1,8 +1,9 @@
-# Improvements — final quality review
+# Improvements: final quality review
 
 This document records what changed in the quality-review pass, why it changed, and how it was
 checked. It is paired with `REVIEW_FINDINGS.md` (what was found) and `TEST_REPORT.md` (the final
-verification record). Nothing here was pushed or deployed; publication remains the owner's decision.
+verification record). These changes were reviewed, then released with owner approval as commit
+`0018155`; the live site was verified to serve them.
 
 ## Scientific accuracy and academic integrity
 
@@ -15,8 +16,8 @@ the protocol incorrectly.
 
 - `scripts/explainer-render.mjs`: scene 2 badges are now `w`; the scene 4 uplink reads
   `updated weights w`; the server card reads `averages weights`.
-- `scripts/explainer-transcript.md`: scenes 2 and 4 now say “full updated weights, not a parameter
-  difference”.
+- `scripts/explainer-transcript.md`: scenes 2 and 4 now say "full updated weights, not a parameter
+  difference".
 - `src/components/Demonstrations.astro`: the visible text equivalent says the same.
 - `tests/data.test.mjs`: a regression test rejects `Δw`/`\u0394w` and checks the corrected labels.
 - The MP4 and poster were regenerated and decoded end to end; the final hash is recorded in
@@ -35,7 +36,7 @@ the reported client returns. A regression test recomputes every share and return
   standard deviation (`unbiased=False`) and `ε = 1e-8`.
 - A references block cites the CartPole origin, Flower, Adam, FedAvg, Gymnasium and REINFORCE, and
   provides a cite-this-project record.
-- The task section adds “Why federate at all?” and repeats that data locality is not a privacy
+- The task section adds "Why federate at all?" and repeats that data locality is not a privacy
   guarantee.
 
 No experimental data, seeds, checkpoints or frozen artifacts were changed. No new results were
@@ -46,10 +47,10 @@ stated on the page.
 
 `src/components/Hero.astro` now shows, before the fold:
 
-- a “Main finding” block: a shared policy in every cell, but a higher final mean than the matched
+- a "Main finding" block: a shared policy in every cell, but a higher final mean than the matched
   centralized baseline only in homogeneous N = 5 (146.4 vs 139.3), with the one-seed/descriptive
   caveat;
-- “Watch the 82-second explainer” as the primary action, with “Explore the results” secondary;
+- "Watch the 82-second explainer" as the primary action, with "Explore the results" secondary;
 - a note that the explainer is silent, uses on-screen text, and has a full transcript.
 
 The clip order was corrected at the same time: the explainer is Clip 1, the edited rehearsal is
@@ -58,21 +59,21 @@ Clip 2, and the single rollout is Clip 3. `RECORDING_GUIDE.md` and `DESIGN_REVIE
 ## Accessibility and interaction
 
 - **Play/Pause semantics.** Removed `aria-pressed` from the stepper's Play button. The accessible
-  name now changes between “Play” and “Pause”, which is the correct pattern for an action button.
+  name now changes between "Play" and "Pause", which is the correct pattern for an action button.
   `tests/site.spec.ts` asserts the attribute is absent in both states.
 - **Stepper pacing.** `STEP_MS` increased from 2,800 ms to 4,500 ms. Autoplay's polite live region
-  announces only “Step X of 7: title”; the full phase text is announced on pause, manual navigation
+  announces only "Step X of 7: title"; the full phase text is announced on pause, manual navigation
   or keyboard use, so a screen reader is not flooded every 4.5 seconds.
 - **Observation before chart.** The question-specific observation and limitation moved above the
   chart, so the takeaway and caveat precede the curve.
-- **Mobile results summary.** A compact “At a glance” table appears below 700 px before the full
+- **Mobile results summary.** A compact "At a glance" table appears below 700 px before the full
   horizontal-scrolling results table.
 - **Mobile numeric cells.** A global `.num { display: none; }` rule, intended to hide the decorative
   section numbers, also matched every `td.num`; at ≤960 px the results tables rendered blank numbers.
   Scoped the rule to `.section > .num` and added a 390 px browser test that checks the at-a-glance
   values, the full results table and the Federation weight table.
-- **Transcript disclosure.** The transcript note now says “Complete text alternative, not a caption
-  track” and states that the video is silent.
+- **Transcript disclosure.** The transcript note now says "Complete text alternative, not a caption
+  track" and states that the video is silent.
 - **Print stylesheet.** `src/styles/runtime.css` hides controls, video, navigation and downloads in
   print, opens disclosure content, and avoids breaking figures and tables across pages.
 
@@ -120,7 +121,7 @@ The final local results are in `TEST_REPORT.md`. In summary:
 - `npm run check`: 0 errors, 0 warnings, 0 hints.
 - `npm test`: 26/26.
 - Release-scanner unit tests: 11/11.
-- Firefox and Chromium Playwright + axe: 33/33 each.
+- Firefox and Chromium Playwright + axe: 34/34 each.
 - Production build: succeeds.
 - Release scan: 0 findings; initial static route under the 500 KiB budget.
 - Explainer: re-rendered, full decode, metadata checked; final SHA-256 in `TEST_REPORT.md`.
@@ -132,8 +133,8 @@ The final local results are in `TEST_REPORT.md`. In summary:
   `VOICEOVER_HANDOFF.md`.
 - **A second seed, more evaluation episodes, a mixed-environment centralized baseline, secure
   aggregation or differential privacy** are experiment changes, not website fixes. They remain in
-  the “what would strengthen the claim” list.
+  the "what would strengthen the claim" list.
 - **Netlify HUD**: the owner can disable it in the site settings if a strictly script-free page is
   required. The source cannot remove a host-injected script.
-- **Deployment and publication**: not performed. The live site still serves the published
-  `01a0e2e` build.
+- **Deployment and publication**: completed with owner approval. Commit `0018155` is pushed and the
+  live Netlify site serves it, including the terminal clip.

@@ -278,14 +278,14 @@ test.describe("demonstrations", () => {
     const cues = transcript.locator("ol li");
     await expect(cues).toHaveCount(8);
     expect(await transcript.locator("ol li[data-time]").count()).toBe(8);
-    await expect(cues.nth(0)).toContainText("0:00–0:08");
-    await expect(cues.nth(0)).toContainText("persistent disclaimer remains at bottom left");
-    await expect(cues.nth(0)).toContainText("Illustrative animation — not policy performance");
+    await expect(cues.nth(0)).toContainText("0:00 to 0:08");
+    await expect(cues.nth(0)).toContainText("persistent disclaimer sits at bottom left");
+    await expect(cues.nth(0)).toContainText("Illustrative animation, not policy performance");
     await expect(cues.nth(1)).toContainText("half-pole length");
-    await expect(cues.nth(1)).toContainText("0.64–1.32 m");
+    await expect(cues.nth(1)).toContainText("0.64 to 1.32 m");
     await expect(cues.nth(2)).toContainText("fit environment steps (sᵢ), not episodes");
     await expect(cues.nth(2)).toContainText("weight = client fit steps / total fit steps");
-    await expect(cues.nth(2)).toContainText("reported alongside — not averaged");
+    await expect(cues.nth(2)).toContainText("reported alongside, not averaged");
     await expect(cues.nth(3)).toContainText("not a privacy guarantee");
     await expect(cues.nth(3)).toContainText("The updated policy returns to all");
     await expect(cues.nth(3)).toContainText("Flower deployment mode, not simulation");
@@ -300,9 +300,9 @@ test.describe("demonstrations", () => {
     await expect(cues.nth(5)).toContainText("207.1");
     await expect(cues.nth(6)).toContainText("One seed per cell");
     await expect(cues.nth(6)).toContainText("truncation, not success");
-    await expect(cues.nth(7)).toContainText("1:14–1:22");
+    await expect(cues.nth(7)).toContainText("1:14 to 1:22");
     await expect(cues.nth(7)).toContainText("persistent disclaimer at bottom left");
-    await expect(cues.nth(7)).toContainText("Illustrative animation — not policy performance");
+    await expect(cues.nth(7)).toContainText("Illustrative animation, not policy performance");
     await expect(cues.nth(7)).toContainText("frozen, hash-checked exports");
     await expect(video).toHaveAttribute("width", "1280");
     await expect(video).toHaveAttribute("height", "720");
@@ -360,7 +360,7 @@ test.describe("demonstrations", () => {
     expect(describedBy, "video is associated with the summary").toBeTruthy();
     const summary = page.locator(`#${describedBy}`);
     await expect(summary).toBeVisible();
-    await expect(summary).toContainText("12.5 → 13.0 → 21.0");
+    await expect(summary).toContainText("moved from 12.5 to 13.0 to 21.0");
     await expect(summary).toContainText("all 13 checks passed");
     await expect(card).toContainText("13/13 validation checks");
     await expect(summary).toContainText("50.657");
@@ -481,8 +481,8 @@ test.describe("audited wording", () => {
   test("hero keeps the environment-scoped, model-exchange framing", async ({ page }) => {
     await page.goto("/");
     const hero = page.locator(".hero");
-    await expect(hero).toContainText("own CartPole environment");
-    await expect(hero).toContainText("exchanging model parameters");
+    await expect(hero).toContainText("each client trains only in its own environment");
+    await expect(hero).toContainText("exchange model parameters instead of trajectories");
     const body = page.locator("body");
     await expect(body).not.toContainText("federated classification task");
     await expect(body).not.toContainText("only the policy");

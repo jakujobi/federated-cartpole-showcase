@@ -1,10 +1,10 @@
-# Federated CartPole — interactive research showcase
+# Federated CartPole: interactive research showcase
 
 A static, self-contained write-up of a Flower federated reinforcement-learning experiment on
 CartPole-v1. Five clients train a shared REINFORCE policy, exchanging model parameters for aggregation
 while their training trajectories stay local. Control messages and scalar metrics also travel. The
 site lets a reader inspect the four frozen experiment cells, compare federated with centralized
-training at matched step budgets, watch an original silent explainer plus two recorded demonstrations,
+training at matched step budgets, watch an original silent explainer plus three recorded demonstrations,
 and read the methods and limits.
 
 This repository is the **0.2.0 release**. The source is public at
@@ -55,10 +55,10 @@ rounds = 20,892,000 bytes (19.92 MiB). This is an accounting identity, not a net
 The final checks ran with Node.js 22.23.5 and npm 10.9.9, and a fresh clone of the repository also
 installed and built successfully with those versions. The project declares Node 22.19.0 or newer
 because a locked transitive dependency (`undici`) requires it; Astro requires npm 9.6.5 or newer.
-The version-1 lockfile from npm 6 triggers a one-time “old lockfile” warning while npm fetches
+The version-1 lockfile from npm 6 triggers a one-time "old lockfile" warning while npm fetches
 supplemental metadata from the registry, but `npm ci`, `astro check`, the production build and the
 data tests all passed. The install used a warm npm cache; a cold-cache installation was not tested.
-The repository's root commit is `d643044`; the published `main` is `01a0e2e`. A release archive's
+The repository's root commit is `d643044`; the published `main` is `0018155`. A release archive's
 checksum still identifies the packaged 0.2.0 snapshot separately.
 
 ```sh
@@ -150,7 +150,7 @@ evidence/
 
 The owner-review archive also contains `FACTS.md`, `coordination/` and
 `evidence/preservation-baseline.json`. Those are intentionally not tracked in this repository; see
-“Licence”.
+"Licence".
 
 ## Verification
 
@@ -170,11 +170,11 @@ npm run preserve
 ```
 
 See `TEST_REPORT.md` for the recorded 0.2.0 results and `RELEASE_REVIEW.md` for the release verdict.
-The final quality-review pass is recorded in `REVIEW_FINDINGS.md` and `IMPROVEMENTS.md`; its local
-changes are not deployed. The 0.1.0 and 0.1.1 archives are historical and are not the current
-candidate. These checks cover the 0.2.0 review build, including the Federation improvements. The live
-Netlify site was redeployed from `01a0e2e` on 2026-12-08 and serves that build; a live Chromium check
-at 1440 and 390 px confirmed the new markers and controls. Screenshot evidence and the critique→repair history are in
+The final quality-review pass is recorded in `REVIEW_FINDINGS.md` and `IMPROVEMENTS.md`; its changes
+were released as `0018155`. The 0.1.0 and 0.1.1 archives are historical and are not the current
+candidate. These checks cover the 0.2.0 review build, including the Federation improvements and the
+recorded terminal demo. The live Netlify site serves that build; a live Chromium check at 1440 and
+390 px confirmed the new markers and controls. Screenshot evidence and the critique and repair history are in
 `DESIGN_REVIEW.md` and `evidence/`. The static build assumes it is served from a domain's root; the
 live Netlify site matches that assumption, and subpath hosting would need an Astro `base`
 configuration and a new build.
@@ -191,8 +191,8 @@ configuration and a new build.
   clips have no audio, and nothing autoplays. The explainer's complete timestamped transcript is
   server-rendered and available without JavaScript.
 - `prefers-reduced-motion` removes transitions; the stepper remains fully usable by buttons.
-- The final initial route transfers 493.8 KiB including the explainer poster but excluding video,
-  under the 500 KiB budget (6.2 KiB headroom). The explainer and terminal clip use `preload="none"`;
+- The final initial route transfers 493.7 KiB including the explainer poster but excluding video,
+  under the 500 KiB budget (6.3 KiB headroom). The explainer and terminal clip use `preload="none"`;
   the two short recorded clips use `preload="metadata"` and do not autoplay. The browser may still
   fetch metadata for them before playback.
 - Tested at 360, 390, 768, 1024 and 1440 px widths with no horizontal overflow.
@@ -201,7 +201,7 @@ configuration and a new build.
 
 - **One seed per cell.** The spread shown is across evaluation episodes at one checkpoint, not
   across independent runs.
-- **Ten evaluation episodes.** Episode-level standard deviations are often 40–70 return points;
+- **Ten evaluation episodes.** Episode-level standard deviations are often 40 to 70 return points;
   small final gaps are not evidence of a method difference.
 - **Asymmetric baseline.** The centralized agent trains on the standard pole even in heterogeneous
   cells.
@@ -224,12 +224,12 @@ site was built. The private checkout and the graded archive are not redistribute
 
 ## Licence
 
-- **Source code** — Astro components, TypeScript, build and test scripts: Hippocratic License 2.1
+- **Source code** (Astro components, TypeScript, build and test scripts): Hippocratic License 2.1
   (`Hippocratic-2.1`), full text in [`LICENSE`](LICENSE). It is an Ethical Source license, not an
   OSI-approved open-source license; it permits broad use subject to human-rights conditions.
-- **Prose, figures, data exports and videos** — Creative Commons Attribution 4.0 International
+- **Prose, figures, data exports and videos**: Creative Commons Attribution 4.0 International
   (CC BY 4.0), full text in [`LICENSE-CONTENT`](LICENSE-CONTENT). Reuse is allowed with attribution.
-- **Third-party components** — under their own licences; see `THIRD_PARTY_NOTICES.md` and `licenses/`.
+- **Third-party components**: under their own licences; see `THIRD_PARTY_NOTICES.md` and `licenses/`.
 
 The project is public at
 [https://github.com/jakujobi/federated-cartpole-showcase](https://github.com/jakujobi/federated-cartpole-showcase).
@@ -240,11 +240,11 @@ without a privacy review.
 Three internal items are intentionally **excluded from this Git repository** and retained only in
 that archive:
 
-- `FACTS.md` — internal evidence audit of the private training checkout (course material, archive
+- `FACTS.md`: internal evidence audit of the private training checkout (course material, archive
   and audit detail).
-- `evidence/preservation-baseline.json` — private archive filenames, including the graded and
+- `evidence/preservation-baseline.json`: private archive filenames, including the graded and
   do-not-upload archives.
-- `coordination/` — internal task board, roles and process notes.
+- `coordination/`: internal task board, roles and process notes.
 
 Keeping them out of the repository avoids baking private archive names into Git history. The design
 and verification records that remain here (`DESIGN_REVIEW.md`, `SKILLS_USED.md`, `evidence/design/`,
@@ -252,7 +252,7 @@ and verification records that remain here (`DESIGN_REVIEW.md`, `SKILLS_USED.md`,
 
 ## Recording the demo
 
-`RECORDING_GUIDE.md` contains a 6–7 minute walkthrough script, click path, honest phrasing and a
+`RECORDING_GUIDE.md` contains a 6 to 7 minute walkthrough script, click path, honest phrasing and a
 preflight checklist, plus the eight-scene timeline for the 82-second silent explainer. The complete
 text alternative is on the page and in `scripts/explainer-transcript.md`; the local renderer is
 `npm run render:explainer`.

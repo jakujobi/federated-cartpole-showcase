@@ -1,5 +1,5 @@
 ---
-// Section 05 — methods, configuration, provenance, reproducibility and limits.
+// Section 05: methods, configuration, provenance, reproducibility and limits.
 import katex from "katex";
 
 const tex = (source: string) =>
@@ -19,7 +19,7 @@ const equations = [
   {
     n: "3 · REINFORCE loss",
     body: tex("\\mathcal{L}(\\theta) = -\\frac{1}{T}\\sum_{t=1}^{T} \\log \\pi_\\theta(a_t \\mid s_t)\\, \\hat{G}_t"),
-    note: "T is the total number of environment steps collected in the current fit, across the client's N episodes — the loss is a mean over steps, not over episodes. One gradient step per fit with a fresh Adam optimizer, learning rate 0.003, gradients clipped at norm 5.",
+    note: "T is the total number of environment steps collected in the current fit, across the client's N episodes. The loss is a mean over steps, not over episodes. One gradient step per fit with a fresh Adam optimizer, learning rate 0.003, gradients clipped at norm 5.",
   },
   {
     n: "4 · step-weighted FedAvg",
@@ -59,8 +59,8 @@ const config: [string, string][] = [
   </div>
   <p class="lede">
     Everything above comes from one implementation. This section states the equations as they are coded,
-    the configuration each cell shares, the provenance of the numbers, and the limits that a reader should
-    carry into any conclusion — including the ones this page draws.
+    the configuration each cell shares, the provenance of the numbers, and the limits a reader should
+    carry into any conclusion, including the ones this page draws.
   </p>
 
   <div class="equations">
@@ -86,7 +86,7 @@ const config: [string, string][] = [
     </table>
     <p class="note">
       Each cell's full configuration and its centralized step budget are in the downloadable cell JSON
-      files — the <span class="mono">config</span> object and the
+      files: the <span class="mono">config</span> object and the
       <span class="mono">central.budget</span> record inside each export.
     </p>
   </div>
@@ -98,7 +98,7 @@ const config: [string, string][] = [
    local-episodes=2 eval-episodes=10 server-eval-episodes=10 \
    base-seed=42 lr=0.003 gamma=0.99 clip-grad=5.0 min-clients=5"</code></pre>
     <p class="note">
-      This command belongs to the private training checkout, not to this repository: the site is the
+      This command belongs to the private training checkout, not to this repository. The site is the
       static write-up and does not ship the Flower app, the clients or the raw logs. It is shown as
       provenance for the frozen run, not as a one-command reproduction from this site. For a
       heterogeneous cell set <span class="mono">heterogeneous=true</span>; for N = 5 set
@@ -116,8 +116,9 @@ const config: [string, string][] = [
     </dl>
     <p class="note">
       The source checkout is private and is not redistributed. The digest above was recomputed from the
-      preserved checkout and matches the baseline recorded before this site was built. The exported JSON is
-      allowlisted: values, labels and hashes only — no paths, addresses or process identifiers.
+      preserved checkout and matches the baseline recorded before this site was built. The exported JSON
+      is allowlisted: values, labels and hashes only. It contains no paths, addresses or process
+      identifiers.
     </p>
   </div>
 
@@ -126,13 +127,13 @@ const config: [string, string][] = [
       <h3>Limits</h3>
       <ul>
         <li><b>One seed per cell.</b> The spread shown is across evaluation episodes at one checkpoint, not across independent runs.</li>
-        <li><b>Ten evaluation episodes.</b> Episode-level standard deviations are often 40–70 return points; small final gaps are not evidence.</li>
+        <li><b>Ten evaluation episodes.</b> Episode-level standard deviations are often 40 to 70 return points; small final gaps are not evidence.</li>
         <li><b>One environment, one small network.</b> CartPole-v1 with a 4 → 128 → 128 → 2 MLP; nothing here establishes behaviour on other tasks or larger models.</li>
-        <li><b>One kind of heterogeneity.</b> Gymnasium pole <span class="mono">length</span> only (the half-pole parameter) — not label skew, value skew, or differing client data volumes.</li>
+        <li><b>One kind of heterogeneity.</b> Gymnasium pole <span class="mono">length</span> only (the half-pole parameter), not label skew, value skew, or differing client data volumes.</li>
         <li><b>Asymmetric baseline.</b> The centralized agent trains on the standard pole even in heterogeneous cells.</li>
-        <li><b>Payload-only accounting.</b> No framing, TLS, retries, serialization overhead, or wide-area latency; all six processes ran on one host over loopback.</li>
+        <li><b>Payload-only accounting.</b> No framing, TLS, retries, serialization overhead, or wide-area latency. All six processes ran on one host over loopback.</li>
         <li><b>No privacy mechanism.</b> Keeping trajectories local is data locality, not differential privacy, secure aggregation or robustness to poisoning.</li>
-        <li><b>Raw curves.</b> No smoothing; round 0 is the untrained model, evaluated before any fit.</li>
+        <li><b>Raw curves.</b> No smoothing. Round 0 is the untrained model, evaluated before any fit.</li>
       </ul>
     </div>
     <div>
@@ -143,7 +144,7 @@ const config: [string, string][] = [
         <li>A centralized baseline trained on the same mixed environments, not only the standard pole.</li>
         <li>Emulated wide-area latency and loss, with serialized-message sizes rather than payload arithmetic.</li>
         <li>Secure aggregation or differential privacy, and a client-drift stress test.</li>
-        <li>At least one second environment, so “works on CartPole” is not mistaken for “works”.</li>
+        <li>At least one second environment, so "works on CartPole" is not mistaken for "works".</li>
       </ul>
     </div>
   </div>

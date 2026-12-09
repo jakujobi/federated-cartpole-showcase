@@ -1,5 +1,5 @@
 ---
-// Section 01 — the task, the policy and the fleet perturbation.
+// Section 01: the task, the policy and the fleet perturbation.
 ---
 
 <section id="task" class="section grid" aria-labelledby="task-title">
@@ -11,8 +11,8 @@
   <p class="lede">
     CartPole-v1 hands the policy four numbers and two choices. Each step earns one point, including the
     step that ends an episode. The episode stops when the pole tips past twelve degrees, the cart leaves
-    the track, or 500 steps are reached. The return — the score used on this site — is simply the number
-    of steps in the episode. A random policy lasts about twenty.
+    the track, or 500 steps are reached. The return is the score used on this site: the number of steps
+    in the episode. A random policy lasts about twenty.
   </p>
 
   <figure class="anatomy">
@@ -38,7 +38,7 @@
         <text x="40" y="34" class="lbl dim">One action per step: push the cart left or right</text>
       </svg>
     </div>
-    <figcaption class="cap"><b>Figure 2.</b> The environment. Four observations are reported every step — cart position, cart velocity, pole angle and pole angular velocity — and the episode ends when the angle exceeds 12° or the position leaves ±2.4 m.</figcaption>
+    <figcaption class="cap"><b>Figure 2.</b> The environment. Four observations are reported every step: cart position, cart velocity, pole angle and pole angular velocity. The episode ends when the angle exceeds 12° or the position leaves ±2.4 m.</figcaption>
   </figure>
 
   <div class="obs">
@@ -54,7 +54,7 @@
     </table>
     <h3>What it does</h3>
     <p>Two actions: push the cart left or right. Episodes are capped at 500 steps, so 500 is the maximum return.</p>
-    <p class="note">Gymnasium's registered “solved” threshold is an average of 475 over 100 episodes. Nothing on this site claims that bar was met.</p>
+    <p class="note">Gymnasium calls an agent "solved" at an average of 475 over 100 episodes. Nothing on this site claims that bar was met.</p>
   </div>
 
   <figure class="policy">
@@ -93,7 +93,7 @@
         </g>
       </svg>
     </div>
-    <figcaption class="cap"><b>Figure 3.</b> The policy network, 4 → 128 → 128 → 2. Connections are drawn schematically; the full network has 17,410 float32 parameters, 69,640 bytes — the unit of every communication estimate on this site.</figcaption>
+    <figcaption class="cap"><b>Figure 3.</b> The policy network, 4 → 128 → 128 → 2. Connections are drawn schematically. The full network has 17,410 float32 parameters, or 69,640 bytes, which is the unit of every communication estimate on this site.</figcaption>
   </figure>
 
   <div class="text">
@@ -101,29 +101,29 @@
     <p>
       The multilayer perceptron turns the four observations into two logits and a softmax over left and
       right. Training samples actions from that distribution, and so does evaluation
-      (<span class="mono">eval_greedy = false</span>): a return is a random variable, not a fixed score.
-      The network is small on purpose — the assignment's communication question is about bytes, and
-      69,640 bytes per model copy is what every round moves three times per client.
+      (<span class="mono">eval_greedy = false</span>), so a return is a random variable, not a fixed score.
+      The network is small on purpose. The assignment's communication question is about bytes, and every
+      round moves 69,640 bytes per model copy three times per client.
     </p>
     <h3>Homogeneous and heterogeneous fleets</h3>
     <p>
       In the homogeneous setting every client's pole is the standard 0.5 m. In the heterogeneous setting
       each client's Gymnasium <span class="mono">length</span> parameter is perturbed (Figure 1):
-      <span class="mono">0.32, 0.42, 0.52, 0.58, 0.66</span> — distinct half-pole values whose mean stays
-      at 0.5, so no client is unperturbed. A mean parameter value of 0.5 does not mean the environments
-      have identical or averaged dynamics. Gymnasium's <span class="mono">length</span> is the
-      pivot-to-centre half-length, so the geometric poles are 0.64–1.32 m. Clients face different
-      environments while learning one policy; this is environment heterogeneity in reinforcement
-      learning, analogous to, but not the same as, non-IID data in supervised learning. The server always
+      <span class="mono">0.32, 0.42, 0.52, 0.58, 0.66</span>. These are distinct half-pole values whose
+      mean stays at 0.5, so no client is unperturbed. A mean parameter value of 0.5 does not mean the
+      environments have identical or averaged dynamics. Gymnasium's <span class="mono">length</span> is
+      the pivot-to-centre half-length, so the geometric poles are 0.64 to 1.32 m. Clients face different
+      environments while learning one policy. The setup resembles non-IID data in supervised learning,
+      though the analogy is not exact. The server always
       evaluates on the standard pole.
     </p>
     <h3>Why federate at all?</h3>
     <p>
       Federated learning is motivated by settings where raw experience should not or cannot leave its
-      source — private sensor logs, medical records, on-device interactions. The data stays put and
-      the updated model weights travel instead. This project tests that mechanism on a toy task; it
-      does not test privacy.
-      Keeping trajectories local is data locality, not differential privacy or secure aggregation.
+      source: private sensor logs, medical records, on-device interactions. The data stays put and the
+      updated model weights travel instead. This project tests that mechanism on a toy task. It does not
+      test privacy. Keeping trajectories local is data locality, not differential privacy or secure
+      aggregation.
     </p>
   </div>
 </section>

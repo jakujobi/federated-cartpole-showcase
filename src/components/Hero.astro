@@ -8,26 +8,26 @@ import FigurePoles from "./FigurePoles.astro";
     <h1 id="hero-title">Federated CartPole</h1>
     <p class="sub">An interactive exploration of distributed reinforcement learning</p>
     <p class="abstract">
-      Can five clients, each practising only in its own CartPole environment, learn a shared policy by
-      exchanging model parameters rather than training trajectories? This project builds that system with
-      Flower and REINFORCE, compares it with a centralized agent given the same number of training steps,
-      and reports what one seed can and cannot show.
+      Can five clients learn one shared CartPole policy while each client trains only in its own
+      environment? They exchange model parameters instead of trajectories. This project builds that
+      system with Flower and REINFORCE, compares it with a centralized agent given the same number of
+      training steps, and shows what one seed can and cannot support.
     </p>
     <p class="finding">
       <span class="finding-label">Main finding</span>
-      Federated training produced a shared policy in every cell, but its final mean return exceeded the
-      matched centralized baseline in only one of four cells — homogeneous N=5, 146.4 vs 139.3. One seed
-      per cell; these are descriptive comparisons, not a ranking.
+      Federated training produced a shared policy in all four cells. Its final mean return was higher
+      than the matched centralized baseline in only one cell: homogeneous N = 5, 146.4 against 139.3.
+      One seed per cell, so these are descriptive comparisons, not a ranking.
     </p>
     <div class="ctas">
       <a class="btn primary" href="#explainer">Watch the 82-second explainer</a>
       <a class="btn ghost" href="#experiments">Explore the results</a>
     </div>
     <p class="explainer-cta">
-      Silent and illustrated, with the explanation as on-screen text and a
-      <a href="#explainer-transcript">full transcript</a>. The recorded demonstrations follow it.
+      Silent and illustrated. The explanation is on-screen text, and a
+      <a href="#explainer-transcript">full transcript</a> is below. The recorded demonstrations follow.
     </p>
-    <p class="byline">John Akujobi · Flower 1.44 · PyTorch · Gymnasium CartPole-v1 · December 2026</p>
+    <p class="byline">John Akujobi. Flower 1.44. PyTorch. Gymnasium CartPole-v1. December 2026.</p>
   </div>
   <div class="figcol">
     <FigurePoles
@@ -35,7 +35,7 @@ import FigurePoles from "./FigurePoles.astro";
       lengths={[0.32, 0.42, 0.52, 0.58, 0.66]}
       labels={["client 1", "client 2", "client 3", "client 4", "client 5"]}
       heading="GYMNASIUM POLE length (HALF-POLE) · METRES"
-      caption="<b>Figure 1.</b> The heterogeneous fleet: each client's Gymnasium <span class='mono'>length</span> parameter differs — 0.32, 0.42, 0.52, 0.58 and 0.66 m around the standard 0.5. Gymnasium's <span class='mono'>length</span> is the pivot-to-centre half-length, so the geometric poles are 0.64–1.32 m. Each client practises in its own environment. Trajectories stay local; model parameters and scalar metrics are exchanged."
+      caption="<b>Figure 1.</b> The heterogeneous fleet. Each client's Gymnasium <span class='mono'>length</span> parameter is different: 0.32, 0.42, 0.52, 0.58 and 0.66 m around the standard 0.5 m. Gymnasium's <span class='mono'>length</span> is the pivot-to-centre half-length, so the geometric poles are 0.64 to 1.32 m. Each client practises in its own environment. Trajectories stay local; model parameters and scalar metrics are exchanged."
     />
   </div>
 </section>

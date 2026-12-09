@@ -2,14 +2,15 @@
 
 **Project:** Federated CartPole, AIE 721 Programming Assignment I (Track B)
 **Review date:** 2026-12-08
-**Candidate:** local quality-review build on top of published `origin/main` `01a0e2e`
+**Candidate:** released commit `0018155` (quality-review changes plus the recorded terminal demo),
+built on `01a0e2e`
 **Live site:** https://fedcartpole.netlify.app/
 **Public repository:** https://github.com/jakujobi/federated-cartpole-showcase
 
 This review was commissioned before submission to the course professor and before the project is
 treated as a lasting public portfolio piece. It is a refinement and quality-assurance pass, not a
-redesign. The live deployment was **not** changed by this review; the changes described here are
-local and require the owner's approval before publication.
+redesign. The review began on the live `01a0e2e` build; the reviewed changes were later released as
+`0018155` with the owner's approval. The review itself did not change the deployment.
 
 ## Method
 
@@ -164,7 +165,8 @@ summary table ineffective.
 Added a Playwright test at 390 px that asserts the at-a-glance values (64.7 / 87.2), a full
 results-table value, the hidden section number, and a visible round-1 FedAvg weight cell.
 
-**Verification.** Firefox and Chromium both pass 33/33. The regenerated 390 px captures show the
+**Verification.** Firefox and Chromium both pass 34/34 after the terminal-demo test was added
+(33/33 at the time of the F25 fix). The regenerated 390 px captures show the
 numbers in the at-a-glance table, the full table and the Federation weight example.
 
 ## P2 findings and changes
@@ -277,6 +279,9 @@ not trained on the same mixed environments in heterogeneous cells.
 
 ## Release status
 
-The local changes are **not pushed and not deployed**. Publication, licensing, deployment, pushing,
-emailing and spending remain the owner's decisions. The live site continues to serve the published
-`01a0e2e` build until the owner approves a new deployment.
+**Post-review addendum (2026-12-08).** The owner approved the release. Commit `0018155` includes the
+four P1 fixes, the implemented P2 changes, and the recorded terminal-demo clip. It was pushed to
+`origin/main`, and the live Netlify site was verified to serve it: the review markers, the terminal
+video (`200`, `video/mp4`) and its SVG poster (`200`, `image/svg+xml`) are present. The earlier
+"not pushed" status described the review handoff, not the current release. See `TEST_REPORT.md` for
+the final counts and the Mimosa dependency-advisory caveat.

@@ -1,5 +1,5 @@
 ---
-// Section 04 — four self-hosted videos, each labelled for exactly what it is.
+// Section 04: four self-hosted videos, each labelled for exactly what it is.
 // File sizes are read from public/media at build time.
 // @ts-ignore - @types/node is not a dependency; this frontmatter executes in Node.
 import { statSync } from "node:fs";
@@ -26,44 +26,44 @@ const totalKb = sizes.every((b) => b !== null)
 // Each cue reproduces the meaningful on-screen copy and describes the visuals.
 const cues = [
   {
-    time: "0:00–0:08",
+    time: "0:00 to 0:08",
     datetime: "PT0S",
-    text: 'Large text changes from “Balancing is a control problem” to “Many learners. One shared controller.” A cart-pole wobbles and settles upright in a damped swing while the cart counter-slides. From near the start, a persistent disclaimer remains at bottom left: “Illustrative animation — not policy performance.”',
+    text: `Large text changes from "Balancing is a control problem" to "Many learners. One shared controller." A cart-pole wobbles and settles upright in a damped swing while the cart counter-slides. From near the start, a persistent disclaimer sits at bottom left: "Illustrative animation, not policy performance."`,
   },
   {
-    time: "0:08–0:18",
+    time: "0:08 to 0:18",
     datetime: "PT8S",
-    text: 'A hub reads “one shared policy” and “a small MLP (hidden 128 · 128).” Five client cards, Client 1–5, each show a mini cart-pole and its het_N5 half-pole length: 0.32 m, 0.42 m, 0.52 m, 0.58 m, 0.66 m (physical pole lengths are twice these half-lengths: 0.64–1.32 m). Staggered w badges show each client’s full updated weights, not a parameter difference. Text changes from “Each client fits locally” to “One update per client fit.” Fine print: “pole lengths: partitions of run het_N5.”',
+    text: `A hub reads "one shared policy" and "a small MLP (hidden 128 · 128)." Five client cards, Client 1 to 5, each show a mini cart-pole and its het_N5 half-pole length: 0.32 m, 0.42 m, 0.52 m, 0.58 m, 0.66 m. The physical pole lengths are twice these half-lengths, so 0.64 to 1.32 m. Staggered w badges show each client's full updated weights, not a parameter difference. Text changes from "Each client fits locally" to "One update per client fit." Fine print: "pole lengths: partitions of run het_N5."`,
   },
   {
-    time: "0:18–0:29",
+    time: "0:18 to 0:29",
     datetime: "PT18S",
-    text: 'Title: “Step-weighted averaging (FedAvg)”; subtitle: “real round-1 fit steps · run het_N5”; column header: “fit steps (round 1).” Five tiles in partition order show Client 1: 96 steps, 17.5%, return 19.2; Client 2: 91, 16.5%, return 18.2; Client 3: 102, 18.5%, return 20.4; Client 4: 126, 22.9%, return 25.2; Client 5: 135, 24.5%, return 27.0. The bars use an honest linear scale; the shares differ by less than the layout suggests. “steps” are fit environment steps (sᵢ), not episodes. The merge node reads Σ / “weighted average”; explanation: “weight = client fit steps / total fit steps” (equivalently, “w ← Σ (sᵢ / Σⱼ sⱼ) · wᵢ,” where sᵢ is client i’s fit environment steps); output tile: “updated shared policy.” Large text: “Parameters average; weights = fit steps.” Fine print: “client returns 18.2–27.0 are reported alongside — not averaged.”',
+    text: `Title: "Step-weighted averaging (FedAvg)." Subtitle: "real round-1 fit steps · run het_N5." Column header: "fit steps (round 1)." Five tiles in partition order show Client 1: 96 steps, 17.5%, return 19.2; Client 2: 91, 16.5%, return 18.2; Client 3: 102, 18.5%, return 20.4; Client 4: 126, 22.9%, return 25.2; Client 5: 135, 24.5%, return 27.0. The bars use a linear scale; the shares differ by less than the layout suggests. "steps" are fit environment steps (sᵢ), not episodes. The merge node reads Σ and "weighted average." The explanation is "weight = client fit steps / total fit steps", equivalently "w ← Σ (sᵢ / Σⱼ sⱼ) · wᵢ", where sᵢ is client i's fit environment steps. The output tile reads "updated shared policy." Large text: "Parameters average; weights = fit steps." Fine print: "client returns 18.2 to 27.0 are reported alongside, not averaged."`,
   },
   {
-    time: "0:29–0:39",
+    time: "0:29 to 0:39",
     datetime: "PT29S",
-    text: 'Left card: “5 client processes” / “deployment mode · one host,” five Client i chips with trajectory squiggles. Right card: “server” / “averages weights,” with a “shared policy” chip. Uplink shows “updated weights w” (full updated parameters, not a parameter difference) and five colored dots labelled “metrics” (twice); downlink shows “new policy w.” A dashed arrow with an X is tagged “stays local.” Large text changes: “Updates and metrics go to the server” → “The updated policy returns to all” → “Trajectories stay local.” Fine print: “no privacy guarantee is claimed · one server + five client processes on one host.” This is Flower deployment mode, not simulation; trajectories stay local in this setup, which is not a privacy guarantee.',
+    text: `Left card: "5 client processes" and "deployment mode · one host", with five Client i chips and trajectory squiggles. Right card: "server" and "averages weights", with a "shared policy" chip. The uplink shows "updated weights w" (full updated parameters, not a parameter difference) and five colored dots labelled "metrics" (twice). The downlink shows "new policy w." A dashed arrow with an X is tagged "stays local." Large text changes from "Updates and metrics go to the server" to "The updated policy returns to all" to "Trajectories stay local." Fine print: "no privacy guarantee is claimed · one server + five client processes on one host." This is Flower deployment mode, not simulation. Trajectories stay local in this setup, which is not a privacy guarantee.`,
   },
   {
-    time: "0:39–0:54",
+    time: "0:39 to 0:54",
     datetime: "PT39S",
-    text: 'Title: “One run, round by round”; subtitle: “run het_N5 · 5 client processes · heterogeneous half-poles · server evaluation.” Chips: “one seed” · “10 evaluation episodes” · “unsmoothed.” Legend: “server-eval return, mean ±1 SD across evaluation episodes” · “mean per round.” A real, progressively drawn, unsmoothed chart shows 21 observed points for rounds 0–20 with a shaded band of ±1 SD across evaluation episodes (not uncertainty or confidence). Final callout: “88.4 ± 34.9” at round 20; best round was 17 at 114.2. Vertical axis: “return (steps),” ticks 0–180; horizontal axis: “federated round,” ticks 0–20. Large text: “The noisy path is the real run.” Fine print: “return = steps per episode; 500 = cap (truncation), not success.”',
+    text: `Title: "One run, round by round." Subtitle: "run het_N5 · 5 client processes · heterogeneous half-poles · server evaluation." Chips: "one seed" · "10 evaluation episodes" · "unsmoothed." Legend: "server-eval return, mean ±1 SD across evaluation episodes" · "mean per round." A real, progressively drawn, unsmoothed chart shows 21 observed points for rounds 0 to 20 with a shaded band of ±1 SD across evaluation episodes (not uncertainty or confidence). Final callout: "88.4 ± 34.9" at round 20; the best round was 17 at 114.2. Vertical axis: "return (steps)," ticks 0 to 180. Horizontal axis: "federated round," ticks 0 to 20. Large text: "The noisy path is the real run." Fine print: "return = steps per episode; 500 = cap (truncation), not success."`,
   },
   {
-    time: "0:54–1:06",
+    time: "0:54 to 1:06",
     datetime: "PT54S",
-    text: 'Title: “Four cells, final round”; subtitle: “federated vs centralized · step-matched within each cell · one seed.” Legend: “federated (final round)” in teal, “centralized (final round)” in amber outline, and “±1 SD across 10 evaluation episodes.” Four grouped bars show final-round means and ±1 SD whiskers: homo · 2 local ep (half-pole 0.5 m), federated 64.7, centralized 87.2; homo · 5 local ep (half-pole 0.5 m), 146.4 and 139.3; het · 2 local ep (half-poles 0.32–0.66 m), 66.6 and 207.1; het · 5 local ep (half-poles 0.32–0.66 m), 88.4 and 183.4. Large text: “Compare within a cell, not across.” Fine print: “het cells: federated trains across perturbed half-poles (0.32–0.66 m); centralized on the standard 0.5 m half-pole · no causal claim.”',
+    text: `Title: "Four cells, final round." Subtitle: "federated vs centralized · step-matched within each cell · one seed." Legend: "federated (final round)" in teal, "centralized (final round)" in amber outline, and "±1 SD across 10 evaluation episodes." Four grouped bars show final-round means and ±1 SD whiskers: homo · 2 local ep (half-pole 0.5 m), federated 64.7, centralized 87.2; homo · 5 local ep (half-pole 0.5 m), 146.4 and 139.3; het · 2 local ep (half-poles 0.32 to 0.66 m), 66.6 and 207.1; het · 5 local ep (half-poles 0.32 to 0.66 m), 88.4 and 183.4. Large text: "Compare within a cell, not across." Fine print: "het cells: federated trains across perturbed half-poles (0.32 to 0.66 m); centralized on the standard 0.5 m half-pole · no causal claim."`,
   },
   {
-    time: "1:06–1:14",
+    time: "1:06 to 1:14",
     datetime: "PT66S",
-    text: 'Title: “How to read this.” Three cards read: “One seed per cell” / “a single training run per cell — no across-seed error bars”; “±1 SD = evaluation episodes” / “spread across the 10 evaluation episodes, not across seeds”; “Observations, not causes” / “step-matched within cells — nothing here is ‘solved’.” Fine print: “return = steps per episode; a 500-step episode hits the cap — truncation, not success.” These are descriptive observations, not causal or “solved” claims.',
+    text: `Title: "How to read this." Three cards read: "One seed per cell" / "a single training run per cell, so no across-seed error bars"; "±1 SD = evaluation episodes" / "spread across the 10 evaluation episodes, not across seeds"; "Observations, not causes" / "step-matched within cells, nothing here is 'solved'." Fine print: "return = steps per episode; hitting the 500-step cap is truncation, not success." These are descriptive observations, not causal or "solved" claims.`,
   },
   {
-    time: "1:14–1:22",
+    time: "1:14 to 1:22",
     datetime: "PT74S",
-    text: 'Large text changes from “Many clients, one policy.” to “One round at a time.” in teal. An animated balanced cart-pole pulses slowly at the pivot. Fine print: “cells: homo/het × 2/5 local episodes · 5 client processes · one seed” and “frozen, hash-checked exports · illustrative animations are labeled.” A persistent disclaimer at bottom left reads “Illustrative animation — not policy performance.” The balanced cart-pole is illustrative and does not depict policy performance.',
+    text: `Large text changes from "Many clients, one policy." to "One round at a time." in teal. An animated balanced cart-pole pulses slowly at the pivot. Fine print: "cells: homo/het × 2/5 local episodes · 5 client processes · one seed" and "frozen, hash-checked exports · illustrative animations are labeled." A persistent disclaimer at bottom left reads "Illustrative animation, not policy performance." The balanced cart-pole is illustrative and does not depict policy performance.`,
   },
 ];
 ---
@@ -75,11 +75,11 @@ const cues = [
     <h2 id="demo-title">Four videos, each labelled for what it is</h2>
   </div>
   <p class="lede">
-    The first video is an illustrative animation of the workflow, drawn for this site — not recorded
-    footage. The other three are recordings: one is an edited replay of a short deployed run; one
-    shows a trained policy playing a single episode; and one is a screen recording of the actual
-    two-round terminal demo. None is a live browser experiment. The four-cell comparison comes from
-    the frozen matrix; the clips are separate demonstrations.
+    The first video is an illustrative animation of the workflow, drawn for this site rather than
+    recorded. The other three are recordings: an edited replay of a short deployed run, a trained
+    policy playing a single episode, and a screen recording of a real two-round terminal run. None is
+    a live browser experiment. The four-cell comparison comes from the frozen matrix; the clips are
+    separate demonstrations.
   </p>
 
   <figure class="explainer-card" id="explainer" data-explainer>
@@ -104,17 +104,17 @@ const cues = [
           Your browser cannot play this MP4. The complete text alternative is beside this player.
         </video>
         <p class="cap media-note">
-          Silent — no audio track, and no autoplay. Fullscreen is welcome; the words animated into the
+          Silent, with no audio track and no autoplay. Fullscreen is welcome. The words animated into the
           picture are on-screen text, not closed captions. The complete transcript beside it is the
-          video's text alternative — convenient on a phone.
+          video's text alternative, so the video works without sound or a large screen.
         </p>
       </div>
       <section class="transcript" id="explainer-transcript" data-explainer-transcript aria-labelledby="explainer-transcript-title">
-        <h4 id="explainer-transcript-title">Transcript — text alternative for a silent video</h4>
+        <h4 id="explainer-transcript-title">Transcript: text alternative for a silent video</h4>
         <p class="note">
-          Complete text alternative, not a caption track: the video is silent and has no audio. Every
+          Complete text alternative, not a caption track. The video is silent and has no audio. Every
           meaningful on-screen statement and visual description follows the silent video scene by scene.
-          Values are read from frozen exports (one seed per cell, ten evaluation episodes per point); the
+          Values are read from frozen exports (one seed per cell, ten evaluation episodes per point). The
           transcript is available without JavaScript.
         </p>
         <ol class="cue-list">
@@ -129,11 +129,12 @@ const cues = [
     </div>
     <figcaption class="cap">
       <b>Clip 1 · explainer.</b> Silent 82 s, 1280 × 720, 24 fps, H.264 yuv420p, fast-start MP4.
-      Illustrative animation made for this site; recorded data only in the het_N5 evaluation chart
-      (0:39–0:54) and four-cell final-round comparison (0:54–1:06). The chart's ±1 SD is spread across
-      evaluation episodes, not across seeds. The poster is frame 0:53, when the scene 5 chart and final
-      callout are visible. No new experiment data. Source: <span class="mono">explainer.mp4</span> and
-      <span class="mono">explainer-poster.jpg</span>, served from this site.
+      Illustrative animation made for this site. Recorded data appears only in the het_N5 evaluation
+      chart (0:39 to 0:54) and the four-cell final-round comparison (0:54 to 1:06). The chart's ±1 SD is
+      spread across evaluation episodes, not across seeds. The poster is frame 0:53, when the scene 5
+      chart and final callout are visible. No new experiment data. Source:
+      <span class="mono">explainer.mp4</span> and <span class="mono">explainer-poster.jpg</span>, served
+      from this site.
     </figcaption>
   </figure>
 
@@ -157,19 +158,19 @@ const cues = [
       </video>
       <figcaption class="cap">
         <b>Clip 2.</b> 60 s, 1920 × 1080, no audio. A recorded fallback assembled from the actual rehearsal
-        logs: waiting time is omitted and the cards are edited, so it is <em>not</em> an uninterrupted screen
-        recording. Two rounds, homogeneous fleet, N = 2, five clients, two evaluation episodes — an execution
-        check, not a performance study. Source: the project's recorded rehearsal run
+        logs. Waiting time is omitted and the cards are edited, so it is <em>not</em> an uninterrupted
+        screen recording. Two rounds, homogeneous fleet, N = 2, five clients, two evaluation episodes.
+        This is an execution check, not a performance study. Source: the project's recorded rehearsal run
         (<span class="mono">rehearsal.mp4</span>).
       </figcaption>
       <details class="what">
         <summary>Text equivalent, card by card</summary>
-        <ol>
-          <li><b>Scope.</b> “A completed five-client deployment”, with the recorded-fallback label and the short-run configuration.</li>
-          <li><b>Exact command.</b> The <span class="mono">experiments.run_matrix</span> invocation: homogeneous, N = 2, five partitions, two rounds, two evaluation episodes, output to a fresh demo directory.</li>
-          <li><b>Recorded round means.</b> Round 0: 12.5, round 1: 13.0, round 2: 21.0, plus the per-client record count.</li>
-          <li><b>Caveats.</b> The closing cards repeat that this is an edited replay of a real run, with no new experiment data.</li>
-        </ol>
+        <p>The opening card says "A completed five-client deployment" and shows the recorded-fallback
+        label with the short-run configuration. The command card shows the
+        <span class="mono">experiments.run_matrix</span> invocation: homogeneous, N = 2, five partitions,
+        two rounds, two evaluation episodes, and output to a fresh demo directory. The round cards show
+        round 0 at 12.5, round 1 at 13.0, and round 2 at 21.0, plus the per-client record count. The
+        closing cards repeat that this is an edited replay of a real run, with no new experiment data.</p>
       </details>
     </figure>
 
@@ -199,10 +200,10 @@ const cues = [
       <details class="what">
         <summary>Text equivalent, with timeline</summary>
         <ol>
-          <li><b>0–1 s.</b> The cart sits near the centre of the track, the pole near vertical, status RUNNING; step and return both read 14.</li>
+          <li><b>0 to 1 s.</b> The cart sits near the centre of the track, the pole near vertical, status RUNNING; step and return both read 14.</li>
           <li><b>About 3.5 s.</b> The cart has drifted slightly left; the pole is still upright; step and return both read about 104.</li>
           <li><b>6.8 s.</b> The pole has tilted past the termination angle and the status reads TERMINATED; step and return both read 142.</li>
-          <li><b>Footer throughout.</b> Sampling mode, action seed 42, reset seed 42000 and the checkpoint path are shown, with the caveat “One episode, not aggregate performance”.</li>
+          <li><b>Footer throughout.</b> Sampling mode, action seed 42, reset seed 42000 and the checkpoint path are shown, with the caveat "One episode, not aggregate performance".</li>
           <li>The clip is not rendered live in the browser; there is no policy playground and no backend on this site.</li>
         </ol>
       </details>
@@ -232,10 +233,10 @@ const cues = [
       </p>
       <figcaption class="cap">
         <b>Clip 4 · terminal demo.</b> 70.6 s, 1440 × 908, 30 fps, no audio. Cropped to the terminal
-        window and re-encoded for the web from the screen recording; nothing was added to the output.
+        window and re-encoded for the web from the screen recording. Nothing was added to the output.
         A real two-round, five-client run with N = 2 and two evaluation episodes, completed in
-        50.657 s with 13/13 validation checks. The terminal view is condensed to selected log lines;
-        the full log is retained with the run artifacts. The poster is a designed title card summarizing
+        50.657 s with 13/13 validation checks. The terminal view is condensed to selected log lines.
+        The full log is retained with the run artifacts. The poster is a designed title card summarizing
         the recorded run, not a photograph of the screen.
       </figcaption>
       <div class="terminal-summary" id="terminal-demo-summary">
@@ -243,7 +244,7 @@ const cues = [
         <ul>
           <li>Preflight passed with Flower 1.44.0, Torch 2.9.1+cpu and Gymnasium 1.4.0.</li>
           <li>Five clients sampled and five results received in each of two rounds; the initial server evaluation was 12.5 ± 1.5 over 25 steps.</li>
-          <li>Global server evaluation moved 12.5 → 13.0 → 21.0 across initial, round 1 and round 2; these are two-episode readings, not a learning trend.</li>
+          <li>Global server evaluation moved from 12.5 to 13.0 to 21.0 across initial, round 1 and round 2; these are two-episode readings, not a learning trend.</li>
           <li>The run finished in 50.657 s; <span class="mono">success=true</span>, <span class="mono">validation=true</span>, and all 13 checks passed, including source unchanged and ports stopped.</li>
           <li>Communication bytes in the table are accounted model-payload bytes, not a network capture.</li>
         </ul>
@@ -270,7 +271,7 @@ const cues = [
                 </tr>
               </thead>
               <tbody>
-                <tr><th scope="row">0</th><td>0</td><td>—</td><td>12.5</td><td>1.5</td><td>0</td><td>0</td></tr>
+                <tr><th scope="row">0</th><td>0</td><td>n/a</td><td>12.5</td><td>1.5</td><td>0</td><td>0</td></tr>
                 <tr><th scope="row">1</th><td>300</td><td>30.0</td><td>13.0</td><td>0.0</td><td>1,044,600</td><td>1,044,600</td></tr>
                 <tr><th scope="row">2</th><td>224</td><td>22.4</td><td>21.0</td><td>8.0</td><td>1,044,600</td><td>2,089,200</td></tr>
               </tbody>
@@ -285,17 +286,17 @@ const cues = [
   <div class="demo-notes">
     <h3>Why these clips, and what they do not show</h3>
     <p>
-      Clip 2 illustrates a completed deployment — six processes, a round loop, logs. Clip 3 answers “what does
-      the trained policy look like?” — one rollout. Clip 4 records the same kind of execution check in a
-      terminal: a real two-round, five-client run with 13/13 validation checks. None of the recordings
-      establishes a trend: the 21 server evaluations per cell show the observed curves, and the tables report
-      their episode-level spread. The terminal run's 12.5 → 13.0 → 21.0 is the same two-round smoke-test
-      pattern as the rehearsal, with two evaluation episodes; it is not the 20-round matrix and must not be
-      read as one. The explainer's chart and endpoint bars show recorded values from the frozen matrix; no new
-      experiment data is added.
+      Clip 2 illustrates a completed deployment: six processes, a round loop, logs. Clip 3 answers the
+      question "what does the trained policy look like?" with one rollout. Clip 4 records the same kind of
+      execution check in a terminal: a real two-round, five-client run with 13/13 validation checks. None
+      of the recordings establishes a trend. The 21 server evaluations per cell show the observed curves,
+      and the tables report their episode-level spread. The terminal run's readings of 12.5, 13.0 and 21.0
+      show the same two-round smoke-test pattern as the rehearsal, with two evaluation episodes. It is not the 20-round
+      matrix and must not be read as one. The explainer's chart and endpoint bars show recorded values from
+      the frozen matrix. No new experiment data is added.
     </p>
     <p class="note">
-      Files are served from this site, not from a third-party video host; the site's own code sets no
+      Files are served from this site, not from a third-party video host. The site's own code sets no
       cookies, does not autoplay and does not track. Netlify injects its own badge/HUD script on the
       hosted page. Per-file sizes are computed from the shipped files at build time.
     </p>
@@ -308,12 +309,12 @@ const cues = [
       <dt>Clip 2 · rehearsal</dt><dd>60.0 s · 1920 × 1080 · 12 fps · {kb(rehearsalBytes)}</dd>
       <dt>Clip 3 · policy</dt><dd>6.8 s · 1280 × 720 · 30 fps · {kb(policyBytes)}</dd>
       <dt>Clip 4 · terminal</dt><dd>70.6 s · 1440 × 908 · 30 fps · {kb(terminalBytes)}</dd>
-      <dt>Audio</dt><dd>none in any clip; the explainer's narration is on-screen text in the picture</dd>
+      <dt>Audio</dt><dd>no clip has audio; the explainer's narration is on-screen text</dd>
       <dt>Player</dt><dd>native HTML video, same origin</dd>
       <dt>Autoplay</dt><dd>off</dd>
       <dt>Total payload</dt><dd>{totalKb}</dd>
     </dl>
-    <p class="note">The explainer poster is from 0:53 (scene 5 fully drawn, final callout visible). The explainer encode was checked with ffprobe: H.264 High, yuv420p, 1280 × 720, 24 fps, 82 s, with no audio stream. Its MP4 is fast-start; the poster is a single frame from the video.</p>
+    <p class="note">The explainer poster is from 0:53, when scene 5 is fully drawn and the final callout is visible. The encode was checked with ffprobe: H.264 High, yuv420p, 1280 × 720, 24 fps, 82 s, no audio stream. The MP4 is fast-start. The poster is a single frame from the video.</p>
   </aside>
 </section>
 

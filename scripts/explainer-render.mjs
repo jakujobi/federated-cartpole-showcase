@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * explainer-render.mjs — ORIGINAL silent visual explainer for the
+ * explainer-render.mjs: ORIGINAL silent visual explainer for the
  * federated-cartpole-showcase.
  *
  * Output: public/media/explainer.mp4       (1280x720, 24 fps, 82 s, no audio)
@@ -14,7 +14,7 @@
  *
  * All quantitative content (pole lengths, per-client fit steps, evaluation
  * series, four-cell endpoints) is read at runtime from src/data/generated/
- * *.json — the frozen, hash-checked exports. Nothing is invented; purely
+ * *.json: the frozen, hash-checked exports. Nothing is invented; purely
  * illustrative animations carry an explicit on-screen label.
  *
  * Regenerate:   node scripts/explainer-render.mjs
@@ -300,7 +300,7 @@ function s1(p) {
   const msg2 = txt(W / 2, 190, 'Many learners. One shared controller.', {
     size: 50, w: 700, opacity: outC(seg(p, 0.34, 0.44)),
   });
-  const tag = txt(64, 694, 'Illustrative animation \u2014 not policy performance', {
+  const tag = txt(64, 694, 'Illustrative animation, not policy performance', {
     size: 21, fill: C.dim, anchor: 'start', opacity: outC(seg(p, 0.02, 0.10)),
   });
   return msg1 + msg2 + cartPole(640 + xo, 470, { angle: theta, poleLen: 175 }) + tag;
@@ -445,7 +445,7 @@ function s3(p, t) {
     }
   }
   out += captionSwap(p, [{ a: 0.6, b: 1.05, text: 'Parameters average; weights = fit steps' }], { y: 648 });
-  out += fine(p, 0.78, 640, 700, `client returns ${f1(Math.min(...RETS1))}\u2013${f1(Math.max(...RETS1))} are reported alongside \u2014 not averaged`, { size: 20, fill: C.faint });
+  out += fine(p, 0.78, 640, 700, `client returns ${f1(Math.min(...RETS1))}\u2013${f1(Math.max(...RETS1))} are reported alongside, not averaged`, { size: 20, fill: C.faint });
   return out;
 }
 
@@ -679,9 +679,9 @@ function s6(p) {
 function s7(p) {
   let out = txt(640, 118, 'How to read this', { size: 48, w: 700, opacity: outC(seg(p, 0, 0.05)) });
   const cards = [
-    { t: 'One seed per cell', s: 'a single training run per cell \u2014 no across-seed error bars', a: 0.08 },
+    { t: 'One seed per cell', s: 'a single training run per cell, so no across-seed error bars', a: 0.08 },
     { t: '\u00b11 SD = evaluation episodes', s: `spread across the ${EVAL_EP} evaluation episodes, not across seeds`, a: 0.32 },
-    { t: 'Observations, not causes', s: 'step-matched within cells \u2014 nothing here is \u201csolved\u201d', a: 0.56 },
+    { t: 'Observations, not causes', s: 'step-matched within cells; nothing here is "solved"', a: 0.56 },
   ];
   cards.forEach((cd, i) => {
     const o = back(outC(seg(p, cd.a, cd.a + 0.12)));
@@ -695,7 +695,7 @@ function s7(p) {
       { dx: (1 - clamp(o, 0, 1)) * 36, opacity: clamp(o, 0, 1.05) }
     );
   });
-  out += fine(p, 0.72, 640, 702, 'return = steps per episode; a 500-step episode hits the cap \u2014 truncation, not success', { size: 20, fill: C.faint });
+  out += fine(p, 0.72, 640, 702, 'return = steps per episode; hitting the 500-step cap is truncation, not success', { size: 20, fill: C.faint });
   return out;
 }
 
@@ -711,7 +711,7 @@ function s8(p, t) {
     const ph = (t * 0.55) % 1;
     out += circ(640, 427, 12 + 34 * ph, { stroke: C.teal, sw: 2, opacity: (1 - ph) * 0.4 });
   }
-  out += fine(p, 0.05, 64, 648, 'Illustrative animation \u2014 not policy performance', { anchor: 'start', size: 21, fill: C.dim });
+  out += fine(p, 0.05, 64, 648, 'Illustrative animation, not policy performance', { anchor: 'start', size: 21, fill: C.dim });
   out += fine(p, 0.52, 1216, 648, 'cells: homo/het \u00d7 2/5 local episodes \u00b7 5 client processes \u00b7 one seed', { anchor: 'end', size: 21 });
   out += fine(p, 0.66, 1216, 678, 'frozen, hash-checked exports \u00b7 illustrative animations are labeled', { anchor: 'end', size: 20, fill: C.faint });
   return out;

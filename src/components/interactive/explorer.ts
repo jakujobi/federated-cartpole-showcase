@@ -30,7 +30,7 @@ const NS = "http://www.w3.org/2000/svg";
 const MIB = 1_048_576;
 const ROUNDS = 20;
 
-const fmt1 = (v: number | null | undefined) => (v === null || v === undefined ? "—" : v.toFixed(1));
+const fmt1 = (v: number | null | undefined) => (v === null || v === undefined ? "n/a" : v.toFixed(1));
 const int = (v: number) => v.toLocaleString("en-US");
 
 function mk<K extends keyof SVGElementTagNameMap>(
@@ -132,20 +132,20 @@ export function initExplorer(root: HTMLElement, data: Data): void {
     if (q === "A") {
       const homo = cellOf("homo", n);
       const het = cellOf("het", n);
-      const list = [fedSeries(homo, "homo — federated", "teal"), fedSeries(het, "het — federated", "rust")];
+      const list = [fedSeries(homo, "homo, federated", "teal"), fedSeries(het, "het, federated", "rust")];
       if (showCentral) {
-        list.push(cenSeries(homo, "homo — centralized", "teal"));
-        list.push(cenSeries(het, "het — centralized", "rust"));
+        list.push(cenSeries(homo, "homo, centralized", "teal"));
+        list.push(cenSeries(het, "het, centralized", "rust"));
       }
       return list;
     }
     if (q === "B") {
       const n2 = cellOf(setting, "2");
       const n5 = cellOf(setting, "5");
-      const list = [fedSeries(n2, "N = 2 — federated", "teal"), fedSeries(n5, "N = 5 — federated", "rust")];
+      const list = [fedSeries(n2, "N = 2, federated", "teal"), fedSeries(n5, "N = 5, federated", "rust")];
       if (showCentral) {
-        list.push(cenSeries(n2, "N = 2 — centralized", "teal"));
-        list.push(cenSeries(n5, "N = 5 — centralized", "rust"));
+        list.push(cenSeries(n2, "N = 2, centralized", "teal"));
+        list.push(cenSeries(n5, "N = 5, centralized", "rust"));
       }
       return list;
     }
@@ -170,9 +170,9 @@ export function initExplorer(root: HTMLElement, data: Data): void {
       return {
         kicker: "Question A · heterogeneity",
         title: "Homogeneous vs heterogeneous fleet",
-        sub: `Local episodes N = ${n} · server-evaluated return on the standard pole · mean of 10 evaluation episodes; ± is 1 SD`,
+        sub: `Local episodes N = ${n}. Server-evaluated return on the standard pole. Mean of 10 evaluation episodes; ± is 1 SD.`,
         caption:
-          "At N = 2 the two fleets finish within 2 points of each other; at N = 5 the homogeneous fleet finishes 58 points higher. Single seed per cell, ten evaluation episodes per point, raw means — no smoothing.",
+          "At N = 2 the two fleets finish within 2 points of each other. At N = 5 the homogeneous fleet finishes 58 points higher. Single seed per cell, ten evaluation episodes per point, raw means. No smoothing.",
       };
     }
     if (q === "B") {
@@ -181,7 +181,7 @@ export function initExplorer(root: HTMLElement, data: Data): void {
       return {
         kicker: "Question B · local work",
         title: "Two vs five local episodes per round",
-        sub: `${setting === "homo" ? "Homogeneous" : "Heterogeneous"} fleet · server-evaluated return on the standard pole · mean of 10 evaluation episodes; ± is 1 SD`,
+        sub: `${setting === "homo" ? "Homogeneous" : "Heterogeneous"} fleet. Server-evaluated return on the standard pole. Mean of 10 evaluation episodes; ± is 1 SD.`,
         caption: `With N = 5 the ${setting === "homo" ? "homogeneous" : "heterogeneous"} final ends at ${fmt1(fedN5)} in this run against ${fmt1(fedN2)} with N = 2, at about four times the training steps. Each client fit is one gradient update in both cells; N changes the data collected and the realized step budget.`,
       };
     }
@@ -189,17 +189,17 @@ export function initExplorer(root: HTMLElement, data: Data): void {
       return {
         kicker: "Question C · training regime",
         title: "Federated vs centralized, matched training steps",
-        sub: `${cellLabel(cell)} · server-evaluated return on the standard pole · mean of 10 evaluation episodes; ± is 1 SD`,
+        sub: `${cellLabel(cell)}. Server-evaluated return on the standard pole. Mean of 10 evaluation episodes; ± is 1 SD.`,
         caption:
-          "Centralized training ends higher in three of the four cells; homogeneous N = 5 is the exception. Each cell's baseline is matched on that cell's realized training steps — matched within a cell, not across N — and always trains on the standard pole.",
+          "Centralized training ends higher in three of the four cells; homogeneous N = 5 is the exception. Each cell's baseline is matched on that cell's realized training steps, within a cell and not across N, and always trains on the standard pole.",
       };
     }
     return {
       kicker: "Question D · communication",
       title: "Accounted parameter payload",
-      sub: "Cumulative bytes, 5 clients × 3 model copies · an accounting identity, not a network measurement",
+      sub: "Cumulative bytes, 5 clients × 3 model copies. An accounting identity, not a network measurement.",
       caption:
-        "Each training round 1–20 accounts for 1,044,600 bytes; round 0 is the untrained model before any training and carries 0, so the straight line is arithmetic, not a network capture. Framing, TLS, retries and evaluation replies are excluded.",
+        "Each training round 1 to 20 accounts for 1,044,600 bytes. Round 0 is the untrained model before any training and carries 0, so the straight line is arithmetic, not a network capture. Framing, TLS, retries and evaluation replies are excluded.",
     };
   }
 
@@ -439,7 +439,7 @@ export function initExplorer(root: HTMLElement, data: Data): void {
         const value = s.values[i];
         td.textContent =
           value === null
-            ? "—"
+            ? "n/a"
             : q === "D"
               ? `${value.toFixed(2)} MiB`
               : `${fmt1(value)} ± ${fmt1(s.sd[i])}`;
@@ -544,7 +544,7 @@ export function initExplorer(root: HTMLElement, data: Data): void {
       dot.setAttribute("aria-hidden", "true");
       const text = document.createElement("span");
       if (q === "D") {
-        text.textContent = ` ${s.label}: ${s.values[i]?.toFixed(2) ?? "—"} MiB`;
+        text.textContent = ` ${s.label}: ${s.values[i]?.toFixed(2) ?? "n/a"} MiB`;
       } else {
         const steps = axis === "steps" && s.steps ? ` (${int(s.steps[i])} steps)` : "";
         text.textContent = ` ${s.label}: ${fmt1(s.values[i])} ± ${fmt1(s.sd[i])}${steps}`;
@@ -565,7 +565,7 @@ export function initExplorer(root: HTMLElement, data: Data): void {
     }
     const i = Math.max(0, Math.min(ROUNDS, selected));
     const lines = series.map((s) => {
-      const value = q === "D" ? `${s.values[i]?.toFixed(2) ?? "—"} MiB` : `${fmt1(s.values[i])} ± ${fmt1(s.sd[i])}`;
+      const value = q === "D" ? `${s.values[i]?.toFixed(2) ?? "n/a"} MiB` : `${fmt1(s.values[i])} ± ${fmt1(s.sd[i])}`;
       const steps = q !== "D" && axis === "steps" && s.steps ? ` (${int(s.steps[i])} steps)` : "";
       return `${s.label}: ${value}${steps}`;
     });
@@ -681,7 +681,7 @@ export function initExplorer(root: HTMLElement, data: Data): void {
     announce();
   });
   svg.addEventListener("pointercancel", () => {
-    // The gesture ended — e.g. the browser took over for page scrolling. The
+    // The gesture ended, e.g. the browser took over for page scrolling. The
     // selection so far stands; announce that settled state once instead of
     // leaving a debounced move pending or staying silent.
     announce();

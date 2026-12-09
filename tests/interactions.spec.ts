@@ -44,7 +44,7 @@ async function readoutRound(page: Page): Promise<number> {
 
 // Dispatch the pointer sequence a touch produces. Real touch pointers are
 // implicitly captured after pointerdown, so the move/up/leave events are
-// retargeted to the capturing svg — hence dispatching on the svg itself.
+// retargeted to the capturing svg, hence dispatching on the svg itself.
 // Returns the pointerType of every PointerEvent the page saw.
 async function touchSequence(
   page: Page,
@@ -144,7 +144,7 @@ test.describe("explorer touch selection", () => {
     const round = roundAt(0.7, MOBILE);
     await expect(page.locator(READOUT)).toContainText(`Round ${round}`);
     // Even when scrolling takes over, the gesture ends with exactly one
-    // settled announcement of the final round — no per-move burst, no silence.
+    // settled announcement of the final round: no per-move burst, no silence.
     await expect(page.locator(LIVE)).toContainText(`Round ${round}`, { timeout: 1500 });
     await page.waitForTimeout(250);
     await expect(page.locator(READOUT)).toContainText(`Round ${round}`);

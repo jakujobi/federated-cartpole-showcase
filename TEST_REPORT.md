@@ -1,10 +1,11 @@
-# Verification report — local 0.2.0 candidate
+# Verification report: local 0.2.0 candidate
 
 **Coverage note (2026-12-08):** the table below is the final local quality-review build. It includes
 the corrected explainer notation, the first-minute changes, the accessibility and sharing fixes, the
-new references/weights/data-dictionary content and the re-rendered media. The live site still serves
-the published `01a0e2e` build; the quality-review changes are not pushed or deployed. The repository
-is public at [github.com/jakujobi/federated-cartpole-showcase](https://github.com/jakujobi/federated-cartpole-showcase).
+new references/weights/data-dictionary content and the re-rendered media. Those changes were released
+as `0018155` and the live site serves that build. A later copy-editing pass is local only and is not
+part of the released build. The repository is public at
+[github.com/jakujobi/federated-cartpole-showcase](https://github.com/jakujobi/federated-cartpole-showcase).
 The 0.1.0 and 0.1.1 archives are historical and are not covered by this report.
 
 The final checks used a fresh production build and the already-installed dependencies. This is not
@@ -34,8 +35,8 @@ edited.
 | `npm run build` | PASS, exit 0; static production build generated |
 | Firefox Playwright + axe | PASS, exit 0; 34/34 |
 | Chromium Playwright + axe | PASS, exit 0; 34/34 |
-| `python3 -I scripts/release_check.py` | PASS, exit 0; 99 files, 0 findings; static route 253,488 bytes (247.5 KiB) |
-| `node scripts/payload_check.mjs <fresh-loopback-preview-url>` | PASS, exit 0; 505,683 bytes (493.8 KiB) excluding video, under the 500 KiB budget (6.2 KiB headroom); no failed responses |
+| `python3 -I scripts/release_check.py` | PASS, exit 0; 99 files, 0 findings; static route 253,576 bytes (247.6 KiB) |
+| `node scripts/payload_check.mjs <fresh-loopback-preview-url>` | PASS, exit 0; 505,591 bytes (493.7 KiB) excluding video, under the 500 KiB budget (6.3 KiB headroom); no failed responses |
 | `npm run preserve` | PASS, exit 0; `preserved: true`, `changes: {}` |
 
 The browser suite covers the stepper, explorer controls, keyboard, pointer and emulated touch
@@ -50,12 +51,13 @@ pointer tests do not establish real-device drag or browser gesture behavior.
 ## Deployment status
 
 The repository is public at [github.com/jakujobi/federated-cartpole-showcase](https://github.com/jakujobi/federated-cartpole-showcase),
-and `origin/main` is at commit `01a0e2e`, pushed on 2026-12-08. The live site at
-https://fedcartpole.netlify.app/ was verified on 2026-12-08 to serve the Federation review build: the
-compact 360 × 390 mobile diagram, the 300 px desktop phase panel, the communication ledger and the
-revised controls. The deploy appeared about 45 seconds after the push; a Chromium check at 1440 and
-390 px confirmed the new markers and the phase transitions. `netlify.toml` configures Netlify with
-`npm run build` and publish directory `dist/`.
+and `origin/main` is at commit `0018155`, pushed on 2026-12-08. The live site at
+https://fedcartpole.netlify.app/ was verified on 2026-12-08 to serve the review build: the compact
+360 × 390 mobile diagram, the 300 px desktop phase panel, the communication ledger, the revised
+controls and the recorded terminal demo. A live Chromium check at 1440 and 390 px confirmed the new
+markers and the phase transitions, and the terminal video and poster both returned 200 with the
+expected content types. `netlify.toml` configures Netlify with `npm run build` and publish directory
+`dist/`.
 
 ## Explainer media verification
 
@@ -67,8 +69,8 @@ revised controls. The deploy appeared about 45 seconds after the push; a Chromiu
 | Dimensions / pixel format | 1280×720, yuv420p |
 | Codec | H.264 High, level 4.0 |
 | Audio | No audio stream |
-| File size | 2,789,628 bytes |
-| SHA-256 | `1bc305eeda89263a9502b1e758d3b3a750ba75164fc347ec566f12cfe55c768b` |
+| File size | 2,787,548 bytes |
+| SHA-256 | `b23318e123daf0f2cdecc675b9769270627063d57c04e86c4e1b20bd92ef863c` |
 | Decode | Full `ffmpeg -v error -xerror ... -f null -` completed with exit 0 |
 | Faststart | Top-level atoms `ftyp`, `moov`, `free`, `mdat`; `moov` precedes `mdat` |
 | Poster | `public/media/explainer-poster.jpg`, 1280×720 MJPEG, 52,166 bytes |
@@ -78,13 +80,16 @@ The poster is the frame at 53 seconds. An intermediate 102,141-byte poster was l
 non-video initial route to 548,945 bytes (536.1 KiB), failing the established 500 KiB budget. The
 poster was re-encoded at JPEG quality 60 and inspected at full size. Later candidates measured
 498,970 bytes (487.3 KiB) and 499,436 bytes (487.7 KiB). After the final quality-review additions,
-the re-rendered explainer and the terminal clip, the initial route measured 505,683 bytes (493.8 KiB),
-leaving 6,317 bytes of headroom under the 512,000-byte budget.
+the re-rendered explainer and the terminal clip, the initial route measured 505,683 bytes (493.8 KiB).
+After the copy-editing pass it measured 505,591 bytes (493.7 KiB), leaving 6,409 bytes of headroom
+under the 512,000-byte budget.
 
 The final quality-review render was inspected at 12, 14, 17, 31 and 32 seconds. The scene-2 badges
 read `w` and the scene-4 uplink reads `updated weights w`; the server card reads `averages weights`.
 All five badges are visible by 17 seconds. The old `Δw` notation is absent from the renderer, the
-transcript, the text equivalent and the MP4.
+transcript, the text equivalent and the MP4. A later copy-editing re-render replaced the on-screen
+em dashes with commas, colons and semicolons. Frames at 3, 27.6 and 72.5 seconds were inspected for
+the new disclaimer, fine print and scene-7 cards, and the full file decoded with exit 0.
 
 In the final payload run the browser did not fetch the explainer or the terminal clip before playback
 (`preload="none"`); it separately transferred 319.7 KiB for the rehearsal and 72.2 KiB for the policy
@@ -132,19 +137,19 @@ not proof of significance.
 The animation was reviewed through sampled stills, a contact sheet, complete FFmpeg decode and
 browser playback tests; the reviewing model did not watch the MP4 in real time. Independent visual
 review caught a late scene-8 footer collision. The fine print was moved to the lower-right, the full
-video was rerendered, and an independent re-review passed at 1:21. The scene-7 “Observations, not
-causes” card was separately confirmed at 1:12. Illustrative scenes carry the persistent disclaimer
-“Illustrative animation — not policy performance.”
+video was rerendered, and an independent re-review passed at 1:21. The scene-7 "Observations, not
+causes" card was separately confirmed at 1:12. Illustrative scenes carry the persistent disclaimer
+"Illustrative animation, not policy performance."
 
 Final evidence:
 
-- `evidence/screenshots/explainer-final-0.2.0-rerender/` — final contact sheet and representative
+- `evidence/screenshots/explainer-final-0.2.0-rerender/`: final contact sheet and representative
   frames, including 1:12 and 1:21.
 - `evidence/screenshots/site-final-0.2.0-rerender/evidence-explainer-media-1440.png` and
-  `evidence-explainer-media-390.png` — final integrated player captures. These media-only captures
+  `evidence-explainer-media-390.png`: final integrated player captures. These media-only captures
   avoid the sticky-header artifact in the earlier element-scoped transcript screenshots.
 - `scripts/explainer-transcript.md` and the server-rendered transcript in
-  `src/components/Demonstrations.astro` — complete timed text alternative.
+  `src/components/Demonstrations.astro`: complete timed text alternative.
 
 ## Federation review (2026-12-08)
 
@@ -171,10 +176,10 @@ The updated build:
 At that stage the review build passed `astro check` (0/0/0), 24/24 data tests, the production build,
 Firefox 32/32, Chromium 32/32, the 97-file release scan with 0 findings, and the 487.7 KiB payload
 check. The final quality-review build later passed 26/26 data tests and measured 490.9 KiB (see
-“Final quality-review re-verification” below). The accessible seven-phase list, no-JavaScript
+"Final quality-review re-verification" below). The accessible seven-phase list, no-JavaScript
 fallback, live region and scientific claims are unchanged. Screenshots are in
 `evidence/screenshots/federation-review-0.2.0/`. The live Netlify deployment and the public
-repository were updated with this build on 2026-12-08; see “Deployment status” above.
+repository were updated with this build on 2026-12-08; see "Deployment status" above.
 
 Live verification after the deploy: Chromium at 1440 and 390 px confirmed the new markers, the
 desktop panel width, the mobile diagram and panel order, the ledger values, the disabled states, the
@@ -190,7 +195,7 @@ The final local candidate adds the review changes recorded in `REVIEW_FINDINGS.m
 `IMPROVEMENTS.md`: the `Δw` → full-weights correction and re-render, the hero main-finding block and
 explainer-first CTA, the stepper timing and Play/Pause semantics, the observation above the chart,
 the mobile results summary and the mobile numeric-cell fix (F25), the JSON field guide, the
-references and cite-this-project block, the “why federate” paragraph, the per-client FedAvg weight
+references and cite-this-project block, the "why federate" paragraph, the per-client FedAvg weight
 table, the transcript disclosure, the print stylesheet, the canonical/OG/Twitter/JSON-LD metadata,
 the source/author footer links, the corrected Netlify-HUD disclosure, the `.gitignore` guards and the
 synthetic credential-literal test.
@@ -217,8 +222,8 @@ were regenerated. The new test checks the at-a-glance values, a full-results val
 section number and a visible FedAvg weight.
 
 Media: the explainer is 82.000000 s, 1,968 frames at 24 fps, 1280×720 yuv420p, H.264 High level 4.0,
-2,789,628 bytes, SHA-256
-`1bc305eeda89263a9502b1e758d3b3a750ba75164fc347ec566f12cfe55c768b`; a full
+2,787,548 bytes, SHA-256
+`b23318e123daf0f2cdecc675b9769270627063d57c04e86c4e1b20bd92ef863c`; a full
 `ffmpeg -v error -xerror ... -f null -` decode exited 0 with no error output; `moov` precedes
 `mdat`. The poster is unchanged at 52,166 bytes, SHA-256
 `62de1503d8cf74ee534a48a9d950489f6a85f2b5beb5b07a5cdbe0b3bd3ff033`. Scenes 2 and 4 were checked
@@ -240,8 +245,8 @@ preserves the blank mobile table values; the regenerated after-captures show the
 Element-scoped captures can show the sticky
 header partway down a tall section; that is a capture artifact, not a page-overflow result.
 
-Deployment: none. The live site still serves `01a0e2e`; the quality-review changes are local and
-require the owner's approval before they are pushed or deployed.
+Deployment: `0018155` is live. A later copy-editing pass is local and requires the owner's approval
+before it is pushed or deployed.
 
 ## What these checks do not establish
 
@@ -255,11 +260,11 @@ require the owner's approval before they are pushed or deployed.
   training checkout, which is not redistributed. A cold-cache or offline clean installation was not
   tested; the verified clean clone used a warm npm cache.
 - The static output assumes domain-root hosting; a subpath requires an Astro `base` configuration and
-  a new build. These checks cover the local review build, not the current live Netlify deployment.
+  a new build. These checks cover the local review build; the live site serves the released
+  `0018155` build, not later local copy edits.
 - The local owner-review source package includes audit/evidence material, including private archive
   filenames in `evidence/preservation-baseline.json`; neither it nor binary evidence is cleared for
   public distribution. A separate privacy and rights review is needed before any release.
 - A checksum identifies the packaged archive, not a showcase Git commit. The public repository and
   the live site are separate from the private owner-review archive, whose internal audit material is
-  not redistributed. Pushing the review commit and redeploying the updated build remain owner
-  decisions.
+  not redistributed. Further copy edits and any future release remain owner decisions.
